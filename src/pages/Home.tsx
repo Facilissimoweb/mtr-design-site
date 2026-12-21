@@ -28,6 +28,7 @@ import { useReducedMotion } from '../lib/useReducedMotion'
 
 const featured = FEATURED.map((slug) => PROJECTS.find((p) => p.slug === slug)!).filter(Boolean)
 const AVATARS = ['clientA', 'clientB', 'clientC'] as const
+const OVERLAY_STYLE = { background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)' }
 const FAQ_PREVIEW = [FAQ_GROUPS[0].items[0], FAQ_GROUPS[1].items[2], FAQ_GROUPS[2].items[0], FAQ_GROUPS[3].items[0]]
 
 export function Home() {
@@ -134,9 +135,11 @@ function PhotoStage() {
   const n = featured.findIndex((p) => p.slug === front.slug)
   const bringForward = () => setOrder((o) => [...o.slice(1), o[0]])
   return (
-    <section ref={ref} aria-label="Progetti selezionati" className="relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
+    <section ref={ref} aria-label="Progetti selezionati" className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
       <motion.div style={{ y }} className="absolute -inset-y-[7%] inset-x-0">
-        <Photo photo={front.cover} grade className="size-full" />
+        <Photo photo={front.cover} className="size-full" />
+        {/* dark overlay for text readability, keeps image in color; fades on hover */}
+        <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
       </motion.div>
       <p aria-hidden className="pointer-events-none absolute bottom-[5%] left-1/2 w-max -translate-x-[38%] font-display text-[clamp(4.6rem,1rem+11vw,12rem)] leading-[0.82] tracking-[-0.055em] text-white max-md:left-5 max-md:translate-x-0">
         <span className="block pl-[0.3em]">{HOME.bigWord[0]}</span>
@@ -195,8 +198,11 @@ function Showcase() {
         </h2>
         <div className="relative lg:absolute lg:top-[19%] lg:right-[var(--pad)] lg:w-[60%]" style={{ ['--pad' as string]: 'clamp(20px, 4.4vw, 64px)' }}>
           <AnimatePresence mode="wait">
-            <motion.div key={p.slug} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="relative">
-              <Photo photo={p.gallery[1] ?? p.cover} grade className="aspect-[16/9] rounded-[var(--radius-lg)]" />
+            <motion.div key={p.slug} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="group relative">
+              <Photo photo={p.slug === 'dewlab' ? p.cover : (p.gallery[1] ?? p.cover)} grade={p.slug !== 'dewlab'} className="aspect-[16/9] rounded-[var(--radius-lg)]" />
+              {p.slug === 'dewlab' && (
+                <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
+              )}
               <p aria-hidden className="absolute right-[4%] bottom-[6%] font-display text-[clamp(1.5rem,1rem+1.6vw,2.6rem)] leading-[0.86] text-white">
                 {HOME.bigWord[0]}
                 <br />
@@ -495,10 +501,11 @@ function SelectedWork() {
               <Photo
                 photo={DEWLAB.cover as PhotoKey}
                 alt={DEWLAB.title}
-                grade
                 className="w-full aspect-[4/3]"
                 imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
               />
+              {/* dark overlay for text readability, keeps image in color; fades on hover */}
+              <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
             </a>
             <div className="absolute top-3 left-3 flex gap-2">
               <Tag tone="ink" size="sm">
