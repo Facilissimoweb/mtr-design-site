@@ -182,8 +182,8 @@ export const STUDIO = {
   intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
   bioTitle: 'Piacere, sono Teresa.',
   bio: [
-    'La mia storia parte dalla comunicazione visiva e dai progetti digitali. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo sempre da identità e obiettivi prima dell’aspetto visivo.',
-    'Ho un diploma in grafica pubblicitaria e una laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
+    'Sono Maria Teresa Rogani, Web Designer & AI Developer. Accompagno professionisti e piccole realtà a costruire una presenza online chiara e coerente, partendo da identità e obiettivi prima dell’aspetto visivo.',
+    'La mia formazione nasce dalla comunicazione visiva: diploma in grafica pubblicitaria e laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
   ],
   education: 'Formata per creare, curiosa per innovare.',
   stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',
