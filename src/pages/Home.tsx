@@ -21,6 +21,7 @@ import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
 import { FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
+import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
@@ -251,7 +252,9 @@ function Showcase() {
 function Approach() {
   const a = HOME.approach
   const [i, setI] = useState(0)
+  const [pillar, setPillar] = useState<number | null>(0)
   const card = a.cards[i]
+  const activeTag = pillar === null ? null : a.tags[pillar]
   return (
     <section aria-labelledby="approach-title" className="border-b border-line bg-paper">
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[34fr_66fr]">
@@ -285,12 +288,35 @@ function Approach() {
             </p>
           </Reveal>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Pilastri del metodo">
-            {a.tags.map((t) => (
-              <li key={t.label}>
-                <Tag tone={t.tone}>{t.label}</Tag>
-              </li>
-            ))}
+            {a.tags.map((t, n) => {
+              const open = pillar === n
+              return (
+                <li key={t.label}>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls="approach-pillar-body"
+                    onClick={() => setPillar(open ? null : n)}
+                    className={cx(
+                      'cursor-pointer rounded-full transition-[opacity,transform] duration-[var(--duration-base)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+                      !open && 'opacity-70 hover:opacity-100',
+                    )}
+                  >
+                    <Tag tone={t.tone}>{t.label}</Tag>
+                  </button>
+                </li>
+              )
+            })}
           </ul>
+          <div id="approach-pillar-body" aria-live="polite" className="mt-4 min-h-[3.25rem] max-w-xl">
+            <AnimatePresence mode="wait">
+              {activeTag && (
+                <motion.p key={pillar} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="text-[15px] leading-relaxed text-muted">
+                  {activeTag.body}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
           <div className="mt-16 -mr-5 border-t border-line pt-10 pb-12 md:-mr-10 lg:mt-auto lg:-mr-[clamp(40px,4.4vw,64px)]">
             <p className="font-display text-[clamp(1.1rem,0.85rem+0.6vw,1.45rem)] tracking-[-0.035em]">{a.bigLabel}</p>
             <StatFigure value={a.bigValue} size="lg" bar={false} className="mt-6" />

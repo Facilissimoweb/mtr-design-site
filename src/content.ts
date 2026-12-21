@@ -108,9 +108,21 @@ export const HOME = {
     lead: 'Un buon progetto parte dalle domande giuste.',
     rest: 'Strategia, design e tecnologia lavorano insieme. Il risultato deve avere senso per la tua attività e per le persone che vuoi raggiungere.',
     tags: [
-      { label: 'Prima le persone', tone: 'signal' as const },
-      { label: 'Bellezza con un perché', tone: 'outline' as const },
-      { label: 'Soluzioni che durano', tone: 'ink' as const },
+      {
+        label: 'Prima le persone',
+        tone: 'signal' as const,
+        body: 'Ascolto obiettivi e priorità prima di disegnare. Il progetto parte da chi lo userà e da ciò che serve davvero alla tua attività.',
+      },
+      {
+        label: 'Bellezza con un perché',
+        tone: 'outline' as const,
+        body: 'Ogni scelta visiva ha un motivo: tipografia, colori e spazi guidano lo sguardo e rendono il messaggio chiaro.',
+      },
+      {
+        label: 'Soluzioni che durano',
+        tone: 'ink' as const,
+        body: 'Uso strumenti solidi e tecnologie mantenibili, perché il sito resti veloce, accessibile e facile da aggiornare nel tempo.',
+      },
     ],
     cards: [
       { value: 6, unit: '', label: 'Aree di competenza' },
