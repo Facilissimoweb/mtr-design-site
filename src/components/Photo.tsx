@@ -19,6 +19,7 @@ export function Photo({
       <img
         src={p.src}
         alt={alt ?? p.alt}
+        loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
         className={cx('size-full object-cover transition-opacity duration-[var(--duration-slow)]', loaded ? 'opacity-100' : 'opacity-0', grade && 'photo-grade', imgClassName)}

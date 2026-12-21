@@ -137,7 +137,7 @@ function PhotoStage() {
   return (
     <section ref={ref} aria-label="Progetti selezionati" className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
       <motion.div style={{ y }} className="absolute -inset-y-[7%] inset-x-0">
-        <Photo photo={front.cover} className="size-full" />
+        <Photo photo={front.cover} loading="eager" className="size-full" />
         {/* dark overlay for text readability, keeps image in color; fades on hover */}
         <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
       </motion.div>
