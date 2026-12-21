@@ -58,7 +58,7 @@ export type Project = {
   index: string
   name: string
   category: string
-  /** Optional live site link; shows the project as a live example. */
+  /** Optional live site link; shows the project as a live example. Add the real URL here when the shop is online. */
   href?: string
   tone: 'signal' | 'flare' | 'ash'
   cover: PhotoKey
@@ -66,7 +66,7 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
-  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'] },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'] },
   { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },

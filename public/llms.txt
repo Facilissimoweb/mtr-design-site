@@ -39,7 +39,7 @@ Tempi: landing page in pochi giorni; sito o web app articolati fino a un paio di
 3. Verifico e accompagno
 
 ## Progetti selezionati
-- Dewlab — E-commerce (esempio live: https://dewlab-skincare-shop-l6ltq9.freebuff.site/)
+- Dewlab — E-commerce
 - Biblioteca Digitale — Web app
 - A.M.A. La Pizza — Landing page
 - Carta Viva — Identità visiva

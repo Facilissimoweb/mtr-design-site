@@ -2,7 +2,7 @@
 
 /*
   Design tokens. Every colour, font, radius, shadow and motion value the site
-  uses is declared here and documented live at /styleguide.
+  uses is declared here.
   Everything rounded is a squircle (see the base layer), so radii run a step
   larger than a plain border-radius would. True circles opt out with .round.
 */

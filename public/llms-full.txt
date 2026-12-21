@@ -98,7 +98,7 @@ Informativa sulla privacy. Titolare: Maria Teresa Rogani, P. IVA 02136780430, in
 Nessun analytics, pixel o cookie proprietari di tracciamento. Preferenze salvate nel localStorage. Contenuti esterni caricati solo previo consenso. Pulsante “Preferenze cookie”.
 
 ## Progetti selezionati
-- Dewlab — E-commerce (esempio live: https://dewlab-skincare-shop-l6ltq9.freebuff.site/)
+- Dewlab — E-commerce
 - Biblioteca Digitale — Web app
 - A.M.A. La Pizza — Landing page
 - Carta Viva — Identità visiva
