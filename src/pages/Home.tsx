@@ -20,7 +20,8 @@ import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
-import { FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
+import { DEWLAB, FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
+import type { PhotoKey } from '../content'
 import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
@@ -483,10 +484,60 @@ function HomeFaq() {
 // 7. Selected work and the closing call to action.
 
 function SelectedWork() {
-  const list = PROJECTS.filter((p) => p.slug !== featured[0].slug).slice(0, 3)
+  const list = PROJECTS.filter((p) => p.slug !== 'dewlab')
+  const dewlabProject = PROJECTS.find((p) => p.slug === 'dewlab')!
   return (
     <section aria-labelledby="selected-title" className="container-page py-20 md:py-28">
       <SectionHeading id="selected-title" title={HOME.selected.title} action={<BracketLink to="/contatti">{HOME.selected.link}</BracketLink>} />
+      <Reveal>
+        <article className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="relative overflow-hidden rounded-[var(--radius-md)]">
+            <a href={DEWLAB.href} target="_blank" rel="noreferrer" className="group block" aria-label={`Apri il sito ${DEWLAB.title}`}>
+              <Photo
+                photo={DEWLAB.cover as PhotoKey}
+                alt={DEWLAB.title}
+                grade
+                className="w-full aspect-[4/3]"
+                imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+              />
+            </a>
+            <div className="absolute top-3 left-3 flex gap-2">
+              <Tag tone="ink" size="sm">
+                {dewlabProject.category}
+              </Tag>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <p className="text-[12px] text-muted tabular-nums">
+              {dewlabProject.index} <span className="mx-1">/</span> MTR Design
+            </p>
+            <h3 className="font-display text-[clamp(1.75rem,1.4rem+1vw,2.5rem)]">
+              <a href={DEWLAB.href} target="_blank" rel="noreferrer" className="link-underline" aria-label={`Apri il sito ${DEWLAB.title}`}>
+                {DEWLAB.title}
+              </a>
+            </h3>
+            <p className="text-[15px] font-medium text-ash">
+              {DEWLAB.subtitle}
+            </p>
+            {DEWLAB.paragraphs.map((para, i) => (
+              <p key={i} className="text-[17px] leading-relaxed text-muted">
+                {para}
+              </p>
+            ))}
+            <ul className="mt-2 flex flex-col gap-2 text-[15px] leading-relaxed text-muted">
+              {DEWLAB.features.map((feat, i) => (
+                <li key={i} className="flex gap-2">
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[13px] text-muted">
+              {DEWLAB.stack}
+            </p>
+          </div>
+        </article>
+      </Reveal>
       <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {list.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.08}>
