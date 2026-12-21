@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { runChat, sanitizeMessages } from '../../lib/chatContext'
+import { runChat, sanitizeMessages } from '../lib/chatContext'
 
 type Env = {
   ASSETS: Fetcher
