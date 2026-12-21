@@ -1,14 +1,37 @@
 import { Hono } from 'hono'
 
-// The Worker in front of the static site. The contact form opens WhatsApp and
-// sends nothing to the site, so there are no write routes here.
+import { runChat, sanitizeMessages } from '../lib/chatContext'
+
 type Env = {
   ASSETS: Fetcher
+  GROQ_API_KEY?: string
+  GROQ_MODEL?: string
 }
 
 const app = new Hono<{ Bindings: Env }>()
 
 app.get('/api/health', (c) => c.json({ ok: true }))
+
+app.post('/api/chat', async (c) => {
+  let body: { messages?: unknown } = {}
+  try {
+    body = await c.req.json()
+  } catch {
+    return c.json({ error: 'Body non valido.' }, 400)
+  }
+
+  const messages = sanitizeMessages(body.messages)
+  const result = await runChat(
+    { apiKey: c.env.GROQ_API_KEY, model: c.env.GROQ_MODEL },
+    messages,
+  )
+
+  if (!result.ok) {
+    return c.json({ error: result.error, detail: result.detail }, result.status)
+  }
+  return c.json({ reply: result.reply })
+})
+
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 
