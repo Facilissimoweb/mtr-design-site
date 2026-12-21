@@ -56,7 +56,7 @@ export function buildChatSystemPrompt(): string {
 
 export async function runChat(env: ChatEnv, messages: ChatMessage[]): Promise<ChatResult> {
   if (!env.apiKey) {
-    return { ok: false, status: 503, error: 'Chat non configurata: manca GROQ_API_KEY.' }
+    return { ok: false, status: 503, error: 'Chat non configurata: manca MTRDESIGN_GROQ_API_KEY.' }
   }
   if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
     return { ok: false, status: 400, error: 'Serve almeno un messaggio utente.' }

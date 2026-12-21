@@ -8,7 +8,10 @@ export default async function handler(req: any, res: any) {
 
   const messages = sanitizeMessages(req.body?.messages)
   const result = await runChat(
-    { apiKey: process.env.GROQ_API_KEY, model: process.env.GROQ_MODEL },
+    {
+      apiKey: process.env.MTRDESIGN_GROQ_API_KEY || process.env.GROQ_API_KEY,
+      model: process.env.MTRDESIGN_GROQ_MODEL || process.env.GROQ_MODEL,
+    },
     messages,
   )
 
