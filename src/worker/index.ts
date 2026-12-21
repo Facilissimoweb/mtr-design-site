@@ -4,9 +4,11 @@ import { runChat, sanitizeMessages } from '../lib/chatContext'
 
 type Env = {
   ASSETS: Fetcher
+  MTRDESIGN_GROQ_API_KEY?: string
+  MTRDESIGN_GROQ_MODEL?: string
   GROQ_API_KEY?: string
   GROQ_MODEL?: string
-}
+ }
 
 const app = new Hono<{ Bindings: Env }>()
 
@@ -22,7 +24,10 @@ app.post('/api/chat', async (c) => {
 
   const messages = sanitizeMessages(body.messages)
   const result = await runChat(
-    { apiKey: c.env.GROQ_API_KEY, model: c.env.GROQ_MODEL },
+    {
+      apiKey: c.env.MTRDESIGN_GROQ_API_KEY || c.env.GROQ_API_KEY,
+      model: c.env.MTRDESIGN_GROQ_MODEL || c.env.GROQ_MODEL,
+    },
     messages,
   )
 
