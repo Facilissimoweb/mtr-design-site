@@ -91,7 +91,7 @@ export const DEWLAB = {
     'Carrello, pagamento in quattro rate e lista dei desideri',
     'Storico degli ordini, recensioni dei clienti, newsletter mensile e modulo di contatto',
   ],
-  stack: 'React 19 · Vite · React Router · Tailwind CSS v4 · Motion · Lucide · Cloudflare · API per ordini, recensioni, newsletter e contatti',
+  stack: 'React 19 · TypeScript · Vite · React Router · Tailwind CSS v4 · Motion · Lucide · Cloudflare · API per ordini, recensioni, newsletter e contatti',
   href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
   cover: 'studio' as PhotoKey,
 } as const
@@ -403,7 +403,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'Di quali servizi ti occupi?',
-        a: 'Consulenza strategica & UX/UI, landing page, siti web & web app su misura, Formula Sito Gestito, identità visiva & grafica e gestione di siti e account CMS esistenti.',
+        a: 'A professioniste, piccole attività e realtà locali: gelaterie, pizzerie, negozi, laboratori, studi, artigiani e B&B. In generale, a chi vuole una presenza online chiara e curata, o vuole rimettere in ordine un sito che non racconta più il proprio valore.',
       },
       {
         q: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',
@@ -499,7 +499,7 @@ export const PRIVACY = {
 export const FOOTER = {
   pitch: 'Web e graphic design da Macerata, con progetti seguiti online in tutta Italia.',
   invite: {
-    title: 'Hai un progetto in mente? Mettiamolo a fuoco, insieme.',
+    title: 'Hai un’idea in mente? Mettiamole spazio, insieme.',
     primary: 'Raccontami la tua idea',
     secondary: 'Oppure scrivimi su WhatsApp',
   },
@@ -559,6 +559,12 @@ export const LEGAL = {
       ],
     },
     {
+      heading: 'Diritti dell’interessato',
+      paragraphs: [
+        'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, e opporti al loro trattamento, scrivendo a info@mtrdesign.me. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.',
+      ],
+    },
+    {
       heading: 'Aggiornamenti',
       paragraphs: [
         'Questa informativa può essere aggiornata per riflettere modifiche al sito o alla normativa. La data dell’ultimo aggiornamento è indicata in cima alla pagina.',
@@ -582,6 +588,12 @@ export const LEGAL = {
       heading: 'Preferenze e consenso',
       paragraphs: [
         'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
+      ],
+    },
+    {
+      heading: 'Contenuti esterni',
+      paragraphs: [
+        'Le risorse di terze parti, come i servizi di condivisione degli articoli, vengono caricate solo previo consenso e solo dopo che hai scelto di usarle. I pulsanti di condivisione si aprono solo se li selezioni.',
       ],
     },
     {
