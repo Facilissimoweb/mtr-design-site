@@ -109,11 +109,11 @@ export const MARQUEE = [
 // Home
 
 export const HOME = {
-  eyebrow: 'Macerata · Online ovunque',
+  eyebrow: 'Freelance ',
   title: ['Il digitale,', 'più umano.'],
   role: SITE.role,
   intro:
-    'Sono M. Teresa, Web Designer & AI Developer. Aiuto professionisti e piccole realtà a trasformare idee in esperienze digitali chiare, belle da vivere e semplici da usare.',
+    'Sono M. Teresa Rogani, Web Designer & AI Developer. Affianco professionisti e piccole imprese nella creazione di progetti digitali curati e intuitivi.',
   explore: 'Scopri chi sono',
   view: 'Raccontami il tuo progetto',
   stats: [
