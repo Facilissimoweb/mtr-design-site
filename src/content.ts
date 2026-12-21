@@ -159,7 +159,7 @@ export const HOME = {
   perChi: {
     label: 'Per chi lavoro',
     title: ['Ogni mestiere,', 'la sua vetrina.'],
-    body: 'Gelaterie, pizzerie, negozi, laboratori: ogni attività ha bisogno di un sito che la faccia trovare e la racconti bene.',
+    body: 'Ristorazione, commercio, studi professionali e piccole imprese: un sito ben fatto fa trovare l’attività, ne comunica il valore e la rende credibile.',
     businessTypes: ['Gelateria', 'Pizzeria', 'Negozio', 'Laboratorio', 'Studio', 'Artigiano', 'B&B', 'Ristorante', 'Bar', 'Professionista', 'Piccola attività', 'Altro'],
     people: ['Solo io', '2–5 persone', '6–10 persone', 'Più di 10 persone'],
     onlineStatus: ['Non ho un sito', 'Ho un sito da migliorare', 'Ho un sito che non mi rappresenta più', 'Vorrei solo un ritocco'],
