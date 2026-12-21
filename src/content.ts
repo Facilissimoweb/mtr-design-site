@@ -182,7 +182,7 @@ export const STUDIO = {
   intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
   bioTitle: 'Piacere, sono Teresa.',
   bio: [
-    'Formata in grafica pubblicitaria e laureata in Tecniche della Comunicazione Visiva, mi aggiorno continuamente per progettare identità digitali partendo da strategia e obiettivi prima ancora che dall’estetica. Metto al centro leggibilità e accessibilità, perché una presenza online deve essere autentica e funzionale.',
+    'Formata in grafica pubblicitaria e laureata in Tecniche della Comunicazione Visiva, mi aggiorno continuamente per progettare identità digitali partando da strategia e obiettivi prima ancora che dall’estetica. Metto al centro leggibilità e accessibilità, perché una presenza online deve essere autentica e funzionale.',
   ],
   education: 'Formata per creare, curiosa per innovare.',
   stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',
@@ -213,6 +213,37 @@ export const STUDIO = {
     title: 'Ogni progetto inizia da una conversazione. Parlami della tua idea.',
     button: 'Contattami',
   },
+}
+
+// ---------------------------------------------------------------------------
+// Sito su misura in codice
+
+export const SITE_CODE = {
+  eyebrow: 'Sito su misura in codice',
+  title: ['Il sito è tuo,', 'davvero.'],
+  intro:
+    'Progetto, costruisco e consegno tutto: repository, codice e deploy passano sul tuo account. Il sito non dipende più da me per restare online.',
+  receive: [
+    { title: 'Repository completo', body: 'GitHub con cronologia dei commit.' },
+    { title: 'Deploy tuo', body: 'Account Vercel o hosting scelto, dominio e certificati.' },
+    { title: 'Account e servizi integrati a te', body: 'Ogni accesso fa capo a te.' },
+    { title: 'Documentazione', body: 'Istruzioni per avviare, aggiornare, mettere online.' },
+    { title: 'Licenze chiare', body: 'Codice tuo, librerie open source con le proprie licenze.' },
+    { title: 'Formazione breve', body: 'Una sessione su contenuti e deploy.' },
+  ],
+  steps: [
+    { title: 'Definizione', body: 'Obiettivi, pagine, funzioni, tempi.' },
+    { title: 'Sviluppo', body: 'Repository versionato.' },
+    { title: 'Collaudo', body: 'Responsive, accessibilità, prestazioni, contenuti.' },
+    { title: 'Passaggio', body: 'Repository e deploy trasferiti, accessi, formazione.' },
+  ],
+  compareTitle: 'Sito Gestito vs codice',
+  compare: [
+    { criterio: 'Proprietà del progetto', managed: 'Progetto su misura con gestione affidata a MTR Design', code: 'Repository, codice e deploy sul tuo account' },
+    { criterio: 'Dove vive il sito', managed: 'Hosting, dominio e aggiornamenti gestiti da me', code: 'Account Vercel o hosting scelto, dominio e certificati' },
+    { criterio: 'Chi aggiorna', managed: 'Modifiche periodiche e aggiornamenti gestiti da me', code: 'Tu, con documentazione e una sessione di formazione breve' },
+    { criterio: 'Aggiornamenti e backup', managed: 'Monitoraggio, aggiornamenti e backup inclusi nella formula', code: 'Istruzioni per avviare, aggiornare, mettere online' },
+  ],
 }
 
 // ---------------------------------------------------------------------------
