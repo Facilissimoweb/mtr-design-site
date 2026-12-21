@@ -113,7 +113,7 @@ export const HOME = {
   title: ['Il digitale,', 'più umano.'],
   role: SITE.role,
   intro:
-    'Sono M. Sono M. Teresa, Web Designer & AI Developer. Affianco professionisti e piccole imprese nella creazione di progetti digitali curati e intuitivi.',
+    'Sono M. Teresa Rogani, Web Designer & AI Developer. Affianco professionisti e piccole imprese nella creazione di progetti digitali curati e intuitivi.',
   explore: 'Scopri chi sono',
   view: 'Raccontami il tuo progetto',
   stats: [
