@@ -392,7 +392,7 @@ function PerChi() {
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted">{p.body}</p>
           <Photo photo="studio" grade className="mt-8 aspect-[4/3] rounded-[var(--radius-xl)]" />
         </div>
-        <GlassCard className="p-6 md:p-8 [&_label]:text-signal">
+        <GlassCard className="p-6 md:p-8 [&_label.text-ink]:text-signal">
           <p className="font-display text-[1.5rem] tracking-[-0.03em] text-white">Scheda di autovalutazione</p>
           <p className="mt-2 text-[14px] leading-relaxed text-white/85">Cinque domande veloci: prepariamo il messaggio e capiamo da quale servizio partire.</p>
           <div className="mt-6 flex flex-col gap-4">
