@@ -1,4 +1,4 @@
-import { FAQ_GROUPS, SERVICES, SERVICES_NOTE, SITE, STUDIO } from '../content'
+import { FAQ_GROUPS, SERVICES, SERVICES_NOTE, SITE, STUDIO } from '../src/content'
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
