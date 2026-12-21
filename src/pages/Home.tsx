@@ -396,7 +396,7 @@ function PerChi() {
           <p className="font-display text-[1.5rem] tracking-[-0.03em] text-white">Scheda di autovalutazione</p>
           <p className="mt-2 text-[14px] leading-relaxed text-white/85">Cinque domande veloci: prepariamo il messaggio e capiamo da quale servizio partire.</p>
           <div className="mt-6 flex flex-col gap-4">
-            <Field label="Categoria attività">
+            <Field label="Categoria attività" labelClassName="text-signal">
               {(a) => (
                 <Select {...a} value={category} onChange={(e) => setCategory(e.target.value)}>
                   <option value="">Scegli una categoria</option>
@@ -406,7 +406,7 @@ function PerChi() {
                 </Select>
               )}
             </Field>
-            <Field label="Quante persone lavorano nella tua attività?">
+            <Field label="Quante persone lavorano nella tua attività?" labelClassName="text-signal">
               {(a) => (
                 <Select {...a} value={people} onChange={(e) => setPeople(e.target.value)}>
                   <option value="">Scegli una risposta</option>
@@ -416,7 +416,7 @@ function PerChi() {
                 </Select>
               )}
             </Field>
-            <Field label="Com’è la tua situazione online oggi?">
+            <Field label="Com’è la tua situazione online oggi?" labelClassName="text-signal">
               {(a) => (
                 <Select {...a} value={status} onChange={(e) => setStatus(e.target.value)}>
                   <option value="">Scegli una risposta</option>
@@ -426,7 +426,7 @@ function PerChi() {
                 </Select>
               )}
             </Field>
-            <Field label="Qual è il tuo obiettivo principale?">
+            <Field label="Qual è il tuo obiettivo principale?" labelClassName="text-signal">
               {(a) => (
                 <Select {...a} value={goal} onChange={(e) => setGoal(e.target.value)}>
                   <option value="">Scegli una risposta</option>
@@ -436,7 +436,7 @@ function PerChi() {
                 </Select>
               )}
             </Field>
-            <Field label="Nome attività e città" optional>
+            <Field label="Nome attività e città" optional labelClassName="text-signal">
               {(a) => <Input {...a} value={nameCity} onChange={(e) => setNameCity(e.target.value)} placeholder="Es. Gelateria Sole, Macerata" />}
             </Field>
             {suggestion && (

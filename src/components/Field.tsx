@@ -12,16 +12,17 @@ type FieldProps = {
   error?: string
   optional?: boolean
   className?: string
+  labelClassName?: string
   children: (props: { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) => ReactNode
 }
 
 /** Label + control + hint/error, wired for screen readers. */
-export function Field({ label, hint, error, optional, className, children }: FieldProps) {
+export function Field({ label, hint, error, optional, className, labelClassName, children }: FieldProps) {
   const id = useId()
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined
   return (
     <div className={cx('flex flex-col gap-2', className)}>
-      <label htmlFor={id} className="flex items-baseline justify-between text-[13px] font-medium text-ink">
+      <label htmlFor={id} className={cx('flex items-baseline justify-between text-[13px] font-medium', labelClassName ?? 'text-ink')}>
         {label}
         {optional && <span className="text-xs font-normal text-muted">Opzionale</span>}
       </label>
