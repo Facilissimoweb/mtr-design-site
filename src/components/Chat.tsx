@@ -41,9 +41,10 @@ export function Chat() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: next }),
       })
-      const data = (await res.json().catch(() => ({}))) as { error?: string; reply?: string }
+      const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; reply?: string }
       if (!res.ok) {
-        throw new Error(data.error || 'Errore nella risposta')
+        const msg = data.detail ? `${data.error || 'Errore'}: ${data.detail}` : (data.error || 'Errore nella risposta')
+        throw new Error(msg)
       }
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || '' }])
     } catch (e) {
