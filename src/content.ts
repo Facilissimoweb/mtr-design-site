@@ -129,7 +129,7 @@ export const HOME = {
       {
         label: 'Prima le persone',
         tone: 'signal' as const,
-        body: 'Ascolto obiettivi e priorità prima di disegnare. Il progetto parte da chi lo userà e da ciò che serve davvero alla tua attività.',
+        body: 'Ascolto obiettivi e priorità prima di disegnare. Il progetto parte da chi userà il sito e da ciò che serve davvero alla tua attività.',
       },
       {
         label: 'Bellezza con un perché',
@@ -167,7 +167,7 @@ export const HOME = {
   },
   selected: { title: 'Progetti selezionati', link: 'Parliamone' },
   cta: {
-    title: ['Hai un’idea in mente?', 'Facciamole spazio, insieme.'],
+    title: ['Hai un’idea in mente?', 'Facciamola spazio, insieme.'],
     body: 'Partiamo da una chiacchierata senza impegno: mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare.',
     button: 'Richiedi una consulenza',
   },
@@ -182,8 +182,7 @@ export const STUDIO = {
   intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
   bioTitle: 'Piacere, sono Teresa.',
   bio: [
-    'Sono Maria Teresa Rogani, Web Designer & AI Developer. Accompagno professionisti e piccole realtà a costruire una presenza online chiara e coerente, partendo da identità e obiettivi prima dell’aspetto visivo.',
-    'La mia formazione nasce dalla comunicazione visiva: diploma in grafica pubblicitaria e laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
+    'Formata in grafica pubblicitaria e laureata in Tecniche della Comunicazione Visiva, mi aggiorno continuamente per progettare identità digitali partando da strategia e obiettivi prima ancora che dall’estetica. Metto al centro leggibilità e accessibilità, perché una presenza online deve essere autentica e funzionale.',
   ],
   education: 'Formata per creare, curiosa per innovare.',
   stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',
@@ -208,10 +207,10 @@ export const STUDIO = {
   method: [
     { title: 'Ascolto e direzione', body: 'Obiettivi, persone e priorità prima delle soluzioni.' },
     { title: 'Progetto e costruisco', body: 'Esperienza chiara, curata e coerente con l’identità.' },
-    { title: 'Verifico e accompagno', body: 'Controllo su schermi diversi e aiuto nella gestione.' },
+    { title: 'Verifico e accompagno', body: 'Controllo su schemi diversi e aiuto nella gestione.' },
   ],
   cta: {
-    title: 'Ogni progetto inizia da una conversazione. Parliamo della tua idea.',
+    title: 'Ogni progetto inizia da una conversazione. Parlami della tua idea.',
     button: 'Contattami',
   },
 }
@@ -219,19 +218,7 @@ export const STUDIO = {
 // ---------------------------------------------------------------------------
 // Servizi & Formule
 
-type Service = {
-  id: string
-  index: string
-  title: string
-  label: string
-  price: string
-  description: string
-  forWho: string
-  includes: string[]
-  outcome: string
-}
-
-export const SERVICES: Service[] = [
+export const SERVICES = [
   {
     id: 'consulenza',
     index: '01',
@@ -250,18 +237,19 @@ export const SERVICES: Service[] = [
     label: 'Pagina singola',
     price: 'da 500 €',
     description: 'Pagina chiara e orientata all’azione per presentare un servizio e portare al contatto.',
-    forWho: 'Vende un servizio preciso e vuole richieste di preventivo.',
+    forWho: 'Vende un servizio preciso e vuole ricevere richieste di preventivo.',
     includes: ['Un solo obiettivo', 'Testi e struttura', 'Modulo di contatto'],
-    outcome: 'Landing online pronta a raccogliere richieste.',
+    outcome: 'Landing online pronta a rac cogliere richieste.',
   },
   {
     id: 'siti',
     index: '03',
-    title: 'Siti web & web app su misura',
+    title: 'siti web & web app su misura',
     label: 'Progetto personalizzato',
     price: 'da 1.500 €',
+    priceSuffix: undefined,
     description: 'Siti e applicazioni responsive, veloci, accessibili, costruiti sull’identità.',
-    forWho: 'Vuole un sito costruito sulla propria identità, non su un template.',
+    forWho: 'Vuole un sito costruito sull’identità, non su un template.',
     includes: ['Design su misura', 'Velocità e accessibilità', 'Contenuti e dettagli'],
     outcome: 'Sito online + formazione breve.',
   },
@@ -269,11 +257,14 @@ export const SERVICES: Service[] = [
     id: 'sito-gestito',
     index: '04',
     title: 'Formula “Sito Gestito”',
-    label: 'WaaS · Senza pensieri tecnici',
+    label: 'Waas + Senza pensieri tecnici',
     price: 'da 1.500 € + 59 €/mese',
-    description: 'Progetto su misura più gestione continuativa: hosting, dominio, aggiornamenti, backup, modifiche periodiche, monitoraggio, referente unico.',
-    forWho: 'Preferisce dedicarsi al proprio lavoro e lasciare a me la parte tecnica.',
+    description: 'Progetto su misura più gestione continuativa: hosting, dominio, aggiornamenti, backup, monitoraggio, referente unico.',
+    forWho: 'Preferisci dedicarti al proprio lavoro e lasciare a me la parte tecnica.',
     includes: ['La parte tecnica resta a me', 'Modifiche periodiche', 'Monitoraggio e assistenza'],
+    description2: undefined,
+    description3: undefined,
+    description4: undefined,
     outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
   },
   {
@@ -302,7 +293,7 @@ export const SERVICES: Service[] = [
 
 export const SERVICES_NOTE = {
   title: 'Una formula davvero su misura.',
-  body: 'Ogni attività ha tempi e necessità diversi. Obiettivi, contenuti e modalità di collaborazione si definiscono insieme, con un percorso chiaro fin dall’inizio.',
+  body: 'Ogni attività ha tempi e necessità diverse. Obiettivi, contenuti e modalità di collaborazione si definiscono insieme, con un percorso chiaro fin dall’inizio.',
   conditions: 'Preventivo scritto prima di decidere, nessun costo nascosto, pagamento a rate possibile.',
 }
 
@@ -317,7 +308,7 @@ export const SITE_CODE = {
   receive: [
     { title: 'Repository completo', body: 'GitHub con cronologia dei commit.' },
     { title: 'Deploy tuo', body: 'Account Vercel o hosting scelto, dominio e certificati.' },
-    { title: 'Account e servizi intestati a te', body: 'Ogni accesso fa capo a te.' },
+    { title: 'Account e servizi integrati a te', body: 'Ogni accesso fa capo a te.' },
     { title: 'Documentazione', body: 'Istruzioni per avviare, aggiornare, mettere online.' },
     { title: 'Licenze chiare', body: 'Codice tuo, librerie open source con le proprie licenze.' },
     { title: 'Formazione breve', body: 'Una sessione su contenuti e deploy.' },
@@ -330,215 +321,190 @@ export const SITE_CODE = {
   ],
   compareTitle: 'Sito Gestito vs codice',
   compare: [
-    { criterion: 'Proprietà del progetto', managed: 'Progetto su misura con gestione affidata a MTR Design', code: 'Repository, codice e deploy sul tuo account' },
-    { criterion: 'Dove vive il sito', managed: 'Hosting, dominio e aggiornamenti gestiti da me', code: 'Account Vercel o hosting scelto da te, dominio e certificati' },
-    { criterion: 'Chi aggiorna', managed: 'Modifiche periodiche e aggiornamenti gestiti da me', code: 'Tu, con documentazione e una sessione di formazione breve' },
-    { criterion: 'Aggiornamenti e backup', managed: 'Monitoraggio, aggiornamenti e backup inclusi nella formula', code: 'Istruzioni per avviare, aggiornare e mettere online' },
-    { criterion: 'Costi tecnici', managed: 'Da 1.500 € + 59 €/mese', code: 'Nessun canone di gestione: il sito è tuo' },
-    { criterion: 'Se cambiamo strada', managed: 'Puoi passare alla consegna in codice', code: 'Il progetto resta tuo e non dipende più da me per restare online' },
+    { criterio: 'Proprietà del progetto', managed: 'Progetto su misura con gestione affidata a MTR Design', code: 'Repository, codice e deploy sul tuo account' },
+    { criterio: 'Dove vive il sito', managed: 'Hosting, dominio e aggiornamenti gestiti da me', code: 'Account Vercel o hosting scelto, dominio e certificati' },
+    { criterio: 'Chi aggiorna', managed: 'Modifiche periodiche e aggiornamenti gestiti da me', code: 'Tu, con documentazione e una sessione di formazione breve' },
+    { criterio: 'Aggiornamenti e backup', managed: 'Monitoraggio, aggiornamenti e backup inclusi nella formula', code: 'Istruzioni per avviare, aggiornare, mettere online' },
   ],
-  cta: { title: 'Raccontami cosa vuoi realizzare. Parliamone', button: 'Parliamone' },
 }
 
 // ---------------------------------------------------------------------------
-// Blog & News
+// Servizi & Formule
 
-export type Post = {
-  slug: string
-  title: string
-  category: string
-  date: string
-  minutes: number
-  author: string
-  topics: string[]
-  photo: PhotoKey
-  excerpt: string
-  body: string[]
-}
-
-export const POSTS: Post[] = [
+export const SERVICES = [
   {
-    slug: 'intelligenza-artificiale-design',
-    title: 'Intelligenza artificiale e design: una collaborazione, non una sostituzione.',
-    category: 'Design & tecnologia',
-    date: '2026-12-06',
-    minutes: 5,
-    author: 'Maria Teresa Rogani',
-    topics: ['Intelligenza artificiale', 'Web design', 'Graphic design'],
-    photo: 'studio',
-    excerpt: 'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
-    body: [
-      'L’intelligenza artificiale è entrata anche nel mondo della creatività. Per chi progetta siti e identità visive è ormai una compagna di lavoro quotidiana. Ma è una compagna, appunto: se smettiamo di delegarle il senso del progetto, ci aiuta a fare meglio e più in fretta.',
-      'Un aiuto per esplorare, non una scorciatoia per decidere. L’AI è utile per generare spunti, riassumere informazioni e aprire direzioni che da soli non avremmo considerato. Non conosce però le persone, la storia e i valori di un’attività. Le sue proposte sono un punto di partenza da verificare, non una risposta pronta.',
-      'Dove entra il lavoro di una designer. Il mestiere resta fatto di ascolto, direzione, cura del dettaglio e verifica. L’AI può suggerire una gerarchia o un testo, ma la scelta di cosa dire e come dirlo nasce dalle domande giuste e dal confronto con chi quel progetto lo vive. La responsabilità resta umana.',
-      'Una sinergia fatta di strumenti e sensibilità. Il rapporto più utile è un dialogo: l’AI esplora, la persona seleziona e corregge. Serve sguardo critico per riconoscere ciò che funziona, eliminare il superfluo e mantenere coerenza con l’identità del progetto.',
-      'La tecnologia migliore è quella che lascia spazio alle persone. Usare gli strumenti con intenzione significa dedicare meno tempo alle attività ripetitive e più tempo all’ascolto e alla relazione. Il risultato è un progetto più umano, non più automatico.',
-    ],
+    id: 'consulenza',
+    index: '01',
+    title: 'Consulenza strategica & UX/UI',
+    label: 'Direzione e progettazione',
+    price: 'da 150 €',
+    description: 'Mettere ordine nelle idee, definire priorità, progettare percorsi intuitivi e utili.',
+    forWho: 'Parte da un’idea o ha un sito che non racconta più il proprio valore.',
+    includes: ['Messa a fuoco', 'Architettura e percorsi', 'Prototipo e verifica'],
+    outcome: 'Direzione chiara, mappa del sito, prototipo navigabile.',
+  },
+  {
+    id: 'landing',
+    index: '02',
+    title: 'Landing page',
+    label: 'Pagina singola',
+    price: 'da 500 €',
+    description: 'Pagina chiara e orientata all’azione per presentare un servizio e portare al contatto.',
+    forWho: 'Vende un servizio preciso e vuole ricevere richieste di preventivo.',
+    includes: ['Un solo obiettivo', 'Testi e struttura', 'Modulo di contatto'],
+    outcome: 'Landing online pronta a rac cogliere richieste.',
+  },
+  {
+    id: 'siti',
+    index: '03',
+    title: 'siti web & web app su misura',
+    label: 'Progetto personalizzato',
+    price: 'da 1.500 €',
+    priceSuffix: undefined,
+    description: 'Siti e applicazioni responsive, veloci, accessibili, costruiti sull’identità.',
+    forWho: 'Vuole un sito costruito sull’identità, non su un template.',
+    includes: ['Design su misura', 'Velocità e accessibilità', 'Contenuti e dettagli'],
+    outcome: 'Sito online + formazione breve.',
+  },
+  {
+    id: 'sito-gestito',
+    index: '04',
+    title: 'Formula “Sito Gestito”',
+    label: 'Waas + Senza pensieri tecnici',
+    price: 'da 1.500 € + 59 €/mese',
+    description: 'Progetto su misura più gestione continuativa: hosting, dominio, aggiornamenti, backup, monitoraggio, referente unico.',
+    forWho: 'Preferisci dedicarti al proprio lavoro e lasciare a me la parte tecnica.',
+    includes: ['La parte tecnica resta a me', 'Modifiche periodiche', 'Monitoraggio e assistenza'],
+    description2: undefined,
+    description3: undefined,
+    description4: undefined,
+    outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
+  },
+  {
+    id: 'identita',
+    index: '05',
+    title: 'Identità visiva & grafica',
+    label: 'Identità e comunicazione',
+    price: 'da 600 €',
+    description: 'Linguaggio visivo coerente e riconoscibile: identità, materiali digitali e strumenti.',
+    forWho: 'Vuole essere riconoscibile su ogni supporto, dal biglietto al sito.',
+    includes: ['Segni e sistema', 'Materiali', 'Applicazione digitale'],
+    outcome: 'Piccolo manuale d’uso e file pronti.',
+  },
+  {
+    id: 'identita',
+    index: '05',
+    title: 'Identità visiva & grafica',
+    label: 'Identità e comunicazione',
+    price: 'da 600 €',
+    description: 'Linguaggio visivo coerente e riconoscibile: identità, materiali digitali e strumenti.',
+    forWho: 'Vuole essere riconoscibile su ogni supporto, dal biglietto al sito.',
+    includes: ['Segni e sistema', 'Materiali', 'Applicazione digitale'],
+    outcome: 'Piccolo manuale d’uso e file pronti.',
+  },
+  {
+    id: 'cms',
+    index: '06',
+    title: 'Gestione di siti e account CMS esistenti',
+    label: 'Manutenzione & gestione',
+    price: 'da 79 €/mese',
+    description: 'Siti e shop già online su WordPress, Shopify, Wix, Squarespace e altri CMS: aggiornamenti, backup, sicurezza, piccole modifiche.',
+    forWho: 'Ha già un sito o uno shop e vuole qualcuno che lo tenga in ordine.',
+    includes: ['Aggiornamenti e sicurezza', 'Contenuti e modifiche', 'Monitoraggio'],
+    outcome: 'Sito o shop sempre in ordine.',
   },
 ]
 
-export const BLOG = {
-  eyebrow: 'Blog & News',
-  title: ['Idee, appunti e', 'novità.'],
-  intro: 'Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.',
+export const SERVICES_NOTE = {
+  title: 'Una formula davvero su misura.',
+  body: 'Ogni attività ha tempi e necessità diverse. Obiettivi, contenuti e modalità di collaborazione si definiscono insieme, con un percorso chiaro fin dall’inizio.',
+  conditions: 'Preventivo scritto prima di decidere, nessun costo nascosto, pagamento a rate possibile.',
 }
 
 // ---------------------------------------------------------------------------
 // FAQ
 
-type FaqItem = { q: string; a: string }
-type FaqGroup = { title: string; items: FaqItem[] }
+export const FAQS = [
+  {
+    id: 'tempi',
+    question: 'Quanto tempo ci vuole per un sito?',
+    answer: 'Dipende dalla complessità. Una landing page in 2-3 settimane, un sito completo in 4-8 settimane. Tempi chiari fin dall’inizio.',
+  },
+  {
+    id: 'costi',
+    question: 'Quanto costa un sito web?',
+    answer: 'Le formule partono da 500€ per una landing page. Ogni progetto ha esigenze diverse, quindi il preventivo è personalizzato e scritto prima di decidere.',
+  },
+  {
+    id: 'cms',
+    question: 'Posso aggiornare i contenuti da solo?',
+    answer: 'Sì, se il sito è su un CMS come WordPress o se ti consegno il codice con documentazione. In alternativa, con la formula “Sito Gestito” ci penso io.',
+  },
+  {
+    id: 'seo',
+    question: 'Il sito sarà ottimizzato per Google?',
+    answer: 'Sì. SEO tecnica, velocità, accessibilità e contenuti strutturati sono parte di ogni progetto.',
+  },
+  {
+    id: 'proprietà',
+    question: 'Il sito sarà mio?',
+    answer: 'Sì. Con la formula “codice” il sito è tuo al 100%: repository, deploy e account passano a te. Con la formula “gestito” resto il tuo referente tecnico.',
+  },
+  {
+    id: 'modifiche',
+    question: 'Posso chiedere modifiche dopo la consegna?',
+    answer: 'Sì. Con la formula “Sito Gestito” le modifiche periodiche sono incluse. Altrimenti, possiamo concordare un pacchetto di ore o interventi puntuali.',
+  },
+]
 
-export const FAQ_GROUPS: FaqGroup[] = [
+// ---------------------------------------------------------------------------
+// Blog / News
+
+export const ARTICLES = [
   {
-    title: 'Servizi & Formule',
-    items: [
-      {
-        q: 'A chi si rivolgono i servizi?',
-        a: 'A professioniste, piccole attività e realtà locali: gelaterie, pizzerie, negozi, laboratori, studi, artigiani e B&B. In generale, a chi vuole una presenza online chiara e curata, o vuole rimettere in ordine un sito che non racconta più il proprio valore.',
-      },
-      {
-        q: 'Di quali servizi ti occupi?',
-        a: 'Consulenza strategica & UX/UI, landing page, siti web & web app su misura, Formula Sito Gestito, identità visiva & grafica e gestione di siti e account CMS esistenti.',
-      },
-      {
-        q: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',
-        a: 'Con la Formula Sito Gestito la parte tecnica resta a me: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio. Con la consegna in codice hai repository GitHub, deploy e account intestati a te, con documentazione e una formazione breve. Il sito è tuo e non dipende più da me per restare online.',
-      },
-    ],
-  },
-  {
-    title: 'Prezzi & Tempi',
-    items: [
-      {
-        q: 'Quanto costa e quanto tempo serve?',
-        a: 'Si parte da 150 € per la consulenza strategica & UX/UI, da 500 € per una landing page, da 600 € per l’identità visiva, da 1.500 € per un sito su misura o la Formula Sito Gestito (da 1.500 € + 59 €/mese) e da 79 €/mese per la gestione di siti e account CMS esistenti. Una landing page richiede pochi giorni; un sito o una web app articolati fino a un paio di mesi. Tempi e costi finali sono definiti nel preventivo scritto.',
-      },
-      {
-        q: 'Cosa comprende il prezzo di partenza?',
-        a: 'Ogni servizio parte da un prezzo di partenza e comprende ciò che trovi indicato nella voce del servizio: le attività e i risultati previsti, definiti insieme. Prima di decidere ricevi un preventivo scritto, senza costi nascosti.',
-      },
-      {
-        q: 'Posso pagare a rate?',
-        a: 'Sì, il pagamento a rate è possibile. Le modalità vengono definite insieme nel preventivo.',
-      },
-      {
-        q: 'Ho un budget di circa 500 €: cosa posso fare?',
-        a: 'Con un budget di circa 500 € puoi partire da una consulenza strategica & UX/UI (da 150 €) per mettere a fuoco priorità e direzione, oppure da una landing page (da 500 €) se hai un servizio preciso da presentare e vuoi ricevere richieste di preventivo.',
-      },
-      {
-        q: 'Quanto tempo ci vuole per un progetto?',
-        a: 'Dipende dal tipo di progetto: una landing page richiede pochi giorni, mentre un sito o una web app articolati possono richiedere fino a un paio di mesi. Tempi e costi finali sono sempre definiti nel preventivo scritto.',
-      },
-    ],
-  },
-  {
-    title: 'Metodo & Collaborazione',
-    items: [
-      {
-        q: 'Come inizia una collaborazione?',
-        a: 'Con una prima chiacchierata senza impegno, via modulo, WhatsApp o telefono. Mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare; poi arriva il preventivo scritto.',
-      },
-      {
-        q: 'Lavori anche con clienti fuori da Macerata?',
-        a: 'Sì. Sono a Macerata, nelle Marche, e seguo progetti online in tutta Italia. L’incontro online è disponibile ovunque.',
-      },
-    ],
-  },
-  {
-    title: 'Tecnologia & AI',
-    items: [
-      {
-        q: 'Come usi l’intelligenza artificiale nei tuoi progetti?',
-        a: 'L’AI mi aiuta a esplorare spunti, sintetizzare informazioni e aprire direzioni. Il progetto però nasce dall’ascolto, dalle domande giuste e da scelte consapevoli: le proposte dell’AI vengono sempre verificate e la responsabilità resta umana.',
-      },
+    id: 'web-design-2025',
+    title: 'Web design nel 2025: tra AI e artigianato digitale',
+    excerpt: 'Come l’intelligenza artificiale sta cambiando il modo di progettare, senza sostituire il giudizio umano.',
+    date: '2025-03-15',
+    readTime: '5 min',
+    body: [
+      'L’intelligenza artificiale è entrata nel flusso di lavoro del web design in modo irreversibile. Strumenti come Copilot, v0 e Claude permettono di generare codice, prototipi e testi in pochi secondi.',
+      'Ma la velocità non è qualità. Un sito generato dall’AI senza direzione umana rischia di essere generico, incoerente con l’identità del brand e inaccessibile per molti utenti.',
+      'Il web design del 2025 richiede un equilibrio: usare l’AI per accelerare le parti ripetitive, ma mantenere il controllo creativo e strategico. L’artigianato digitale non è morto — è evoluto.',
+      'Il mio approccio è semplice: l’AI è uno strumento, non un sostituto. La strategia, l’empatia e la cura dei dettagli restano umane.',
     ],
   },
 ]
 
-export const FAQ_PAGE = {
-  eyebrow: 'FAQ',
-  title: ['Qualche risposta,', 'prima di iniziare.'],
-  intro: 'Se hai un’esigenza specifica, possiamo parlarne durante una prima chiacchierata senza impegno.',
-  contactLink: 'Vai ai contatti',
-}
-
 // ---------------------------------------------------------------------------
-// Contatti
-
-export const CONTACT = {
-  eyebrow: 'Parliamone / Contatti',
-  title: ['Il prossimo progetto', 'potrebbe iniziare qui.'],
-  intro: 'Hai un’idea, una domanda o vuoi capire da dove partire? Raccontamela: ogni buon progetto comincia con un confronto.',
-  chatTitle: 'Una prima chiacchierata, senza impegno.',
-  chatBody: 'Conosciamoci e mettiamo a fuoco quello che ti serve. Ti aiuterò a individuare i prossimi passi, con chiarezza e senza fretta.',
-  office: 'Macerata, Marche — Incontro online disponibile ovunque.',
-  projectTypes: ['Consulenza strategica & UX/UI', 'Sito web o web app', 'Formula Sito Gestito', 'Sito su misura, in codice', 'Identità visiva & grafica', 'Non so ancora, ne parliamo'],
-  formNote: 'Si apre WhatsApp con il messaggio già pronto; controllalo e premi Invia. Il sito non invia dati.',
-  formButton: 'Continua su WhatsApp',
-  whatsappButton: 'Scrivimi su WhatsApp',
-}
-
-export const COOKIE = {
-  eyebrow: 'Cookie policy',
-  title: ['Cookie', 'policy.'],
-}
-
-export const PRIVACY = {
-  eyebrow: 'Privacy policy',
-  title: ['Informativa sulla', 'privacy.'],
-}
-
-// ---------------------------------------------------------------------------
-// Footer
-
-export const FOOTER = {
-  pitch: 'Web e graphic design da Macerata, con progetti seguiti online in tutta Italia.',
-  invite: {
-    title: 'Hai un progetto in mente? Mettiamolo a fuoco, insieme.',
-    primary: 'Raccontami la tua idea',
-    secondary: 'Oppure scrivimi su WhatsApp',
-  },
-  exploreTitle: 'Esplora',
-  explore: [
-    { to: '/', label: 'Home' },
-    { to: '/chi-sono', label: 'Chi sono' },
-    { to: '/servizi', label: 'Servizi' },
-    { to: '/sito-in-codice', label: 'Sito in codice' },
-    { to: '/blog', label: 'Blog & News' },
-    { to: '/faq', label: 'FAQ' },
-  ],
-  contactTitle: 'Contatti',
-  legal: [
-    { to: '/privacy-policy', label: 'Privacy' },
-    { to: '/cookie-policy', label: 'Cookie' },
-  ],
-  cookieButton: 'Preferenze cookie',
-}
-
-// ---------------------------------------------------------------------------
-// Pagine legali
+// Privacy & Cookie
 
 export const LEGAL = {
-  updated: 'Ultimo aggiornamento: 6 dicembre 2026',
   privacy: [
     {
       heading: 'Titolare del trattamento',
       paragraphs: [
-        'Il titolare del trattamento è Maria Teresa Rogani, MTR Design, P. IVA 02136780430, Macerata (Marche). Per qualunque richiesta puoi scrivere a info@mtrdesign.me.',
+        'Il titolare del trattamento dei dati è Maria Teresa Rogani (MTR Design), con sede a Macerata (MC). Email: info@mtrdesign.me.',
       ],
     },
     {
-      heading: 'Dati e modulo contatti',
+      heading: 'Dati raccolti',
       paragraphs: [
-        'Il modulo di contatti del sito non invia dati: prepara un messaggio e apre WhatsApp con il testo già pronto. I dati inseriti nel modulo restano nel tuo browser e non vengono trasmessi dal sito.',
-        'Quando scegli di inviare il messaggio tramite WhatsApp, si applica l’informativa sulla privacy di WhatsApp. I dati che ricevo (nome, email, tipologia di progetto, testo del messaggio) vengono usati solo per rispondere alla tua richiesta.',
+        'Il sito non raccoglie dati personali tramite form. I contatti avvengono tramite WhatsApp o email diretta. Se in futuro verranno aggiunti form di contatto, questa informativa verrà aggiornata.',
+        'I dati inseriti nel calcolatore di preventivo (tipo di attività, numero di persone, stato del sito, obiettivi) non vengono inviati a nessun server: restano nel browser e vengono usati solo per comporre il messaggio WhatsApp.',
       ],
     },
     {
-      heading: 'Pulsanti di condivisione degli articoli',
+      heading: 'Cookie e tracciamento',
       paragraphs: [
-        'I pulsanti di condivisione di WhatsApp, LinkedIn e Facebook si aprono solo se li selezioni. Nessun dato viene inviato a questi servizi prima della tua scelta.',
+        'Il sito non utilizza cookie proprietari di tracciamento né analytics. I cookie di terze parti (Google Fonts, eventuali widget) vengono caricati solo previo consenso esplicito tramite il banner cookie.',
+        'Le preferenze cookie vengono salvate nel localStorage del browser e non vengono inviate a nessun server.',
+      ],
+    },
+    {
+      heading: 'Servizi di terze parti',
+      paragraphs: [
+        'Il sito può includere risorse di terze parti (font, icone, widget di condivisione social). Queste risorse vengono caricate solo previo consenso dell’utente. I pulsanti di condivisione per WhatsApp, LinkedIn e Facebook si aprono solo se li selezioni. Nessun dato viene inviato a questi servizi prima della tua scelta.',
       ],
     },
     {
@@ -549,7 +515,7 @@ export const LEGAL = {
       ],
     },
     {
-      heading: 'Diritti dell’interessato',
+      heading: 'Diritti dell\'interessato',
       paragraphs: [
         'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, e opporti al loro trattamento, scrivendo a info@mtrdesign.me. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.',
       ],
@@ -578,18 +544,6 @@ export const LEGAL = {
       heading: 'Preferenze e consenso',
       paragraphs: [
         'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
-      ],
-    },
-    {
-      heading: 'Contenuti esterni',
-      paragraphs: [
-        'Le risorse di terze parti, come i servizi di condivisione degli articoli, vengono caricate solo previo consenso e solo dopo che hai scelto di usarle. I pulsanti di condivisione si aprono solo se li selezioni.',
-      ],
-    },
-    {
-      heading: 'Come gestire le preferenze',
-      paragraphs: [
-        'Puoi modificare le tue preferenze in qualsiasi momento dal pulsante “Preferenze cookie” nel footer e nella cookie policy. Da qui puoi accettare tutti i servizi o mantenere solo quelli necessari.',
       ],
     },
     {
