@@ -1,1 +1,103 @@
-PLACEHOLDER
+import { BracketLink } from '../components/BracketLink'
+import { ButtonArrow, ButtonLink } from '../components/Button'
+import { PageHeader, SectionHeading } from '../components/PageHeader'
+import { SITE_CODE } from '../siteCode'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
+
+export function SiteInCodice() {
+  useDocumentTitle('Sito su misura in codice', 'Come funziona la consegna di un sito in codice: repository GitHub, deploy Vercel, documentazione e passaggio del progetto al cliente.')
+  return (
+    <>
+      <PageHeader
+        eyebrow={SITE_CODE.eyebrow}
+        title={SITE_CODE.title as [string, string]}
+        intro={SITE_CODE.intro}
+        aside={
+          <ButtonLink to="/contatti" iconRight={<ButtonArrow />} className="self-start">
+            Parliamone
+          </ButtonLink>
+        }
+      />
+
+      <section aria-labelledby="ricevi" className="container-page py-16">
+        <SectionHeading id="ricevi" eyebrow="Cosa ricevi" title="Tutto passa sul tuo account." />
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {SITE_CODE.receive.map((r, i) => (
+            <li key={r.title} className="flex flex-col rounded-[var(--radius-md)] bg-mist p-6">
+              <span className="text-[13px] text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-4 font-display text-[1.6rem]">{r.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{r.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="come-funziona" className="border-y border-line">
+        <div className="container-page py-16">
+          <SectionHeading id="come-funziona" eyebrow="Come funziona" title="Quattro tappe." />
+          <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {SITE_CODE.steps.map((s, i) => (
+              <li key={s.title} className="flex min-h-56 flex-col justify-between rounded-[var(--radius-md)] bg-paper p-6 ring-1 ring-line">
+                <span className="font-figure text-[clamp(2.5rem,2rem+1.5vw,3.5rem)] leading-none">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="font-display text-[1.75rem]">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="confronto" className="container-page py-16">
+        <SectionHeading id="confronto" eyebrow="Confronto" title={SITE_CODE.compareTitle} />
+        <div className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[640px] border-separate border-spacing-y-3 text-left">
+            <thead>
+              <tr className="text-[12px] text-muted">
+                <th scope="col" className="font-medium">
+                  Criterio
+                </th>
+                <th scope="col" className="font-medium">
+                  Formula Sito Gestito
+                </th>
+                <th scope="col" className="font-medium">
+                  Sito su misura in codice
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {SITE_CODE.compare.map((row) => (
+                <tr key={row.criterion} className="align-top text-[15px] leading-relaxed">
+                  <th scope="row" className="rounded-l-[var(--radius-sm)] bg-mist p-4 pr-6 font-medium text-ink">
+                    {row.criterion}
+                  </th>
+                  <td className="bg-mist p-4 pr-6 text-muted">{row.managed}</td>
+                  <td className="rounded-r-[var(--radius-sm)] bg-mist p-4 text-muted">{row.code}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-10 flex flex-wrap gap-6">
+          <BracketLink to="/faq">Domande su prezzi e tempi</BracketLink>
+        </div>
+      </section>
+
+      <section aria-labelledby="codice-cta" className="bg-signal">
+        <div className="container-page grid gap-10 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 id="codice-cta" className="font-display text-[clamp(2.5rem,1.2rem+5vw,5.5rem)] leading-[0.9]">
+            Raccontami cosa vuoi realizzare.
+            <span className="block text-ink/60">Parliamone.</span>
+          </h2>
+          <div className="flex flex-col items-start gap-6">
+            <p className="max-w-md text-[17px] leading-relaxed">Preventivo scritto, nessun costo nascosto, pagamento a rate possibile.</p>
+            <ButtonLink to="/contatti" size="lg" iconRight={<ButtonArrow />}>
+              {SITE_CODE.cta.button}
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
