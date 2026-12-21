@@ -1,0 +1,45 @@
+# MTR Design — M. Teresa Rogani
+
+> Web Designer & AI Developer. Slogan: “Il digitale, più umano.” Tema: Umanesimo Digitale.
+> Sede: Macerata, Marche. Lavoro online in tutta Italia. Lingua: italiano.
+
+## Contatti
+- Email: info@mtrdesign.me
+- Telefono / WhatsApp: +39 379 360 3321
+- P. IVA: 02136780430
+- Sito: https://www.mtrdesign.me
+- Modulo contatti: https://www.mtrdesign.me/contatti (prepara un messaggio WhatsApp; il sito non invia dati)
+
+## Pagine
+- [Home](https://www.mtrdesign.me/): presentazione, pilastri del metodo, per chi lavoro con autovalutazione, FAQ, contatti.
+- [Chi sono & Metodo](https://www.mtrdesign.me/chi-sono): bio, formazione, 6 aree di competenza, metodo in 3 tappe.
+- [Servizi & Formule](https://www.mtrdesign.me/servizi): 6 servizi con prezzi di partenza, nota e contatti.
+- [Sito su misura in codice](https://www.mtrdesign.me/sito-in-codice): cosa ricevi, 4 tappe, confronto con Sito Gestito.
+- [Blog & News](https://www.mtrdesign.me/blog): articoli su design, web e intelligenza artificiale.
+- [Articolo: Intelligenza artificiale e design](https://www.mtrdesign.me/blog/intelligenza-artificiale-design): 6 dicembre 2026, 5 minuti di lettura.
+- [FAQ](https://www.mtrdesign.me/faq): 11 domande in 4 gruppi.
+- [Contatti](https://www.mtrdesign.me/contatti): modulo, telefono, WhatsApp, sede.
+- [Privacy policy](https://www.mtrdesign.me/privacy-policy)
+- [Cookie policy](https://www.mtrdesign.me/cookie-policy)
+
+## Servizi e prezzi di partenza
+- Consulenza strategica & UX/UI — da 150 €
+- Landing page — da 500 €
+- Siti web & web app su misura — da 1.500 €
+- Formula “Sito Gestito” (WaaS) — da 1.500 € + 59 €/mese
+- Identità visiva & grafica — da 600 €
+- Gestione di siti e account CMS esistenti — da 79 €/mese
+
+Condizioni: preventivo scritto prima di decidere, nessun costo nascosto, pagamento a rate possibile.
+Tempi: landing page in pochi giorni; sito o web app articolati fino a un paio di mesi. Tempi e costi finali nel preventivo scritto.
+
+## Metodo
+1. Ascolto e direzione
+2. Progetto e costruisco
+3. Verifico e accompagno
+
+## Progetti selezionati
+- Dewlab — E-commerce (esempio live: https://dewlab-skincare-shop-l6ltq9.freebuff.site/)
+- Biblioteca Digitale — Web app
+- A.M.A. La Pizza — Landing page
+- Carta Viva — Identità visiva

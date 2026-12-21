@@ -8,7 +8,7 @@ export function Wordmark({ tone = 'ink', className, size = 'md' }: { tone?: 'ink
   return (
     <Link
       to="/"
-      aria-label={`${SITE.name}, home`}
+      aria-label={`${SITE.name}, torna alla home`}
       className={cx('inline-flex min-h-10 items-center gap-2.5 font-display tracking-[-0.03em]', size === 'md' ? 'text-[19px]' : 'text-[28px]', tone === 'ink' ? 'text-ink' : 'on-dark text-white', className)}
     >
       <svg viewBox="0 0 24 24" aria-hidden className={size === 'md' ? 'size-5' : 'size-7'}>

@@ -42,12 +42,13 @@ export function Header() {
       >
         <div className="container-page flex h-[72px] items-center justify-between gap-6">
           <Wordmark />
-          <nav aria-label="Primary" className="hidden lg:block">
+          <nav aria-label="Menu principale" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
+                    end={n.to === '/'}
                     className={({ isActive }) =>
                       cx('inline-flex h-10 items-center rounded-full px-4 text-[14px] font-medium transition-colors hover:bg-mist', isActive ? 'bg-mist text-ink' : 'text-muted hover:text-ink')
                     }
@@ -59,8 +60,8 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <ButtonLink to="/contact" size="sm" iconRight={<ButtonArrow />} className="max-[359px]:hidden">
-              Start a project
+            <ButtonLink to="/contatti" size="sm" iconRight={<ButtonArrow />} className="max-[359px]:hidden">
+              Parliamone
             </ButtonLink>
             <MenuButton open={open} onClick={() => setOpen(true)} className="lg:hidden" />
           </div>

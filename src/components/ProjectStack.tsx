@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import type { Project } from '../content'
 import { cx } from '../lib/cx'
-import { BracketLink } from './BracketLink'
+import { BracketExternal, BracketLink } from './BracketLink'
 
 const toneClass: Record<Project['tone'], string> = {
   signal: 'bg-signal text-ink',
@@ -9,30 +9,27 @@ const toneClass: Record<Project['tone'], string> = {
   ash: 'bg-[#d8d8d6] text-ink',
 }
 
-/** The bold project card: "HOUSE 01 / TOKYO, JP 2026 / CONCRETE RESIDENCE". */
-export function ProjectPlate({ project, force, className, interactive = true }: { project: Project; force?: 'hover' | 'focus'; className?: string; interactive?: boolean }) {
-  const [a, b] = project.kind.split(' ')
+/** The bold project card: project name, category and "MTR Design". */
+function ProjectPlate({ project, force, className, interactive = true }: { project: Project; force?: 'hover' | 'focus'; className?: string; interactive?: boolean }) {
   return (
     <div className={cx('relative flex aspect-square flex-col items-center rounded-[var(--radius-lg)] [container-type:inline-size] px-[6%] pt-[7%] pb-[6%] shadow-[var(--shadow-card)]', toneClass[project.tone], className)}>
       <span aria-hidden className="round absolute top-[5%] right-[5%] size-[clamp(8px,0.8vw,12px)] rounded-full bg-ink" />
       <p className="w-full text-center font-display text-[clamp(1.3rem,10.6cqw,3.65rem)] leading-[0.9]">
-        <span className="block">
-          {project.noun} {project.index}
-        </span>
-        <span className="flex justify-center gap-[0.5em]">
-          <span>
-            {project.city}, {project.country}
-          </span>
-          <span>{project.year}</span>
-        </span>
-        <span className="block">{a}</span>
-        <span className="block">{b}</span>
+        <span className="block">{project.name}</span>
+        <span className="mt-[0.15em] block">{project.category}</span>
+        <span className="mt-[0.15em] block">MTR Design</span>
       </p>
       <div className="mt-auto">
         {interactive ? (
-          <BracketLink to={`/work/${project.slug}`} force={force} aria-label={`View project: ${project.name}`} className="text-[13px]">
-            View project
-          </BracketLink>
+          project.href ? (
+            <BracketExternal href={project.href} aria-label={`Apri il sito ${project.name}`} className="text-[13px]">
+              Vedi il progetto
+            </BracketExternal>
+          ) : (
+            <BracketLink to="/contatti" force={force} aria-label={`Parliamone di ${project.name}`} className="text-[13px]">
+              Parliamone
+            </BracketLink>
+          )
         ) : null}
       </div>
     </div>
@@ -40,7 +37,7 @@ export function ProjectPlate({ project, force, className, interactive = true }: 
 }
 
 /**
- * Two plates stacked: the front one links to its project, the one peeking out
+ * Two plates stacked: the front one links to contact, the one peeking out
  * behind is a button that brings it to the front.
  */
 export function ProjectStack({ front, back, onBringForward, className }: { front: Project; back: Project; onBringForward: () => void; className?: string }) {
@@ -57,7 +54,7 @@ export function ProjectStack({ front, back, onBringForward, className }: { front
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="block size-full rounded-[var(--radius-lg)] text-left focus-visible:outline-offset-4"
         >
-          <span className="sr-only">Show {back.name}</span>
+          <span className="sr-only">Mostra {back.name}</span>
           <span aria-hidden className="block size-full">
             <ProjectPlate project={back} interactive={false} className="size-full" />
           </span>

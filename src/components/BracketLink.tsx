@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 
 import { cx } from '../lib/cx'
 
-/** The studio's signature label: `{  EXPLORE THE WORK  }`. Braces spread on hover. */
+/** The signature label: `{  EXPLORE  }`. Braces spread on hover. */
 function Inner({ children }: { children: ReactNode }) {
   return (
     <>
@@ -33,11 +33,12 @@ export function BracketLink({ tone = 'ink', force, className, children, ...rest 
   )
 }
 
-export function BracketButton({ tone = 'ink', force, className, children, type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'ink' | 'light'; force?: 'hover' | 'focus' }) {
+/** Same bracket link, for external addresses. */
+export function BracketExternal({ tone = 'ink', className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { tone?: 'ink' | 'light' }) {
   return (
-    <button type={type} data-force={force} className={cls(tone, className)} {...rest}>
+    <a className={cls(tone, className)} target="_blank" rel="noreferrer" {...rest}>
       <Inner>{children}</Inner>
-    </button>
+    </a>
   )
 }
 

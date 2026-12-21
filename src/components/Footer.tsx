@@ -1,73 +1,80 @@
 import { Link } from 'react-router'
 
-import { FOOTER, NAV, SITE } from '../content'
-import { NewsletterForm } from './NewsletterForm'
+import { FOOTER, SITE, WHATSAPP_URL } from '../content'
+import { openCookiePrefs } from './CookiePrefs'
+import { buttonClass } from './Button'
 import { Spark } from './Spark'
 import { Wordmark } from './Wordmark'
 
 export function Footer() {
   return (
     <footer className="on-dark bg-night text-white">
-      <div className="container-page grid gap-12 pt-20 pb-12 lg:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="container-page grid grid-cols-1 gap-12 pt-20 pb-12 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div className="max-w-md">
           <Wordmark tone="light" size="lg" />
-          <p className="mt-5 text-[15px] text-night-muted">{FOOTER.pitch}</p>
-          <h2 className="mt-10 font-display text-[1.75rem]">{FOOTER.newsletter.title}</h2>
-          <p className="mt-2 text-[15px] text-night-muted">{FOOTER.newsletter.body}</p>
-          <NewsletterForm className="mt-6" />
+          <p className="mt-5 text-[15px] text-night-muted">
+            {SITE.fullName} — {SITE.role}. {FOOTER.pitch}
+          </p>
+          <h2 className="mt-10 font-display text-[1.75rem]">{FOOTER.invite.title}</h2>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/contatti" className={buttonClass('solid', 'sm')}>
+              {FOOTER.invite.primary}
+            </Link>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={buttonClass('outline-light', 'sm')}>
+              {FOOTER.invite.secondary}
+            </a>
+          </div>
         </div>
-        <nav aria-label="Footer">
-          <h2 className="label-track text-night-muted">Pages</h2>
+        <nav aria-label="Esplora">
+          <h2 className="label-track text-night-muted">{FOOTER.exploreTitle}</h2>
           <ul className="mt-5 grid grid-cols-2 gap-x-6">
-            {NAV.map((n) => (
+            {FOOTER.explore.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="link-underline inline-flex min-h-10 min-w-10 items-center text-[15px]">
                   {n.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/styleguide" className="link-underline inline-flex min-h-10 min-w-10 items-center text-[15px]">
-                Style guide
-              </Link>
-            </li>
           </ul>
         </nav>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-          {SITE.offices.map((o) => (
-            <div key={o.city}>
-              <h2 className="flex items-center gap-2 label-track text-night-muted">
-                <Spark className="size-4" /> {o.city}
-              </h2>
-              <address className="mt-4 text-[15px] leading-relaxed not-italic">
-                {o.lines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-                <span className="mt-1 block text-night-muted">{o.hours}</span>
-              </address>
-            </div>
-          ))}
-        </div>
+        <nav aria-label="Contatti">
+          <h2 className="label-track text-night-muted">{FOOTER.contactTitle}</h2>
+          <address className="mt-5 flex flex-col items-start gap-1 text-[15px] leading-relaxed not-italic">
+            <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
+              {SITE.phoneDisplay}
+            </a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 min-w-10 items-center">
+              WhatsApp
+            </a>
+            <Link to="/contatti" className="link-underline inline-flex min-h-10 min-w-10 items-center">
+              Modulo di contatto
+            </Link>
+            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
+              {SITE.email}
+            </a>
+            <span className="mt-2 inline-flex items-center gap-2 text-night-muted">
+              <Spark className="size-4" /> {SITE.location}
+            </span>
+          </address>
+        </nav>
       </div>
       <div className="container-page flex flex-col gap-4 border-t border-night-line py-6 text-[13px] text-night-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {SITE.name}
+          © {new Date().getFullYear()} {SITE.fullName} — {SITE.name} · P. IVA {SITE.vat}
         </p>
-        <ul className="flex flex-wrap gap-x-6">
-          <li>
-            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 min-w-10 items-center hover:text-white">
-              {SITE.email}
-            </a>
-          </li>
-          {SITE.social.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 min-w-10 items-center hover:text-white">
-                {s.label}
-              </a>
+        <ul className="flex flex-wrap items-center gap-x-6">
+          {FOOTER.legal.map((l) => (
+            <li key={l.to}>
+              <Link to={l.to} className="link-underline inline-flex min-h-10 min-w-10 items-center hover:text-white">
+                {l.label}
+              </Link>
             </li>
           ))}
+          <li>
+            <button type="button" onClick={openCookiePrefs} className="link-underline inline-flex min-h-10 min-w-10 items-center hover:text-white">
+              {FOOTER.cookieButton}
+            </button>
+          </li>
         </ul>
       </div>
     </footer>

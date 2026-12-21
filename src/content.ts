@@ -1,44 +1,32 @@
-// Every string, figure and piece of seed data on the site lives here.
-// Change the studio's name, projects, people and copy in this one file.
+// Every string, figure and piece of data on the site lives here.
+// Fonte unica: testi, servizi, FAQ, articoli, progetti e dati di MTR Design.
 
 export const SITE = {
-  name: 'Plinth Studio',
-  short: 'Plinth',
-  role: 'Architecture and interiors',
-  founded: 2012,
-  email: 'studio@plinth.example',
-  press: 'press@plinth.example',
-  careers: 'jobs@plinth.example',
-  phone: '+81 3 5555 0142',
-  offices: [
-    { city: 'Tokyo', lines: ['3-14-2 Kanda Ogawamachi', 'Chiyoda, Tokyo 101-0052'], hours: 'Mon to Fri, 9:30 to 18:30 JST' },
-    { city: 'Lisbon', lines: ['Rua das Janelas Verdes 41', '1200-690 Lisboa'], hours: 'Mon to Fri, 9:00 to 18:00 WET' },
-  ],
-  social: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Are.na', href: 'https://are.na' },
-  ],
+  name: 'MTR Design',
+  fullName: 'Maria Teresa Rogani',
+  role: 'Web Designer & AI Developer',
+  email: 'info@mtrdesign.me',
+  phoneDisplay: '379 360 3321',
+  whatsapp: '393793603321',
+  vat: '02136780430',
+  location: 'Macerata, Marche',
+  education: ['Diploma Grafica Pubblicitaria', 'Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata'],
 }
 
-// ---------------------------------------------------------------------------
-// Photography. Every image on the site is picked by key from this one map, so
-// swapping in real photography means changing `src` (a file in public/images
-// or any URL) and `alt` here. The placeholders are drawn SVG scenes plus a few
-// stock photos.
+export const WHATSAPP_URL = `https://wa.me/${SITE.whatsapp}`
 
 export const PHOTOS = {
-  monolith: { src: '/images/monolith.webp', alt: 'A board-marked concrete house with a long dark window, standing on a court of grey pebbles' },
-  cantilever: { src: '/images/cantilever.webp', alt: 'A cantilevered concrete house at dusk, lit from within, over a dark gravel garden' },
-  courtyard: { src: '/images/courtyard.webp', alt: 'A walled concrete courtyard with a single maple and a black reflecting pool' },
-  pavilion: { src: '/images/pavilion.webp', alt: 'A long pavilion with a thin roof on slender columns over a tidal marsh' },
-  stair: { src: '/images/stair.webp', alt: 'A concrete stair lit by a tall slot of daylight' },
-  stack: { src: '/images/stack.webp', alt: 'Stacked, offset concrete volumes of a hillside hotel with planted terraces above the sea' },
-  timber: { src: '/images/timber.webp', alt: 'A gabled house clad in charred timber in a snowy meadow, its glass wall glowing' },
-  gallery: { src: '/images/gallery.webp', alt: 'An empty white gallery under a long skylight with a single bench' },
-  lobby: { src: '/images/lobby.webp', alt: 'A lobby with a curved limewash wall and a long travertine reception desk' },
-  studio: { src: '/images/studio.webp', alt: 'The Lisbon studio: a long oak table with drawings and samples under tall windows' },
-  workshop: { src: '/images/workshop.webp', alt: 'Card and timber models on a worktable in the studio workshop' },
+  monolith: { src: '/images/monolith.webp', alt: 'Casa in cemento a vista con una lunga finestra scura su un cortile di ciottoli grigi' },
+  cantilever: { src: '/images/cantilever.webp', alt: 'Casa in cemento a sbalzo al crepuscolo, illuminata dall’interno' },
+  courtyard: { src: '/images/courtyard.webp', alt: 'Cortile in cemento con un acero e una vasca nera riflettente' },
+  pavilion: { src: '/images/pavilion.webp', alt: 'Padiglione con un tetto sottile su colonne snelle' },
+  stair: { src: '/images/stair.webp', alt: 'Scala in cemento illuminata da una fessura di luce' },
+  stack: { src: '/images/stack.webp', alt: 'Volumi in cemento sfalsati con terrazze piantumate' },
+  timber: { src: '/images/timber.webp', alt: 'Casa con tetto a due falde rivestita in legno scuro' },
+  gallery: { src: '/images/gallery.webp', alt: 'Galleria vuota e luminosa con una panca' },
+  lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
+  studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
+  workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
   personA: { src: '/images/person-a.webp', alt: '' },
   personB: { src: '/images/person-b.webp', alt: '' },
   personC: { src: '/images/person-c.webp', alt: '' },
@@ -53,452 +41,286 @@ export const PHOTOS = {
 export type PhotoKey = keyof typeof PHOTOS
 
 // ---------------------------------------------------------------------------
-// Navigation
+// Navigazione
 
 export const NAV = [
-  { to: '/work', label: 'Work' },
-  { to: '/studio', label: 'Studio' },
-  { to: '/services', label: 'Services' },
-  { to: '/journal', label: 'Journal' },
-  { to: '/careers', label: 'Careers' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/chi-sono', label: 'Chi sono' },
+  { to: '/servizi', label: 'Servizi' },
+  { to: '/blog', label: 'Blog / News' },
 ] as const
 
 // ---------------------------------------------------------------------------
-// Projects
-
-export const TYPOLOGIES = ['Residential', 'Cultural', 'Hospitality', 'Workplace', 'Interiors'] as const
-export type Typology = (typeof TYPOLOGIES)[number]
-
-export type ProjectStatus = 'Completed' | 'On site' | 'In design'
+// Progetti selezionati
 
 export type Project = {
   slug: string
   index: string
   name: string
-  /** Card label, e.g. "House" in "House 01". */
-  noun: string
-  /** Two words, set on two lines on the home card. */
-  kind: string
-  city: string
-  country: string
-  year: number
-  typology: Typology
-  status: ProjectStatus
-  area: number
+  category: string
+  /** Optional live site link; shows the project as a live example. */
+  href?: string
   tone: 'signal' | 'flare' | 'ash'
   cover: PhotoKey
   gallery: PhotoKey[]
-  summary: string
-  quote: string
-  body: string[]
-  metrics: { value: number; unit: string; label: string }[]
-  principles: [string, string][]
-  client: string
-  team: string[]
 }
 
 export const PROJECTS: Project[] = [
-  {
-    slug: 'casa-noma',
-    index: '01',
-    name: 'Casa Noma',
-    noun: 'House',
-    kind: 'Concrete residence',
-    city: 'Tokyo',
-    country: 'JP',
-    year: 2026,
-    typology: 'Residential',
-    status: 'Completed',
-    area: 420,
-    tone: 'signal',
-    cover: 'monolith',
-    gallery: ['monolith', 'cantilever', 'stair', 'courtyard'],
-    summary: 'A concrete residence shaped around daylight, privacy and a quiet central courtyard.',
-    quote: 'Concrete, light and landscape shaped into one quiet residence.',
-    body: [
-      'Casa Noma sits on a narrow lot between two busy streets. The brief asked for privacy without losing light, openness, or a connection to the garden the family had tended for thirty years.',
-      'We answered with a closed concrete shell and an open heart. Every room faces a central courtyard; deep reveals pull daylight into the plan while keeping the street out of view. The board-marked walls were cast in local cedar, and the timber was reused for the joinery.',
-      'The house is heated by the ground and cooled by the courtyard. Ninety-five percent of the floor area is lit by daylight for most of the year.',
-    ],
-    metrics: [
-      { value: 95, unit: '%', label: 'Daylight access' },
-      { value: 70, unit: '%', label: 'Local materials' },
-      { value: 420, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'Every room borrows daylight from the courtyard.'],
-      ['Material', 'Cedar-boarded concrete, reused as joinery.'],
-      ['Proportion', 'A 2.7 m grid sets every wall and opening.'],
-      ['Program', 'Three generations, one shared ground floor.'],
-    ],
-    client: 'Private client',
-    team: ['Aiko Mori', 'Tomás Reis', 'Hana Ito'],
-  },
-  {
-    slug: 'saltmarsh-pavilion',
-    index: '02',
-    name: 'Saltmarsh Pavilion',
-    noun: 'Pavilion',
-    kind: 'Visitor pavilion',
-    city: 'Aarhus',
-    country: 'DK',
-    year: 2025,
-    typology: 'Cultural',
-    status: 'Completed',
-    area: 780,
-    tone: 'flare',
-    cover: 'pavilion',
-    gallery: ['pavilion', 'gallery', 'courtyard'],
-    summary: 'A thin roof over a tidal marsh: a visitor centre that floats above the water line.',
-    quote: 'A roof, some columns and the horizon. Nothing else was needed.',
-    body: [
-      'The pavilion welcomes visitors to a protected marsh. It had to stand on soft ground, flood twice a year and disappear against a long, flat horizon.',
-      'A single steel-framed roof, 64 metres long, rests on slender columns driven into the marsh. Glazing is set back under the overhang so the building reads as a shadow line, not a wall.',
-    ],
-    metrics: [
-      { value: 88, unit: '%', label: 'Daylight access' },
-      { value: 64, unit: 'm', label: 'Roof span' },
-      { value: 780, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'A deep overhang tempers low winter sun.'],
-      ['Material', 'Galvanised steel and recycled oak decking.'],
-      ['Proportion', 'Columns every 7.2 m, matched to the decking.'],
-      ['Program', 'Exhibition, café and a classroom for schools.'],
-    ],
-    client: 'Aarhus Nature Trust',
-    team: ['Tomás Reis', 'Lena Varga'],
-  },
-  {
-    slug: 'lumen-stair-house',
-    index: '03',
-    name: 'Lumen Stair House',
-    noun: 'House',
-    kind: 'Narrow townhouse',
-    city: 'Kyoto',
-    country: 'JP',
-    year: 2024,
-    typology: 'Residential',
-    status: 'Completed',
-    area: 186,
-    tone: 'ash',
-    cover: 'stair',
-    gallery: ['stair', 'monolith', 'gallery'],
-    summary: 'A four-storey townhouse organised around a single stair and one tall slot of light.',
-    quote: 'The stair is the house. Everything else hangs off it.',
-    body: [
-      'On a plot only 4.5 metres wide, the stair takes the full depth of the house. A slot window, 11 metres tall, lights it from top to bottom.',
-      'Rooms open off the landings at half levels, so the house feels larger than its footprint and every floor sees the sky.',
-    ],
-    metrics: [
-      { value: 92, unit: '%', label: 'Daylight access' },
-      { value: 4.5, unit: 'm', label: 'Plot width' },
-      { value: 186, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'One slot window lights four floors.'],
-      ['Material', 'In-situ concrete, lime plaster, white oak.'],
-      ['Proportion', 'Half levels at 1.35 m keep views connected.'],
-      ['Program', 'A family of four and a home studio.'],
-    ],
-    client: 'Private client',
-    team: ['Aiko Mori', 'Kenji Sato'],
-  },
-  {
-    slug: 'terrace-hotel',
-    index: '04',
-    name: 'Terrace Hotel',
-    noun: 'Hotel',
-    kind: 'Terraced hotel',
-    city: 'Lisbon',
-    country: 'PT',
-    year: 2027,
-    typology: 'Hospitality',
-    status: 'On site',
-    area: 3400,
-    tone: 'signal',
-    cover: 'stack',
-    gallery: ['stack', 'lobby', 'studio'],
-    summary: 'Forty-two rooms in stacked, offset volumes, each with its own planted terrace.',
-    quote: 'Every room has a garden, and every garden has a view of the river.',
-    body: [
-      'The hotel steps down a steep site above the Tagus. Four concrete volumes are offset so the roof of each becomes a garden for the floor above.',
-      'Interiors are calm and mineral: travertine, limewash and oak, with the river as the only colour.',
-    ],
-    metrics: [
-      { value: 42, unit: '', label: 'Rooms' },
-      { value: 1200, unit: 'm²', label: 'Planted terraces' },
-      { value: 3400, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'Deep reveals shade rooms from the west sun.'],
-      ['Material', 'Pigmented concrete matched to local stone.'],
-      ['Proportion', 'Volumes offset by one room width.'],
-      ['Program', 'Rooms, a restaurant and a public roof garden.'],
-    ],
-    client: 'Casa Tejo Hotels',
-    team: ['Tomás Reis', 'Inês Duarte', 'Lena Varga'],
-  },
-  {
-    slug: 'black-barn',
-    index: '05',
-    name: 'Black Barn',
-    noun: 'House',
-    kind: 'Country house',
-    city: 'Niseko',
-    country: 'JP',
-    year: 2023,
-    typology: 'Residential',
-    status: 'Completed',
-    area: 240,
-    tone: 'flare',
-    cover: 'timber',
-    gallery: ['timber', 'studio', 'courtyard'],
-    summary: 'A charred-larch house with one big room that opens to the fields in summer.',
-    quote: 'Built like a barn, lived in like a house.',
-    body: [
-      'A simple gabled form clad in charred larch, Black Barn is a weekend house for a family who ski in winter and farm in summer.',
-      'Its south wall slides open completely, turning the living room into a covered porch.',
-    ],
-    metrics: [
-      { value: 80, unit: '%', label: 'Timber by volume' },
-      { value: 9, unit: 'm', label: 'Ridge height' },
-      { value: 240, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'A full-width opening faces the low sun.'],
-      ['Material', 'Charred larch, cut within 40 km.'],
-      ['Proportion', 'A 45° roof sheds two metres of snow.'],
-      ['Program', 'One big room, four small bedrooms.'],
-    ],
-    client: 'Private client',
-    team: ['Kenji Sato', 'Hana Ito'],
-  },
-  {
-    slug: 'kanda-courtyard-offices',
-    index: '06',
-    name: 'Kanda Courtyard',
-    noun: 'Office',
-    kind: 'Studio offices',
-    city: 'Tokyo',
-    country: 'JP',
-    year: 2026,
-    typology: 'Workplace',
-    status: 'In design',
-    area: 1650,
-    tone: 'ash',
-    cover: 'courtyard',
-    gallery: ['courtyard', 'gallery', 'monolith'],
-    summary: 'Offices for creative firms around a walled garden in the centre of the block.',
-    quote: 'A garden first, then the desks around it.',
-    body: [
-      'The courtyard is carved out of a dense city block and planted with a single maple. Five floors of studios look into it.',
-      'Floors are left open, with concrete cores and exposed services, so tenants can shape their own space.',
-    ],
-    metrics: [
-      { value: 90, unit: '%', label: 'Desks with daylight' },
-      { value: 5, unit: '', label: 'Floors' },
-      { value: 1650, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'Every desk is within 7 m of a window.'],
-      ['Material', 'Exposed concrete and recycled steel.'],
-      ['Proportion', 'A 3.6 m structural grid.'],
-      ['Program', 'Studios, a shared kitchen and a gallery.'],
-    ],
-    client: 'Ogawamachi Estates',
-    team: ['Aiko Mori', 'Kenji Sato', 'Lena Varga'],
-  },
-  {
-    slug: 'halcyon-lobby',
-    index: '07',
-    name: 'Halcyon Lobby',
-    noun: 'Lobby',
-    kind: 'Lobby interior',
-    city: 'Milan',
-    country: 'IT',
-    year: 2025,
-    typology: 'Interiors',
-    status: 'Completed',
-    area: 310,
-    tone: 'signal',
-    cover: 'lobby',
-    gallery: ['lobby', 'studio', 'gallery'],
-    summary: 'A travertine reception and a curved limewash wall for a residential tower lobby.',
-    quote: 'Warm stone, soft light and nothing that shouts.',
-    body: [
-      'The tower lobby was dark and over-designed. We stripped it back to a single curved wall and one long desk in banded travertine.',
-      'Light comes from a concealed cove and the tall window to the garden.',
-    ],
-    metrics: [
-      { value: 100, unit: '%', label: 'Reused flooring' },
-      { value: 14, unit: 'm', label: 'Travertine desk' },
-      { value: 310, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'A concealed cove washes the curved wall.'],
-      ['Material', 'Travertine, limewash and bronze.'],
-      ['Proportion', 'The desk runs the full length of the wall.'],
-      ['Program', 'Reception, waiting and a parcel room.'],
-    ],
-    client: 'Via Solari Residences',
-    team: ['Inês Duarte', 'Hana Ito'],
-  },
-  {
-    slug: 'kunsthal-annex',
-    index: '08',
-    name: 'Kunsthal Annex',
-    noun: 'Gallery',
-    kind: 'Gallery extension',
-    city: 'Porto',
-    country: 'PT',
-    year: 2027,
-    typology: 'Cultural',
-    status: 'In design',
-    area: 960,
-    tone: 'flare',
-    cover: 'gallery',
-    gallery: ['gallery', 'pavilion', 'stair'],
-    summary: 'Three top-lit rooms for prints and drawings, added to a nineteenth-century warehouse.',
-    quote: 'Rooms that let the work, not the building, take the light.',
-    body: [
-      'The annex adds three gallery rooms to a listed warehouse. Each is lit by a long north skylight, diffused so the works on paper are never in direct sun.',
-      'A new stair joins old and new without touching the historic facade.',
-    ],
-    metrics: [
-      { value: 3, unit: '', label: 'Top-lit galleries' },
-      { value: 50, unit: 'lux', label: 'Light on paper' },
-      { value: 960, unit: 'm²', label: 'Floor area' },
-    ],
-    principles: [
-      ['Light', 'North skylights, diffused twice.'],
-      ['Material', 'White concrete and pale oak floors.'],
-      ['Proportion', 'Rooms sized as 1 : 1.6 : 1 volumes.'],
-      ['Program', 'Galleries, a print room and a library.'],
-    ],
-    client: 'Porto Print Foundation',
-    team: ['Tomás Reis', 'Inês Duarte'],
-  },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'] },
+  { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
+  { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
+  { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
 ]
 
-export const FEATURED = ['casa-noma', 'saltmarsh-pavilion', 'terrace-hotel', 'black-barn', 'kunsthal-annex']
+export const FEATURED = PROJECTS.map((p) => p.slug)
+
+// Parole chiave della fascia nera in home
+
+export const MARQUEE = [
+  'Consulenza strategica & UX/UI',
+  'Landing page',
+  'Siti web & web app',
+  'Sito Gestito',
+  'Identità visiva & grafica',
+  'Gestione CMS',
+  'SEO & AI',
+] as const
 
 // ---------------------------------------------------------------------------
-// Home page
+// Home
 
 export const HOME = {
-  title: ['Honest spaces', 'built for living'],
-  explore: 'Explore the work',
-  view: 'View',
+  eyebrow: 'Macerata · Online ovunque',
+  title: ['Il digitale,', 'più umano.'],
+  role: SITE.role,
+  intro:
+    'Sono M. Teresa, Web Designer & AI Developer. Aiuto professionisti e piccole realtà a trasformare idee in esperienze digitali chiare, belle da vivere e semplici da usare.',
+  explore: 'Scopri chi sono',
+  view: 'Raccontami il tuo progetto',
   stats: [
-    { value: 95, unit: '%', label: 'Natural light' },
-    { value: 70, unit: '%', label: 'Local materials' },
-    { value: 38, unit: '', label: 'Buildings completed' },
+    { value: 6, unit: '', label: 'Aree di competenza' },
+    { value: 3, unit: '', label: 'Pilastri del metodo' },
+    { value: 4, unit: '', label: 'Progetti selezionati' },
   ],
-  bigWord: ['Plinth', 'studio'],
+  bigWord: ['MTR', 'design'],
   approach: {
-    label: 'Our approach',
-    lead: 'Designed for light, built for living, shaped to sit calmly within its surroundings.',
-    rest: 'Architecture should respond to context, material and the way people actually live.',
+    label: 'Il mio modo di lavorare',
+    lead: 'Un buon progetto parte dalle domande giuste.',
+    rest: 'Strategia, design e tecnologia lavorano insieme. Il risultato deve avere senso per la tua attività e per le persone che vuoi raggiungere.',
     tags: [
-      { label: 'Light first', tone: 'signal' as const },
-      { label: 'Material led', tone: 'outline' as const },
-      { label: 'Context driven', tone: 'ink' as const },
+      { label: 'Prima le persone', tone: 'signal' as const },
+      { label: 'Bellezza con un perché', tone: 'outline' as const },
+      { label: 'Soluzioni che durano', tone: 'ink' as const },
     ],
     cards: [
-      { value: 95, unit: '%', label: 'Daylight access' },
-      { value: 70, unit: '%', label: 'Local materials' },
-      { value: 12, unit: '', label: 'Years in practice' },
+      { value: 6, unit: '', label: 'Aree di competenza' },
+      { value: 3, unit: '', label: 'Pilastri del metodo' },
+      { value: 4, unit: '', label: 'Progetti selezionati' },
     ],
-    rating: '4.9 rating',
-    happy: 'Happy clients',
-    bigLabel: 'Local materials',
-    bigValue: 70,
+    rating: 'Macerata · Online ovunque',
+    happy: 'Umanesimo Digitale',
+    bigLabel: 'Aree di competenza',
+    bigValue: 6,
   },
-  selected: { title: 'Selected work', link: 'All projects' },
-  cta: { title: ['Have a site?', 'Let’s talk'], body: 'Tell us about the place, the people and the budget. We reply to every brief within three working days.', button: 'Start a project' },
+  perChi: {
+    label: 'Per chi lavoro',
+    title: ['Ogni mestiere,', 'la sua vetrina.'],
+    body: 'Gelaterie, pizzerie, negozi, laboratori: ogni attività ha bisogno di un sito che la faccia trovare e la racconti bene.',
+    businessTypes: ['Gelateria', 'Pizzeria', 'Negozio', 'Laboratorio', 'Studio', 'Artigiano', 'B&B', 'Ristorante', 'Bar', 'Professionista', 'Piccola attività', 'Altro'],
+    people: ['Solo io', '2–5 persone', '6–10 persone', 'Più di 10 persone'],
+    onlineStatus: ['Non ho un sito', 'Ho un sito da migliorare', 'Ho un sito che non mi rappresenta più', 'Vorrei solo un ritocco'],
+    goals: ['Farmi trovare e raccontarmi meglio', 'Ricevere richieste di preventivo', 'Partire con una landing page', 'Rinnovare l’identità visiva', 'Mettere in ordine la parte tecnica'],
+  },
+  faq: {
+    title: ['Qualche risposta,', 'prima di iniziare.'],
+    link: 'Tutte le FAQ',
+  },
+  selected: { title: 'Progetti selezionati', link: 'Parliamone' },
+  cta: {
+    title: ['Hai un’idea in mente?', 'Facciamole spazio, insieme.'],
+    body: 'Partiamo da una chiacchierata senza impegno: mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare.',
+    button: 'Richiedi una consulenza',
+  },
 }
 
 // ---------------------------------------------------------------------------
-// Studio page
+// Chi sono & Metodo
 
 export const STUDIO = {
-  title: ['A small studio', 'for quiet buildings'],
-  intro:
-    'Plinth is an architecture and interiors studio of 24 people in Tokyo and Lisbon. We design houses, cultural buildings, hotels and workplaces, and we stay with each project from the first site visit to the day the keys are handed over.',
+  eyebrow: 'Chi sono & Metodo',
+  title: ['Progetto il digitale', 'con sguardo umano.'],
+  intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
+  bioTitle: 'Piacere, sono Teresa.',
+  bio: [
+    'La mia storia parte dalla comunicazione visiva e dai progetti digitali. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo sempre da identità e obiettivi prima dell’aspetto visivo.',
+    'Ho un diploma in grafica pubblicitaria e una laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
+  ],
+  education: 'Formata per creare, curiosa per innovare.',
+  stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',
   stats: [
-    { value: 24, unit: '', label: 'People' },
-    { value: 38, unit: '', label: 'Buildings completed' },
-    { value: 2, unit: '', label: 'Studios' },
-    { value: 11, unit: '', label: 'Awards' },
+    { value: 6, unit: '', label: 'Aree di competenza' },
+    { value: 3, unit: '', label: 'Pilastri del metodo' },
+    { value: 3, unit: '', label: 'Tappe del percorso' },
+    { value: 4, unit: '', label: 'Progetti selezionati' },
   ],
-  values: [
-    { title: 'Light first', body: 'We start every project by tracking the sun across the site for a full day, in every season we can.' },
-    { title: 'Material led', body: 'We build with what is close: stone, timber and concrete sourced within a few hours of site wherever possible.' },
-    { title: 'Context driven', body: 'A building is a neighbour before it is an object. We draw the street before we draw the house.' },
+  skillsTitle: ['Tecnologia con', 'cura artigiana.'],
+  skillsIntro: 'Scelgo gli strumenti in base al progetto, non il contrario. Qui c’è ciò che uso davvero, dal design al codice fino alla messa online.',
+  skills: [
+    { title: 'Design & esperienza', body: 'UX/UI, architettura dell’informazione, wireframe e prototipi, design system, tipografia, accessibilità WCAG.' },
+    { title: 'Front-end', body: 'HTML5, CSS3, JavaScript, TypeScript, React, Next.js (App Router), Tailwind CSS, micro-interazioni.' },
+    { title: 'CMS & WordPress', body: 'Temi e child theme, plugin, contenuti e ruoli, blog e SEO, aggiornamenti.' },
+    { title: 'Back-end & integrazioni', body: 'API REST, Node.js / Next.js API, Python / FastAPI, Supabase / PostgreSQL, autenticazione, integrazioni AI.' },
+    { title: 'SEO & contenuti per l’AI', body: 'SEO tecnica, JSON-LD, sitemap, robots, llms.txt, testi e microcopy, Open Graph.' },
+    { title: 'Deploy & cura', body: 'Git e GitHub, Vercel, hosting e domini, backup, monitoraggio, manutenzione.' },
   ],
+  methodTitle: 'La tecnologia ha valore quando migliora la vita di chi la usa.',
+  methodBody: 'Progetto strumenti accessibili, rispettosi del tempo e delle esigenze delle persone. Un sito deve farsi capire, funzionare su mobile e aiutare a raggiungere un obiettivo.',
+  method: [
+    { title: 'Ascolto e direzione', body: 'Obiettivi, persone e priorità prima delle soluzioni.' },
+    { title: 'Progetto e costruisco', body: 'Esperienza chiara, curata e coerente con l’identità.' },
+    { title: 'Verifico e accompagno', body: 'Controllo su schermi diversi e aiuto nella gestione.' },
+  ],
+  cta: {
+    title: 'Ogni progetto inizia da una conversazione. Parliamo della tua idea.',
+    button: 'Contattami',
+  },
 }
 
-export const TEAM = [
-  { name: 'Aiko Mori', role: 'Founding partner', city: 'Tokyo', photo: 'personA' as PhotoKey },
-  { name: 'Tomás Reis', role: 'Partner', city: 'Lisbon', photo: 'personB' as PhotoKey },
-  { name: 'Inês Duarte', role: 'Head of interiors', city: 'Lisbon', photo: 'personE' as PhotoKey },
-  { name: 'Kenji Sato', role: 'Associate', city: 'Tokyo', photo: 'personD' as PhotoKey },
-  { name: 'Hana Ito', role: 'Architect', city: 'Tokyo', photo: 'personC' as PhotoKey },
-  { name: 'Lena Varga', role: 'Sustainability lead', city: 'Lisbon', photo: 'personF' as PhotoKey },
+// ---------------------------------------------------------------------------
+// Servizi & Formule
+
+type Service = {
+  id: string
+  index: string
+  title: string
+  label: string
+  price: string
+  description: string
+  forWho: string
+  includes: string[]
+  outcome: string
+}
+
+export const SERVICES: Service[] = [
+  {
+    id: 'consulenza',
+    index: '01',
+    title: 'Consulenza strategica & UX/UI',
+    label: 'Direzione e progettazione',
+    price: 'da 150 €',
+    description: 'Mettere ordine nelle idee, definire priorità, progettare percorsi intuitivi e utili.',
+    forWho: 'Parte da un’idea o ha un sito che non racconta più il proprio valore.',
+    includes: ['Messa a fuoco', 'Architettura e percorsi', 'Prototipo e verifica'],
+    outcome: 'Direzione chiara, mappa del sito, prototipo navigabile.',
+  },
+  {
+    id: 'landing',
+    index: '02',
+    title: 'Landing page',
+    label: 'Pagina singola',
+    price: 'da 500 €',
+    description: 'Pagina chiara e orientata all’azione per presentare un servizio e portare al contatto.',
+    forWho: 'Vende un servizio preciso e vuole richieste di preventivo.',
+    includes: ['Un solo obiettivo', 'Testi e struttura', 'Modulo di contatto'],
+    outcome: 'Landing online pronta a raccogliere richieste.',
+  },
+  {
+    id: 'siti',
+    index: '03',
+    title: 'Siti web & web app su misura',
+    label: 'Progetto personalizzato',
+    price: 'da 1.500 €',
+    description: 'Siti e applicazioni responsive, veloci, accessibili, costruiti sull’identità.',
+    forWho: 'Vuole un sito costruito sulla propria identità, non su un template.',
+    includes: ['Design su misura', 'Velocità e accessibilità', 'Contenuti e dettagli'],
+    outcome: 'Sito online + formazione breve.',
+  },
+  {
+    id: 'sito-gestito',
+    index: '04',
+    title: 'Formula “Sito Gestito”',
+    label: 'WaaS · Senza pensieri tecnici',
+    price: 'da 1.500 € + 59 €/mese',
+    description: 'Progetto su misura più gestione continuativa: hosting, dominio, aggiornamenti, backup, modifiche periodiche, monitoraggio, referente unico.',
+    forWho: 'Preferisce dedicarsi al proprio lavoro e lasciare a me la parte tecnica.',
+    includes: ['La parte tecnica resta a me', 'Modifiche periodiche', 'Monitoraggio e assistenza'],
+    outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
+  },
+  {
+    id: 'identita',
+    index: '05',
+    title: 'Identità visiva & grafica',
+    label: 'Identità e comunicazione',
+    price: 'da 600 €',
+    description: 'Linguaggio visivo coerente e riconoscibile: identità, materiali digitali e strumenti.',
+    forWho: 'Vuole essere riconoscibile su ogni supporto, dal biglietto al sito.',
+    includes: ['Segni e sistema', 'Materiali', 'Applicazione digitale'],
+    outcome: 'Piccolo manuale d’uso e file pronti.',
+  },
+  {
+    id: 'cms',
+    index: '06',
+    title: 'Gestione di siti e account CMS esistenti',
+    label: 'Manutenzione & gestione',
+    price: 'da 79 €/mese',
+    description: 'Siti e shop già online su WordPress, Shopify, Wix, Squarespace e altri CMS: aggiornamenti, backup, sicurezza, piccole modifiche.',
+    forWho: 'Ha già un sito o uno shop e vuole qualcuno che lo tenga in ordine.',
+    includes: ['Aggiornamenti e sicurezza', 'Contenuti e modifiche', 'Monitoraggio'],
+    outcome: 'Sito o shop sempre in ordine.',
+  },
 ]
 
-export const AWARDS = [
-  { year: 2026, name: 'Japan Institute of Architects Prize', project: 'Casa Noma' },
-  { year: 2025, name: 'Mies Crown Hall Americas shortlist', project: 'Saltmarsh Pavilion' },
-  { year: 2025, name: 'Dezeen Awards, interior of the year', project: 'Halcyon Lobby' },
-  { year: 2024, name: 'Good Design Award Gold', project: 'Lumen Stair House' },
-  { year: 2023, name: 'Wood Design Award', project: 'Black Barn' },
-]
-
-export const REVIEWS = [
-  { quote: 'They listened for months before they drew a line. The house feels like it was always there.', name: 'Yui Tanaka', role: 'Client, Casa Noma', photo: 'clientA' as PhotoKey, rating: 5 },
-  { quote: 'Calm, exact and honest about cost. Our pavilion came in on budget and on time.', name: 'Mads Holm', role: 'Director, Aarhus Nature Trust', photo: 'clientB' as PhotoKey, rating: 5 },
-  { quote: 'The team turned a dark lobby into the best room in the building.', name: 'Giulia Ferri', role: 'Via Solari Residences', photo: 'clientC' as PhotoKey, rating: 4.8 },
-]
+export const SERVICES_NOTE = {
+  title: 'Una formula davvero su misura.',
+  body: 'Ogni attività ha tempi e necessità diversi. Obiettivi, contenuti e modalità di collaborazione si definiscono insieme, con un percorso chiaro fin dall’inizio.',
+  conditions: 'Preventivo scritto prima di decidere, nessun costo nascosto, pagamento a rate possibile.',
+}
 
 // ---------------------------------------------------------------------------
-// Services page
+// Sito su misura in codice
 
-export const SERVICES = [
-  { title: 'Architecture', body: 'New buildings and extensions, from feasibility to completion.', items: ['Site and feasibility studies', 'Concept and planning', 'Technical design', 'Contract administration'] },
-  { title: 'Interiors', body: 'Rooms, furniture and lighting designed with the building, not after it.', items: ['Spatial planning', 'Joinery and furniture', 'Lighting design', 'Material and finish schedules'] },
-  { title: 'Landscape', body: 'Courtyards, gardens and roofs that make the building part of its place.', items: ['Courtyards and roof gardens', 'Planting plans', 'Water and drainage', 'Hard landscape'] },
-  { title: 'Restoration', body: 'Careful repair and reuse of older buildings, listed or not.', items: ['Condition surveys', 'Heritage consents', 'Adaptive reuse', 'Low-carbon retrofit'] },
-]
-
-export const PROCESS = [
-  { title: 'Brief', weeks: '2 to 4 weeks', body: 'We visit the site, listen, and write down what the building has to do and what it must never do.' },
-  { title: 'Feasibility', weeks: '3 to 6 weeks', body: 'Massing, light studies and an honest first cost plan, so you know what is possible before committing.' },
-  { title: 'Concept', weeks: '6 to 10 weeks', body: 'Plans, sections, models and a material palette. The design is agreed in principle.' },
-  { title: 'Planning', weeks: '8 to 16 weeks', body: 'We prepare and submit the planning or building permit application and handle consultation.' },
-  { title: 'Technical', weeks: '10 to 20 weeks', body: 'Detailed drawings and specifications, ready for builders to price and build from.' },
-  { title: 'On site', weeks: 'Construction period', body: 'We visit site weekly, check quality, approve payments and hand over the finished building.' },
-]
-
-export const FAQS = [
-  { q: 'How do you charge for your work?', a: 'Most projects are a fixed fee for each stage, agreed before we start that stage. For very small or uncertain projects we can work to an hourly rate with a cap.' },
-  { q: 'What is the smallest project you take on?', a: 'We take on houses and interiors from around 80 m², and smaller pieces of work for existing clients.' },
-  { q: 'Do you work outside Japan and Portugal?', a: 'Yes. We have built in Denmark, Italy and Korea, working with a local architect of record where needed.' },
-  { q: 'Can you work with a builder we already know?', a: 'Of course. We can run a competitive tender or negotiate with a builder you trust.' },
-  { q: 'How long does a typical house take?', a: 'From first meeting to moving in, usually 18 to 30 months, depending on planning and the size of the build.' },
-]
+export const SITE_CODE = {
+  eyebrow: 'Sito su misura in codice',
+  title: ['Il sito è tuo,', 'davvero.'],
+  intro:
+    'Progetto, costruisco e consegno tutto: repository, codice e deploy passano sul tuo account. Il sito non dipende più da me per restare online.',
+  receive: [
+    { title: 'Repository completo', body: 'GitHub con cronologia dei commit.' },
+    { title: 'Deploy tuo', body: 'Account Vercel o hosting scelto, dominio e certificati.' },
+    { title: 'Account e servizi intestati a te', body: 'Ogni accesso fa capo a te.' },
+    { title: 'Documentazione', body: 'Istruzioni per avviare, aggiornare, mettere online.' },
+    { title: 'Licenze chiare', body: 'Codice tuo, librerie open source con le proprie licenze.' },
+    { title: 'Formazione breve', body: 'Una sessione su contenuti e deploy.' },
+  ],
+  steps: [
+    { title: 'Definizione', body: 'Obiettivi, pagine, funzioni, tempi.' },
+    { title: 'Sviluppo', body: 'Repository versionato.' },
+    { title: 'Collaudo', body: 'Responsive, accessibilità, prestazioni, contenuti.' },
+    { title: 'Passaggio', body: 'Repository e deploy trasferiti, accessi, formazione.' },
+  ],
+  compareTitle: 'Sito Gestito vs codice',
+  compare: [
+    { criterion: 'Proprietà del progetto', managed: 'Progetto su misura con gestione affidata a MTR Design', code: 'Repository, codice e deploy sul tuo account' },
+    { criterion: 'Dove vive il sito', managed: 'Hosting, dominio e aggiornamenti gestiti da me', code: 'Account Vercel o hosting scelto da te, dominio e certificati' },
+    { criterion: 'Chi aggiorna', managed: 'Modifiche periodiche e aggiornamenti gestiti da me', code: 'Tu, con documentazione e una sessione di formazione breve' },
+    { criterion: 'Aggiornamenti e backup', managed: 'Monitoraggio, aggiornamenti e backup inclusi nella formula', code: 'Istruzioni per avviare, aggiornare e mettere online' },
+    { criterion: 'Costi tecnici', managed: 'Da 1.500 € + 59 €/mese', code: 'Nessun canone di gestione: il sito è tuo' },
+    { criterion: 'Se cambiamo strada', managed: 'Puoi passare alla consegna in codice', code: 'Il progetto resta tuo e non dipende più da me per restare online' },
+  ],
+  cta: { title: 'Raccontami cosa vuoi realizzare. Parliamone', button: 'Parliamone' },
+}
 
 // ---------------------------------------------------------------------------
-// Journal
+// Blog & News
 
 export type Post = {
   slug: string
   title: string
-  category: 'Essay' | 'News' | 'Process' | 'Award'
+  category: string
   date: string
   minutes: number
+  author: string
+  topics: string[]
   photo: PhotoKey
   excerpt: string
   body: string[]
@@ -506,131 +328,247 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
-    slug: 'board-marked-concrete',
-    title: 'Why we still cast concrete in timber',
-    category: 'Process',
-    date: '2026-10-14',
-    minutes: 6,
-    photo: 'monolith',
-    excerpt: 'Board-marked concrete takes longer and costs more. Here is why we keep choosing it, and how we reuse the timber afterwards.',
+    slug: 'intelligenza-artificiale-design',
+    title: 'Intelligenza artificiale e design: una collaborazione, non una sostituzione.',
+    category: 'Design & tecnologia',
+    date: '2026-12-06',
+    minutes: 5,
+    author: 'Maria Teresa Rogani',
+    topics: ['Intelligenza artificiale', 'Web design', 'Graphic design'],
+    photo: 'studio',
+    excerpt: 'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
     body: [
-      'Every board leaves its grain in the wall. That record of how the building was made is the reason we keep casting in timber, even when steel forms would be faster.',
-      'On Casa Noma we used local cedar for the formwork, then planed and reused the boards for the kitchen and the stair treads. Nothing was sent to landfill.',
-      'The cost difference is real, about four percent of the build, but it buys a wall that needs no finish, no paint and no maintenance for a hundred years.',
+      'L’intelligenza artificiale è entrata anche nel mondo della creatività. Per chi progetta siti e identità visive è ormai una compagna di lavoro quotidiana. Ma è una compagna, appunto: se smettiamo di delegarle il senso del progetto, ci aiuta a fare meglio e più in fretta.',
+      'Un aiuto per esplorare, non una scorciatoia per decidere. L’AI è utile per generare spunti, riassumere informazioni e aprire direzioni che da soli non avremmo considerato. Non conosce però le persone, la storia e i valori di un’attività. Le sue proposte sono un punto di partenza da verificare, non una risposta pronta.',
+      'Dove entra il lavoro di una designer. Il mestiere resta fatto di ascolto, direzione, cura del dettaglio e verifica. L’AI può suggerire una gerarchia o un testo, ma la scelta di cosa dire e come dirlo nasce dalle domande giuste e dal confronto con chi quel progetto lo vive. La responsabilità resta umana.',
+      'Una sinergia fatta di strumenti e sensibilità. Il rapporto più utile è un dialogo: l’AI esplora, la persona seleziona e corregge. Serve sguardo critico per riconoscere ciò che funziona, eliminare il superfluo e mantenere coerenza con l’identità del progetto.',
+      'La tecnologia migliore è quella che lascia spazio alle persone. Usare gli strumenti con intenzione significa dedicare meno tempo alle attività ripetitive e più tempo all’ascolto e alla relazione. Il risultato è un progetto più umano, non più automatico.',
+    ],
+  },
+]
+
+export const BLOG = {
+  eyebrow: 'Blog & News',
+  title: ['Idee, appunti e', 'novità.'],
+  intro: 'Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.',
+}
+
+// ---------------------------------------------------------------------------
+// FAQ
+
+type FaqItem = { q: string; a: string }
+type FaqGroup = { title: string; items: FaqItem[] }
+
+export const FAQ_GROUPS: FaqGroup[] = [
+  {
+    title: 'Servizi & Formule',
+    items: [
+      {
+        q: 'A chi si rivolgono i servizi?',
+        a: 'A professioniste, piccole attività e realtà locali: gelaterie, pizzerie, negozi, laboratori, studi, artigiani e B&B. In generale, a chi vuole una presenza online chiara e curata, o vuole rimettere in ordine un sito che non racconta più il proprio valore.',
+      },
+      {
+        q: 'Di quali servizi ti occupi?',
+        a: 'Consulenza strategica & UX/UI, landing page, siti web & web app su misura, Formula Sito Gestito, identità visiva & grafica e gestione di siti e account CMS esistenti.',
+      },
+      {
+        q: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',
+        a: 'Con la Formula Sito Gestito la parte tecnica resta a me: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio. Con la consegna in codice hai repository GitHub, deploy e account intestati a te, con documentazione e una formazione breve. Il sito è tuo e non dipende più da me per restare online.',
+      },
     ],
   },
   {
-    slug: 'jia-prize-2026',
-    title: 'Casa Noma wins the JIA Prize',
-    category: 'Award',
-    date: '2026-09-02',
-    minutes: 2,
-    photo: 'cantilever',
-    excerpt: 'The Japan Institute of Architects has awarded its 2026 prize to Casa Noma, our courtyard house in Tokyo.',
-    body: ['We are proud to share that Casa Noma has received the 2026 JIA Prize. The jury praised its "quiet generosity to the street and to its family".', 'Thank you to our clients, the builders at Kanda Kōmuten and everyone in the studio who worked on it.'],
+    title: 'Prezzi & Tempi',
+    items: [
+      {
+        q: 'Quanto costa e quanto tempo serve?',
+        a: 'Si parte da 150 € per la consulenza strategica & UX/UI, da 500 € per una landing page, da 600 € per l’identità visiva, da 1.500 € per un sito su misura o la Formula Sito Gestito (da 1.500 € + 59 €/mese) e da 79 €/mese per la gestione di siti e account CMS esistenti. Una landing page richiede pochi giorni; un sito o una web app articolati fino a un paio di mesi. Tempi e costi finali sono definiti nel preventivo scritto.',
+      },
+      {
+        q: 'Cosa comprende il prezzo di partenza?',
+        a: 'Ogni servizio parte da un prezzo di partenza e comprende ciò che trovi indicato nella voce del servizio: le attività e i risultati previsti, definiti insieme. Prima di decidere ricevi un preventivo scritto, senza costi nascosti.',
+      },
+      {
+        q: 'Posso pagare a rate?',
+        a: 'Sì, il pagamento a rate è possibile. Le modalità vengono definite insieme nel preventivo.',
+      },
+      {
+        q: 'Ho un budget di circa 500 €: cosa posso fare?',
+        a: 'Con un budget di circa 500 € puoi partire da una consulenza strategica & UX/UI (da 150 €) per mettere a fuoco priorità e direzione, oppure da una landing page (da 500 €) se hai un servizio preciso da presentare e vuoi ricevere richieste di preventivo.',
+      },
+      {
+        q: 'Quanto tempo ci vuole per un progetto?',
+        a: 'Dipende dal tipo di progetto: una landing page richiede pochi giorni, mentre un sito o una web app articolati possono richiedere fino a un paio di mesi. Tempi e costi finali sono sempre definiti nel preventivo scritto.',
+      },
+    ],
   },
   {
-    slug: 'tracking-the-sun',
-    title: 'A day on site, tracking the sun',
-    category: 'Essay',
-    date: '2026-07-21',
-    minutes: 8,
-    photo: 'stair',
-    excerpt: 'Before we draw anything we spend a full day on site with a notebook, a compass and a folding chair.',
-    body: ['We arrive before sunrise and leave after sunset. Every hour we note where the light falls, what it touches and what it misses.', 'These notes become the first drawing of every project: not a plan, but a map of the light.'],
+    title: 'Metodo & Collaborazione',
+    items: [
+      {
+        q: 'Come inizia una collaborazione?',
+        a: 'Con una prima chiacchierata senza impegno, via modulo, WhatsApp o telefono. Mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare; poi arriva il preventivo scritto.',
+      },
+      {
+        q: 'Lavori anche con clienti fuori da Macerata?',
+        a: 'Sì. Sono a Macerata, nelle Marche, e seguo progetti online in tutta Italia. L’incontro online è disponibile ovunque.',
+      },
+    ],
   },
   {
-    slug: 'lisbon-studio-opens',
-    title: 'Our Lisbon studio has moved',
-    category: 'News',
-    date: '2026-05-06',
-    minutes: 3,
-    photo: 'studio',
-    excerpt: 'After four years in Alfama we have moved to a larger, brighter studio on Rua das Janelas Verdes.',
-    body: ['The new studio has room for twelve people, a model workshop and a long table for clients.', 'Come and visit; the door is open on Fridays.'],
-  },
-  {
-    slug: 'low-carbon-retrofit',
-    title: 'The greenest building is the one already standing',
-    category: 'Essay',
-    date: '2026-03-18',
-    minutes: 7,
-    photo: 'gallery',
-    excerpt: 'Most of a building’s carbon is spent before anyone moves in. Reusing what exists is the most effective thing an architect can do.',
-    body: ['On the Kunsthal Annex we kept the warehouse frame, roof trusses and brick walls, saving an estimated 620 tonnes of embodied carbon.', 'Reuse asks more of the design team: more surveys, more care and more patience. It is worth it.'],
+    title: 'Tecnologia & AI',
+    items: [
+      {
+        q: 'Come usi l’intelligenza artificiale nei tuoi progetti?',
+        a: 'L’AI mi aiuta a esplorare spunti, sintetizzare informazioni e aprire direzioni. Il progetto però nasce dall’ascolto, dalle domande giuste e da scelte consapevoli: le proposte dell’AI vengono sempre verificate e la responsabilità resta umana.',
+      },
+    ],
   },
 ]
 
-// ---------------------------------------------------------------------------
-// Careers
-
-export type Role = {
-  slug: string
-  title: string
-  city: 'Tokyo' | 'Lisbon'
-  type: 'Full time' | 'Part time' | 'Internship'
-  team: string
-  summary: string
-  duties: string[]
-  needs: string[]
+export const FAQ_PAGE = {
+  eyebrow: 'FAQ',
+  title: ['Qualche risposta,', 'prima di iniziare.'],
+  intro: 'Se hai un’esigenza specifica, possiamo parlarne durante una prima chiacchierata senza impegno.',
+  contactLink: 'Vai ai contatti',
 }
 
-export const ROLES: Role[] = [
-  {
-    slug: 'project-architect-tokyo',
-    title: 'Project architect',
-    city: 'Tokyo',
-    type: 'Full time',
-    team: 'Architecture',
-    summary: 'Lead residential and workplace projects from concept to completion, working closely with a partner.',
-    duties: ['Run projects day to day', 'Coordinate consultants and builders', 'Prepare planning and technical drawings'],
-    needs: ['Registered architect, 5+ years in practice', 'Fluent Japanese, working English', 'Rhino and Archicad'],
-  },
-  {
-    slug: 'interior-designer-lisbon',
-    title: 'Interior designer',
-    city: 'Lisbon',
-    type: 'Full time',
-    team: 'Interiors',
-    summary: 'Design joinery, furniture and finishes for our hospitality and residential work.',
-    duties: ['Develop material palettes and samples', 'Detail joinery and furniture', 'Visit suppliers and workshops'],
-    needs: ['3+ years in interior design', 'A strong eye for material and detail', 'Portuguese or English'],
-  },
-  {
-    slug: 'architectural-assistant-lisbon',
-    title: 'Architectural assistant',
-    city: 'Lisbon',
-    type: 'Full time',
-    team: 'Architecture',
-    summary: 'Support project teams with models, drawings and research.',
-    duties: ['Build physical and digital models', 'Produce drawings and visuals', 'Research materials and precedents'],
-    needs: ['A degree in architecture', 'Good model-making skills', 'Curiosity and care'],
-  },
-  {
-    slug: 'model-maker-intern-tokyo',
-    title: 'Model-making intern',
-    city: 'Tokyo',
-    type: 'Internship',
-    team: 'Workshop',
-    summary: 'Six months in our model workshop, building study and presentation models.',
-    duties: ['Build models in timber, card and plaster', 'Photograph models for clients', 'Keep the workshop in order'],
-    needs: ['Studying architecture or design', 'Steady hands', 'Available for six months'],
-  },
-]
+// ---------------------------------------------------------------------------
+// Contatti
+
+export const CONTACT = {
+  eyebrow: 'Parliamone / Contatti',
+  title: ['Il prossimo progetto', 'potrebbe iniziare qui.'],
+  intro: 'Hai un’idea, una domanda o vuoi capire da dove partire? Raccontamela: ogni buon progetto comincia con un confronto.',
+  chatTitle: 'Una prima chiacchierata, senza impegno.',
+  chatBody: 'Conosciamoci e mettiamo a fuoco quello che ti serve. Ti aiuterò a individuare i prossimi passi, con chiarezza e senza fretta.',
+  office: 'Macerata, Marche — Incontro online disponibile ovunque.',
+  projectTypes: ['Consulenza strategica & UX/UI', 'Sito web o web app', 'Formula Sito Gestito', 'Sito su misura, in codice', 'Identità visiva & grafica', 'Non so ancora, ne parliamo'],
+  formNote: 'Si apre WhatsApp con il messaggio già pronto; controllalo e premi Invia. Il sito non invia dati.',
+  formButton: 'Continua su WhatsApp',
+  whatsappButton: 'Scrivimi su WhatsApp',
+}
+
+export const COOKIE = {
+  eyebrow: 'Cookie policy',
+  title: ['Cookie', 'policy.'],
+}
+
+export const PRIVACY = {
+  eyebrow: 'Privacy policy',
+  title: ['Informativa sulla', 'privacy.'],
+}
 
 // ---------------------------------------------------------------------------
-// Start a project (the brief form)
-
-export const BRIEF = {
-  steps: ['Project', 'Scope', 'You', 'Review'],
-  typologies: ['New house', 'Extension or renovation', 'Interior', 'Hospitality', 'Workplace', 'Cultural or public', 'Something else'],
-  stages: ['I have a site', 'I am looking for a site', 'I own the building', 'Just exploring'],
-  budgets: ['Under ¥50m', '¥50m to ¥150m', '¥150m to ¥500m', 'Over ¥500m', 'Not sure yet'],
-  timelines: ['As soon as possible', 'Within a year', 'In one to two years', 'No fixed date'],
-  sources: ['A friend or client', 'Press', 'Instagram', 'Search', 'Other'],
-}
+// Footer
 
 export const FOOTER = {
-  pitch: 'Architecture and interiors from Tokyo and Lisbon.',
-  newsletter: { title: 'Studio notes', body: 'Four letters a year: new work, essays and open studio days.', placeholder: 'Email address', button: 'Subscribe', done: 'Thank you. The next letter is on its way.' },
+  pitch: 'Web e graphic design da Macerata, con progetti seguiti online in tutta Italia.',
+  invite: {
+    title: 'Hai un progetto in mente? Mettiamolo a fuoco, insieme.',
+    primary: 'Raccontami la tua idea',
+    secondary: 'Oppure scrivimi su WhatsApp',
+  },
+  exploreTitle: 'Esplora',
+  explore: [
+    { to: '/', label: 'Home' },
+    { to: '/chi-sono', label: 'Chi sono' },
+    { to: '/servizi', label: 'Servizi' },
+    { to: '/sito-in-codice', label: 'Sito in codice' },
+    { to: '/blog', label: 'Blog & News' },
+    { to: '/faq', label: 'FAQ' },
+  ],
+  contactTitle: 'Contatti',
+  legal: [
+    { to: '/privacy-policy', label: 'Privacy' },
+    { to: '/cookie-policy', label: 'Cookie' },
+  ],
+  cookieButton: 'Preferenze cookie',
+}
+
+// ---------------------------------------------------------------------------
+// Pagine legali
+
+export const LEGAL = {
+  updated: 'Ultimo aggiornamento: 6 dicembre 2026',
+  privacy: [
+    {
+      heading: 'Titolare del trattamento',
+      paragraphs: [
+        'Il titolare del trattamento è Maria Teresa Rogani, MTR Design, P. IVA 02136780430, Macerata (Marche). Per qualunque richiesta puoi scrivere a info@mtrdesign.me.',
+      ],
+    },
+    {
+      heading: 'Dati e modulo contatti',
+      paragraphs: [
+        'Il modulo di contatti del sito non invia dati: prepara un messaggio e apre WhatsApp con il testo già pronto. I dati inseriti nel modulo restano nel tuo browser e non vengono trasmessi dal sito.',
+        'Quando scegli di inviare il messaggio tramite WhatsApp, si applica l’informativa sulla privacy di WhatsApp. I dati che ricevo (nome, email, tipologia di progetto, testo del messaggio) vengono usati solo per rispondere alla tua richiesta.',
+      ],
+    },
+    {
+      heading: 'Pulsanti di condivisione degli articoli',
+      paragraphs: [
+        'I pulsanti di condivisione di WhatsApp, LinkedIn e Facebook si aprono solo se li selezioni. Nessun dato viene inviato a questi servizi prima della tua scelta.',
+      ],
+    },
+    {
+      heading: 'Preferenze e consenso',
+      paragraphs: [
+        'Le preferenze salvate nel browser (per esempio le scelte sui cookie) restano nel localStorage del tuo dispositivo e puoi cancellarle in qualsiasi momento dalle impostazioni del browser o dal pulsante “Preferenze cookie”.',
+        'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
+      ],
+    },
+    {
+      heading: 'Diritti dell’interessato',
+      paragraphs: [
+        'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, e opporti al loro trattamento, scrivendo a info@mtrdesign.me. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.',
+      ],
+    },
+    {
+      heading: 'Aggiornamenti',
+      paragraphs: [
+        'Questa informativa può essere aggiornata per riflettere modifiche al sito o alla normativa. La data dell’ultimo aggiornamento è indicata in cima alla pagina.',
+      ],
+    },
+  ],
+  cookie: [
+    {
+      heading: 'Nessun tracciamento',
+      paragraphs: [
+        'Il sito non usa analytics, pixel o cookie proprietari di tracciamento. Non raccoglie dati di navigazione per profilazione o pubblicità.',
+      ],
+    },
+    {
+      heading: 'Preferenze salvate nel browser',
+      paragraphs: [
+        'Le preferenze (per esempio la scelta sui cookie) vengono salvate nel localStorage del tuo dispositivo. Restano sul tuo browser e puoi cancellarle dalle impostazioni del browser o dal pulsante “Preferenze cookie”.',
+      ],
+    },
+    {
+      heading: 'Contenuti esterni',
+      paragraphs: [
+        'Le risorse di terze parti, come i servizi di condivisione degli articoli, vengono caricate solo previo consenso e solo dopo che hai scelto di usarle. I pulsanti di condivisione si aprono solo se li selezioni.',
+      ],
+    },
+    {
+      heading: 'Come gestire le preferenze',
+      paragraphs: [
+        'Puoi modificare le tue preferenze in qualsiasi momento dal pulsante “Preferenze cookie” nel footer e nella cookie policy. Da qui puoi accettare tutti i servizi o mantenere solo quelli necessari.',
+      ],
+    },
+    {
+      heading: 'Aggiornamenti',
+      paragraphs: [
+        'Questa cookie policy può essere aggiornata per riflettere modifiche al sito o alla normativa. La data dell’ultimo aggiornamento è indicata in cima alla pagina.',
+      ],
+    },
+  ],
+}
+
+export const NOT_FOUND = {
+  eyebrow: 'Errore 404',
+  title: ['Nessun progetto', 'su questa pagina'],
+  body: 'La pagina che cercavi non esiste o è stata spostata. Torna all’inizio o dai un’occhiata ai servizi.',
+  home: 'Torna alla home',
+  link: 'Vedi i servizi',
 }

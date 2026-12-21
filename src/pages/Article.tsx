@@ -1,11 +1,10 @@
 import { ArrowLeft, Link2 } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
-import { BracketLabel } from '../components/BracketLink'
-import { Button } from '../components/Button'
+import { BracketLabel, BracketLink } from '../components/BracketLink'
+import { Button, ButtonArrow, ButtonLink } from '../components/Button'
 import { Tag } from '../components/Chip'
 import { Photo } from '../components/Photo'
-import { PostCard } from '../components/PostCard'
 import { useToast } from '../components/Toast'
 import { POSTS } from '../content'
 import { formatDate } from '../lib/format'
@@ -15,41 +14,54 @@ import { NotFound } from './NotFound'
 export function Article() {
   const { slug } = useParams()
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? 'Page not found')
+  useDocumentTitle(post?.title ?? 'Pagina non trovata', post?.excerpt)
   const toast = useToast()
   if (!post) return <NotFound />
-  const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3)
+  const url = typeof window !== 'undefined' ? window.location.href : ''
+  const share = [
+    { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}` },
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+  ]
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
-      toast('Link copied')
+      toast('Link copiato')
     } catch {
-      toast('Copy the address from your browser bar')
+      toast('Copia l’indirizzo dalla barra del browser')
     }
   }
   return (
     <article>
       <header className="container-page pt-12 pb-10 md:pt-16">
-        <Link to="/journal" className="link-underline inline-flex min-h-10 items-center gap-2 text-sm text-muted hover:text-ink">
-          <ArrowLeft className="size-4" aria-hidden /> Journal
+        <Link to="/blog" className="link-underline inline-flex min-h-10 items-center gap-2 text-sm text-muted hover:text-ink">
+          <ArrowLeft className="size-4" aria-hidden /> Blog & News
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted">
-          <Tag tone={post.category === 'Award' ? 'signal' : 'outline'} size="sm">
+          <Tag tone="outline" size="sm">
             {post.category}
           </Tag>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.minutes} min read</span>
+          <span>{post.minutes} minuti di lettura</span>
+          <span>{post.author}</span>
         </div>
-        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,1.2rem+4.5vw,5.5rem)] leading-[0.92] text-balance">{post.title}</h1>
+        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,1.2rem+4.5vw,5.5rem)] leading-[0.92] text-balance normal-case tracking-[-0.04em]">{post.title}</h1>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {post.topics.map((t) => (
+            <Tag key={t} tone="mist" size="sm">
+              {t}
+            </Tag>
+          ))}
+        </div>
       </header>
       <div className="container-page">
         <Photo photo={post.photo} grade className="aspect-[21/9] rounded-[var(--radius-lg)]" />
       </div>
       <div className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
         <aside className="flex flex-col items-start gap-4">
-          <BracketLabel>Plinth journal</BracketLabel>
+          <BracketLabel>{post.author}</BracketLabel>
           <Button variant="outline" size="sm" icon={<Link2 className="size-4" aria-hidden />} onClick={copy}>
-            Copy link
+            Copia link
           </Button>
         </aside>
         <div className="max-w-2xl">
@@ -59,17 +71,33 @@ export function Article() {
               <p key={b.slice(0, 24)}>{b}</p>
             ))}
           </div>
+          <div className="mt-10 border-t border-line pt-8">
+            <p className="label-track text-muted">Condividi</p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {share.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" className="round inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[14px] font-medium text-ink transition-colors hover:border-ink">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-      <section aria-labelledby="more" className="border-t border-line">
-        <div className="container-page py-16">
-          <h2 id="more" className="font-display text-[clamp(2rem,1.5rem+1.5vw,3rem)]">
-            More from the journal
-          </h2>
-          <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
-            {related.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
+      <section aria-labelledby="piu-dal-blog" className="border-t border-line">
+        <div className="container-page flex flex-wrap items-end justify-between gap-6 py-16">
+          <div>
+            <p className="label-track text-muted">MTR Design</p>
+            <h2 id="piu-dal-blog" className="mt-4 font-display text-[clamp(2rem,1.5rem+1.5vw,3rem)]">
+              Hai un progetto in mente?
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <ButtonLink to="/contatti" size="lg" iconRight={<ButtonArrow />}>
+              Parliamone
+            </ButtonLink>
+            <BracketLink to="/blog">Tutti gli articoli</BracketLink>
           </div>
         </div>
       </section>

@@ -1,0 +1,104 @@
+# MTR Design — M. Teresa Rogani (llms-full.txt)
+
+## Identità
+- Nome completo: Maria Teresa Rogani
+- Nomi usati: M. Teresa Rogani · MTR Design · Teresa Rogani
+- Ruolo: Web Designer & AI Developer
+- Slogan: “Il digitale, più umano.”
+- Tema: Umanesimo Digitale
+- Sede: Macerata, Marche — lavoro online in tutta Italia
+- Lingua: italiano
+- Email: info@mtrdesign.me
+- Telefono / WhatsApp: +39 379 360 3321
+- P. IVA: 02136780430
+- Sito: https://www.mtrdesign.me
+- Formazione: Diploma Grafica Pubblicitaria; Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata
+- Tono di voce: chiaro, umano, senza gergo. Frasi brevi. Prima le persone, poi la tecnica.
+
+## A cosa serve il sito
+Sito vetrina e di acquisizione contatti: presenta chi è e il metodo, spiega servizi e prezzi di partenza, mostra progetti selezionati, rassicura (preventivo scritto, nessun costo nascosto, rate possibili, tempi chiari) e porta al contatto via modulo, WhatsApp o telefono.
+
+Pubblico: professioniste, piccole attività e realtà locali (gelaterie, pizzerie, negozi, laboratori, studi, artigiani, B&B).
+Azione principale: scrivere su WhatsApp o compilare il modulo contatti.
+
+## Competenze (6 aree)
+1. Design & esperienza — UX/UI, architettura dell’informazione, wireframe e prototipi, design system, tipografia, accessibilità WCAG.
+2. Front-end — HTML5, CSS3, JavaScript, TypeScript, React, Next.js (App Router), Tailwind CSS, micro-interazioni.
+3. CMS & WordPress — temi e child theme, plugin, contenuti e ruoli, blog e SEO, aggiornamenti.
+4. Back-end & integrazioni — API REST, Node.js / Next.js API, Python / FastAPI, Supabase / PostgreSQL, autenticazione, integrazioni AI.
+5. SEO & contenuti per l’AI — SEO tecnica, JSON-LD, sitemap, robots, llms.txt, testi e microcopy, Open Graph.
+6. Deploy & cura — Git e GitHub, Vercel, hosting e domini, backup, monitoraggio, manutenzione.
+
+## Metodo (3 pilastri)
+1. Prima le persone — ascolto, esperienze accessibili e intuitive, dialogo senza gergo.
+2. Bellezza con un perché — identità visiva su misura, gerarchia del messaggio, coerenza.
+3. Soluzioni che durano — velocità, autonomia di gestione, un’architettura che può crescere.
+
+## Metodo in 3 tappe
+1. Ascolto e direzione — obiettivi, persone e priorità prima delle soluzioni.
+2. Progetto e costruisco — esperienza chiara, curata, coerente con l’identità.
+3. Verifico e accompagno — controllo su schermi diversi, aiuto nella gestione.
+
+## Pagine
+### Home — https://www.mtrdesign.me/
+Titolo: “Web design, siti e identità visiva”.
+Hero: “Il digitale, più umano.” — “Sono M. Teresa, Web Designer & AI Developer. Aiuto professionisti e piccole realtà a trasformare idee in esperienze digitali chiare, belle da vivere e semplici da usare.” Pulsante “Raccontami il tuo progetto”.
+Il mio modo di lavorare: “Un buon progetto parte dalle domande giuste.” Strategia, design e tecnologia lavorano insieme.
+Per chi lavoro: “Ogni mestiere, la sua vetrina.” Scheda di autovalutazione in 5 domande per comporre un messaggio WhatsApp e suggerire un servizio di partenza.
+FAQ: “Qualche risposta, prima di iniziare.” Link “Tutte le FAQ”.
+CTA finale: “Hai un’idea in mente? Facciamole spazio, insieme.” Pulsante “Richiedi una consulenza”.
+
+### Chi sono & Metodo — https://www.mtrdesign.me/chi-sono
+Titolo: “Progetto il digitale con sguardo umano.”
+Bio: “Piacere, sono Teresa.” Comunicazione visiva e progetti digitali; accompagna realtà e professionisti a costruire una presenza online coerente, partendo da identità e obiettivi prima dell’aspetto visivo.
+Formazione: “Formata per creare, curiosa per innovare.”
+Competenze & strumenti: “Tecnologia con cura artigiana.” 6 schede delle aree di competenza.
+Metodo / Umanesimo digitale: “La tecnologia ha valore quando migliora la vita di chi la usa.” 3 tappe.
+CTA: “Ogni progetto inizia da una conversazione. Parliamo della tua idea.” Pulsante “Contattami”.
+
+### Servizi & Formule — https://www.mtrdesign.me/servizi
+Titolo: “Servizi & Formule”. Hero: “Le idee migliori meritano la forma giusta.”
+1. Consulenza strategica & UX/UI — da 150 € — Direzione e progettazione. Per chi parte da un’idea o ha un sito che non racconta più il proprio valore. Comprende: Messa a fuoco · Architettura e percorsi · Prototipo e verifica. In uscita: direzione chiara, mappa del sito, prototipo navigabile.
+2. Landing page — da 500 € — Pagina singola. Per chi vende un servizio preciso e vuole richieste di preventivo. Comprende: Un solo obiettivo · Testi e struttura · Modulo di contatto. In uscita: landing online pronta a raccogliere richieste.
+3. Siti web & web app su misura — da 1.500 € — Progetto personalizzato. Per chi vuole un sito costruito sulla propria identità, non su un template. Comprende: Design su misura · Velocità e accessibilità · Contenuti e dettagli. In uscita: sito online + formazione breve.
+4. Formula “Sito Gestito” — da 1.500 € + 59 €/mese — WaaS · Senza pensieri tecnici. Per chi preferisce dedicarsi al proprio lavoro e lasciare a me la parte tecnica. Comprende: La parte tecnica resta a me · Modifiche periodiche · Monitoraggio e assistenza. In uscita: sito sempre in ordine, con attività e ore definite insieme.
+5. Identità visiva & grafica — da 600 € — Identità e comunicazione. Per chi vuole essere riconoscibile su ogni supporto, dal biglietto al sito. Comprende: Segni e sistema · Materiali · Applicazione digitale. In uscita: piccolo manuale d’uso e file pronti.
+6. Gestione di siti e account CMS esistenti — da 79 €/mese — Manutenzione & gestione. Per chi ha già un sito o uno shop e vuole qualcuno che lo tenga in ordine. Comprende: Aggiornamenti e sicurezza · Contenuti e modifiche · Monitoraggio. In uscita: sito o shop sempre in ordine.
+Nota: “Una formula davvero su misura.”
+Condizioni: preventivo scritto prima di decidere; nessun costo nascosto; pagamento a rate possibile.
+
+### Sito su misura in codice — https://www.mtrdesign.me/sito-in-codice
+Titolo: “Il sito è tuo, davvero.” Progetto, costruisco e consegno tutto: repository, codice e deploy passano sul tuo account; il sito non dipende più da me per restare online.
+Cosa ricevi: Repository completo (GitHub con cronologia commit); Deploy tuo (account Vercel o hosting scelto); Account e servizi intestati a te; Documentazione (istruzioni per avviare, aggiornare, mettere online); Licenze chiare (codice tuo, librerie open source con le proprie licenze); Formazione breve (sessione su contenuti e deploy).
+Come funziona: Definizione; Sviluppo; Collaudo; Passaggio.
+Confronto Sito Gestito vs codice: 6 criteri — Proprietà del progetto; Dove vive il sito; Chi aggiorna; Aggiornamenti e backup; Costi tecnici; Se cambiamo strada.
+
+### Blog & News — https://www.mtrdesign.me/blog
+Hero: “Idee, appunti e novità.” Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.
+
+### Articolo — https://www.mtrdesign.me/blog/intelligenza-artificiale-design
+Titolo: “Intelligenza artificiale e design: una collaborazione, non una sostituzione.”
+Categoria: Design & tecnologia. Data: 6 dicembre 2026. 5 minuti di lettura. Autrice: Maria Teresa Rogani.
+Argomenti: Intelligenza artificiale, Web design, Graphic design.
+Sommario: “L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.”
+
+### FAQ — https://www.mtrdesign.me/faq
+Hero: “Qualche risposta, prima di iniziare.”
+Gruppi: Servizi & Formule; Prezzi & Tempi; Metodo & Collaborazione; Tecnologia & AI. 11 domande.
+
+### Contatti — https://www.mtrdesign.me/contatti
+Hero: “Il prossimo progetto potrebbe iniziare qui.”
+Sede: Macerata, Marche — Incontro online disponibile ovunque. Telefono e WhatsApp: 379 360 3321.
+Modulo: Nome, Email, Tipologia di progetto, Raccontami la tua idea. Si apre WhatsApp con il messaggio già pronto; il sito non invia dati.
+
+### Privacy policy — https://www.mtrdesign.me/privacy-policy
+Informativa sulla privacy. Titolare: Maria Teresa Rogani, P. IVA 02136780430, info@mtrdesign.me.
+
+### Cookie policy — https://www.mtrdesign.me/cookie-policy
+Nessun analytics, pixel o cookie proprietari di tracciamento. Preferenze salvate nel localStorage. Contenuti esterni caricati solo previo consenso. Pulsante “Preferenze cookie”.
+
+## Progetti selezionati
+- Dewlab — E-commerce (esempio live: https://dewlab-skincare-shop-l6ltq9.freebuff.site/)
+- Biblioteca Digitale — Web app
+- A.M.A. La Pizza — Landing page
+- Carta Viva — Identità visiva

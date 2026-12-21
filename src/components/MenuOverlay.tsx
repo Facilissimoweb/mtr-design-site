@@ -4,9 +4,9 @@ import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router'
 
-import { NAV, SITE } from '../content'
-import { useSaved } from '../lib/saved'
+import { NAV, SITE, WHATSAPP_URL } from '../content'
 import { cx } from '../lib/cx'
+import { openCookiePrefs } from './CookiePrefs'
 import { ButtonLink, IconButton } from './Button'
 import { useFocusTrap } from './Modal'
 import { Spark } from './Spark'
@@ -19,14 +19,13 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
 
 function Panel({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const { saved } = useSaved()
   useFocusTrap(true, ref, onClose)
   return (
     <motion.div
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label="Site menu"
+      aria-label="Menu del sito"
       initial={{ clipPath: 'inset(0 0 100% 0)' }}
       animate={{ clipPath: 'inset(0 0 0% 0)' }}
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -35,14 +34,14 @@ function Panel({ onClose }: { onClose: () => void }) {
     >
       <div className="container-page flex h-20 shrink-0 items-center justify-between">
         <Wordmark tone="light" />
-        <IconButton tone="glass" aria-label="Close menu" onClick={onClose}>
+        <IconButton tone="glass" aria-label="Chiudi menu" onClick={onClose}>
           <X className="size-5" />
         </IconButton>
       </div>
       <div className="container-page grid flex-1 gap-12 pt-6 pb-10 lg:grid-cols-[1.6fr_1fr]">
-        <nav aria-label="Main">
+        <nav aria-label="Menu principale">
           <ul className="flex flex-col">
-            {[{ to: '/', label: 'Home' }, ...NAV].map((n, i) => (
+            {NAV.map((n, i) => (
               <motion.li
                 key={n.to}
                 initial={{ opacity: 0, y: 24 }}
@@ -69,29 +68,31 @@ function Panel({ onClose }: { onClose: () => void }) {
           </ul>
         </nav>
         <div className="flex flex-col justify-end gap-10">
-          <ButtonLink to="/work?saved=1" variant="outline-light" onClick={onClose} className="self-start">
-            Saved projects ({saved.length})
+          <ButtonLink to="/contatti" variant="outline-light" onClick={onClose} className="self-start">
+            Parliamone
           </ButtonLink>
-          {SITE.offices.map((o) => (
-            <div key={o.city}>
-              <p className="flex items-center gap-2 label-track text-night-muted">
-                <Spark className="size-4" /> {o.city}
-              </p>
-              <address className="mt-3 text-[15px] leading-relaxed text-white not-italic">
-                {o.lines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </address>
-            </div>
-          ))}
+          <div>
+            <p className="flex items-center gap-2 label-track text-night-muted">
+              <Spark className="size-4" /> {SITE.location}
+            </p>
+            <address className="mt-3 flex flex-col gap-1 text-[15px] leading-relaxed text-white not-italic">
+              <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 items-center">
+                {SITE.phoneDisplay}
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center">
+                WhatsApp
+              </a>
+              <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center">
+                {SITE.email}
+              </a>
+            </address>
+          </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center">
-              {SITE.email}
-            </a>
-            <Link to="/styleguide" onClick={onClose} className="link-underline inline-flex min-h-10 items-center text-night-muted hover:text-white">
-              Style guide
+            <button type="button" onClick={() => { onClose(); openCookiePrefs() }} className="link-underline inline-flex min-h-10 items-center text-white">
+              Preferenze cookie
+            </button>
+            <Link to="/privacy-policy" onClick={onClose} className="link-underline inline-flex min-h-10 items-center text-night-muted hover:text-white">
+              Privacy
             </Link>
           </div>
         </div>

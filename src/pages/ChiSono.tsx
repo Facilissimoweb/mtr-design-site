@@ -1,0 +1,114 @@
+import { BracketLabel, BracketLink } from '../components/BracketLink'
+import { ButtonArrow, ButtonLink } from '../components/Button'
+import { PageHeader, SectionHeading } from '../components/PageHeader'
+import { Photo } from '../components/Photo'
+import { StatFigure } from '../components/StatFigure'
+import { SITE, STUDIO } from '../content'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
+
+export function ChiSono() {
+  useDocumentTitle('Chi sono & Metodo', 'Il percorso e il metodo di M. Teresa Rogani: ascolto, progettazione e verifica per creare siti accessibili, curati e facili da gestire.')
+  return (
+    <>
+      <PageHeader eyebrow={STUDIO.eyebrow} title={STUDIO.title as [string, string]} intro={STUDIO.intro} />
+
+      <section aria-labelledby="bio" className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
+        <Photo photo="studio" grade className="aspect-[4/3] rounded-[var(--radius-lg)] lg:aspect-[5/4]" />
+        <div>
+          <BracketLabel as="h2">
+            <span id="bio">Chi sono</span>
+          </BracketLabel>
+          <h2 className="mt-6 font-display text-[clamp(2.25rem,1.4rem+3vw,4rem)] normal-case tracking-[-0.04em]">{STUDIO.bioTitle}</h2>
+          <div className="mt-6 flex flex-col gap-4 text-[17px] leading-relaxed text-muted">
+            {STUDIO.bio.map((t) => (
+              <p key={t.slice(0, 24)}>{t}</p>
+            ))}
+          </div>
+          <div className="mt-8 rounded-[var(--radius-lg)] bg-mist p-6">
+            <p className="font-display text-[1.4rem] normal-case tracking-[-0.03em]">{STUDIO.education}</p>
+            <ul className="mt-4 flex flex-col gap-2 text-[15px] text-muted">
+              {SITE.education.map((e) => (
+                <li key={e} className="flex items-start gap-2">
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
+                  {e}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-muted">{STUDIO.stack}</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="I numeri" className="container-page py-14">
+        <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+          <Photo photo="lobby" grade className="aspect-[16/10] rounded-[var(--radius-lg)]" />
+          <div className="grid grid-cols-2 gap-4">
+            {STUDIO.stats.map((s, i) => (
+              <div key={s.label} className={i === 0 ? 'flex flex-col justify-between rounded-[var(--radius-lg)] bg-signal p-6' : 'flex flex-col justify-between rounded-[var(--radius-lg)] bg-mist p-6'}>
+                <StatFigure value={s.value} size="md" bar={false} />
+                <p className="mt-6 font-display text-[1.1rem] tracking-[-0.03em]">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="competenze" className="container-page py-16">
+        <SectionHeading id="competenze" eyebrow="Competenze & strumenti" title={STUDIO.skillsTitle.join(' ')} />
+        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted">{STUDIO.skillsIntro}</p>
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {STUDIO.skills.map((s, i) => (
+            <li key={s.title} className="flex flex-col rounded-[var(--radius-md)] bg-mist p-6">
+              <span className="text-[13px] text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-4 font-display text-[1.6rem]">{s.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="metodo" className="on-dark bg-night text-white">
+        <div className="container-page py-20">
+          <BracketLabel tone="light" as="h2">
+            <span id="metodo">Metodo / Umanesimo digitale</span>
+          </BracketLabel>
+          <p className="mt-8 max-w-3xl font-display text-[clamp(1.75rem,1.1rem+2vw,3.1rem)] leading-[1.08] tracking-[-0.04em] normal-case">
+            {STUDIO.methodTitle}
+          </p>
+          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/80">{STUDIO.methodBody}</p>
+          <ol className="mt-12 grid gap-4 md:grid-cols-3">
+            {STUDIO.method.map((m, i) => (
+              <li key={m.title} className="flex min-h-56 flex-col justify-between rounded-[var(--radius-md)] border border-night-line p-6">
+                <span className="text-[13px] text-night-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="font-display text-[2rem]">{m.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/80">{m.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap gap-6">
+            <BracketLink to="/servizi" tone="light">
+              Scopri come posso aiutarti
+            </BracketLink>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chi-cta" className="bg-signal">
+        <div className="container-page grid grid-cols-1 gap-10 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 id="chi-cta" className="font-display text-[clamp(2rem,1rem+4vw,5.5rem)] leading-[0.9]">
+            Ogni progetto inizia da una conversazione.
+            <span className="block text-ink/60">Parliamo della tua idea.</span>
+          </h2>
+          <div className="flex flex-col items-start gap-6">
+            <p className="max-w-md text-[17px] leading-relaxed">{STUDIO.cta.title}</p>
+            <ButtonLink to="/contatti" size="lg" iconRight={<ButtonArrow />}>
+              {STUDIO.cta.button}
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
