@@ -1,4 +1,4 @@
-import { FAQ_GROUPS, SERVICES, SERVICES_NOTE, SITE, STUDIO } from '../src/content'
+import { FAQ_GROUPS, SERVICES, SERVICES_NOTE, SITE, STUDIO } from '../content'
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
@@ -80,13 +80,13 @@ export async function runChat(env: ChatEnv, messages: ChatMessage[]): Promise<Ch
 
     if (!r.ok) {
       const text = await r.text()
-      return { ok: false, status: 502, error: 'Errore del servizio AI', detail: text.slice(0, 200) }
+      return { ok: false, status: 502, error: 'Errore del servizio AI', detail: text.slice(0, 300) }
     }
 
     const data = (await r.json()) as { choices?: { message?: { content?: string } }[] }
     const reply = (data?.choices?.[0]?.message?.content || '').trim() || 'Mi dispiace, non ho una risposta in questo momento.'
     return { ok: true, reply }
-  } catch {
-    return { ok: false, status: 500, error: 'Errore interno del server.' }
+  } catch (e: any) {
+    return { ok: false, status: 500, error: 'Errore interno del server', detail: String(e?.message || e) }
   }
 }
