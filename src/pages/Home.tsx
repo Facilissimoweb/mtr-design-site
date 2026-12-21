@@ -518,11 +518,6 @@ function SelectedWork() {
             <p className="text-[15px] font-medium text-ash">
               {DEWLAB.subtitle}
             </p>
-            {DEWLAB.paragraphs.map((para, i) => (
-              <p key={i} className="text-[17px] leading-relaxed text-muted">
-                {para}
-              </p>
-            ))}
             <ul className="mt-2 flex flex-col gap-2 text-[15px] leading-relaxed text-muted">
               {DEWLAB.features.map((feat, i) => (
                 <li key={i} className="flex gap-2">
@@ -532,7 +527,7 @@ function SelectedWork() {
               ))}
             </ul>
             <p className="mt-2 text-[13px] text-muted">
-              {DEWLAB.stack}
+              <span className="font-medium text-ink">Stack tecnologico:</span> {DEWLAB.stack}
             </p>
           </div>
         </article>
