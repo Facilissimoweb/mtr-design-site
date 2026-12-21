@@ -41,9 +41,13 @@ export function Chat() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: next }),
       })
-      const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; reply?: string }
+      const raw = await res.text().catch(() => '')
+      let data: { error?: string; detail?: string; reply?: string } = {}
+      try { data = raw ? JSON.parse(raw) : {} } catch { /* not json */ }
       if (!res.ok) {
-        const msg = data.detail ? `${data.error || 'Errore'}: ${data.detail}` : (data.error || 'Errore nella risposta')
+        const msg = data.detail
+          ? `${data.error || 'Errore'}: ${data.detail}`
+          : (data.error || raw || `Errore HTTP ${res.status}`)
         throw new Error(msg)
       }
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || '' }])
@@ -103,7 +107,7 @@ export function Chat() {
               </div>
             )}
             {error && (
-              <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] text-muted">{error}</div>
+              <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] text-red-600">{error}</div>
             )}
           </div>
 
