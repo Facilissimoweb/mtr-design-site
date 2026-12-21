@@ -66,13 +66,35 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
-  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'] },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/' },
   { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
 ]
 
 export const FEATURED = PROJECTS.map((p) => p.slug)
+
+// ---------------------------------------------------------------------------
+// Dewlab (progetto e-commerce in evidenza nella home)
+
+export const DEWLAB = {
+  title: 'Dewlab',
+  subtitle: 'Skincare delicata, prodotta in piccoli lotti',
+  paragraphs: [
+    "Dewlab è un negozio online di skincare. Vende 12 prodotti, tutti fatti in piccoli lotti: sieri, detergenti, toner, creme, balsami e una protezione solare SPF 50, a base di centella e ceramidi.",
+    "Il sito non è solo un catalogo. Aiuta a scegliere in base al problema della pelle (rossore, secchezza, brufoli, opacità, rughe) e offre un quiz in quattro domande che crea una routine di tre-cinque prodotti. Si possono salvare i prodotti preferiti, aggiungere al carrello, scrivere recensioni e vedere lo storico degli ordini.",
+  ],
+  features: [
+    'Catalogo di 12 prodotti con ricerca per nome o ingrediente, filtri per tipo e problema della pelle e ordinamento',
+    "Schede prodotto con formato, ingredienti chiave, modo d'uso, recensioni e prodotti abbinati",
+    'Quiz della pelle in quattro domande, senza registrazione, con routine su misura',
+    'Carrello, pagamento in quattro rate e lista dei desideri',
+    'Storico degli ordini, recensioni dei clienti, newsletter mensile e modulo di contatto',
+  ],
+  stack: 'React 19 · Vite · React Router · Tailwind CSS v4 · Motion · Lucide · Cloudflare · API per ordini, recensioni, newsletter e contatti',
+  href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
+  cover: 'studio' as PhotoKey,
+} as const
 
 // Parole chiave della fascia nera in home
 
@@ -554,6 +576,12 @@ export const LEGAL = {
       heading: 'Preferenze salvate nel browser',
       paragraphs: [
         'Le preferenze (per esempio la scelta sui cookie) vengono salvate nel localStorage del tuo dispositivo. Restano sul tuo browser e puoi cancellarle dalle impostazioni del browser o dal pulsante “Preferenze cookie”.',
+      ],
+    },
+    {
+      heading: 'Preferenze e consenso',
+      paragraphs: [
+        'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
       ],
     },
     {
