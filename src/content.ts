@@ -1,5 +1,4 @@
 // Every string, figure and piece of data on the site lives here.
-// Fonte unica: testi, servizi, FAQ, articoli, progetti e dati di MTR Design.
 
 export const SITE = {
   name: 'MTR Design',
@@ -26,7 +25,6 @@ export const PHOTOS = {
   gallery: { src: '/images/gallery.webp', alt: 'Galleria vuota e luminosa con una panca' },
   lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
   studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
-  dewlab: { src: '/images/dewlab.webp', alt: 'Schermata del sito Dewlab, e-commerce di skincare' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
   personA: { src: '/images/person-a.webp', alt: '' },
   personB: { src: '/images/person-b.webp', alt: '' },
@@ -41,8 +39,6 @@ export const PHOTOS = {
 
 export type PhotoKey = keyof typeof PHOTOS
 
-// ---------------------------------------------------------------------------
-// Navigazione
 
 export const NAV = [
   { to: '/', label: 'Home' },
@@ -67,7 +63,7 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
-  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/' },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'studio', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/' },
   { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
@@ -90,7 +86,7 @@ export const DEWLAB = {
   ],
   stack: 'React 19 · TypeScript · Vite · React Router · Tailwind CSS v4 · Motion · Lucide · Cloudflare · API per ordini, recensioni, newsletter e contatti',
   href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
-  cover: 'dewlab' as PhotoKey,
+  cover: 'studio' as PhotoKey,
 } as const
 
 // Parole chiave della fascia nera in home
@@ -183,8 +179,7 @@ export const STUDIO = {
   intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
   bioTitle: 'Piacere, sono Teresa.',
   bio: [
-    'Sono Maria Teresa Rogani, Web Designer & AI Developer. Accompagno professionisti e piccole realtà a costruire una presenza online chiara e coerente, partendo da identità e obiettivi prima dell’aspetto visivo.',
-    'La mia formazione nasce dalla comunicazione visiva: diploma in grafica pubblicitaria e laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
+    'Formata in grafica pubblicitaria e laureata in Tecniche della Comunicazione Visiva, mi aggiorno continuamente per progettare identità digitali partendo da strategia e obiettivi prima ancora che dall’estetica. Metto al centro leggibilità e accessibilità, perché una presenza online deve essere autentica e funzionale.',
   ],
   education: 'Formata per creare, curiosa per innovare.',
   stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',
@@ -220,19 +215,7 @@ export const STUDIO = {
 // ---------------------------------------------------------------------------
 // Servizi & Formule
 
-type Service = {
-  id: string
-  index: string
-  title: string
-  label: string
-  price: string
-  description: string
-  forWho: string
-  includes: string[]
-  outcome: string
-}
-
-export const SERVICES: Service[] = [
+export const SERVICES = [
   {
     id: 'consulenza',
     index: '01',
@@ -308,40 +291,6 @@ export const SERVICES_NOTE = {
 }
 
 // ---------------------------------------------------------------------------
-// Sito su misura in codice
-
-export const SITE_CODE = {
-  eyebrow: 'Sito su misura in codice',
-  title: ['Il sito è tuo,', 'davvero.'],
-  intro:
-    'Progetto, costruisco e consegno tutto: repository, codice e deploy passano sul tuo account. Il sito non dipende più da me per restare online.',
-  receive: [
-    { title: 'Repository completo', body: 'GitHub con cronologia dei commit.' },
-    { title: 'Deploy tuo', body: 'Account Vercel o hosting scelto, dominio e certificati.' },
-    { title: 'Account e servizi intestati a te', body: 'Ogni accesso fa capo a te.' },
-    { title: 'Documentazione', body: 'Istruzioni per avviare, aggiornare, mettere online.' },
-    { title: 'Licenze chiare', body: 'Codice tuo, librerie open source con le proprie licenze.' },
-    { title: 'Formazione breve', body: 'Una sessione su contenuti e deploy.' },
-  ],
-  steps: [
-    { title: 'Definizione', body: 'Obiettivi, pagine, funzioni, tempi.' },
-    { title: 'Sviluppo', body: 'Repository versionato.' },
-    { title: 'Collaudo', body: 'Responsive, accessibilità, prestazioni, contenuti.' },
-    { title: 'Passaggio', body: 'Repository e deploy trasferiti, accessi, formazione.' },
-  ],
-  compareTitle: 'Sito Gestito vs codice',
-  compare: [
-    { criterion: 'Proprietà del progetto', managed: 'Progetto su misura con gestione affidata a MTR Design', code: 'Repository, codice e deploy sul tuo account' },
-    { criterion: 'Dove vive il sito', managed: 'Hosting, dominio e aggiornamenti gestiti da me', code: 'Account Vercel o hosting scelto da te, dominio e certificati' },
-    { criterion: 'Chi aggiorna', managed: 'Modifiche periodiche e aggiornamenti gestiti da me', code: 'Tu, con documentazione e una sessione di formazione breve' },
-    { criterion: 'Aggiornamenti e backup', managed: 'Monitoraggio, aggiornamenti e backup inclusi nella formula', code: 'Istruzioni per avviare, aggiornare e mettere online' },
-    { criterion: 'Costi tecnici', managed: 'Da 1.500 € + 59 €/mese', code: 'Nessun canone di gestione: il sito è tuo' },
-    { criterion: 'Se cambiamo strada', managed: 'Puoi passare alla consegna in codice', code: 'Il progetto resta tuo e non dipende più da me per restare online' },
-  ],
-  cta: { title: 'Raccontami cosa vuoi realizzare. Parliamone', button: 'Parliamone' },
-}
-
-// ---------------------------------------------------------------------------
 // Blog & News
 
 export type Post = {
@@ -371,235 +320,83 @@ export const POSTS: Post[] = [
     body: [
       'L’intelligenza artificiale è entrata anche nel mondo della creatività. Per chi progetta siti e identità visive è ormai una compagna di lavoro quotidiana. Ma è una compagna, appunto: se smettiamo di delegarle il senso del progetto, ci aiuta a fare meglio e più in fretta.',
       'Un aiuto per esplorare, non una scorciatoia per decidere. L’AI è utile per generare spunti, riassumere informazioni e aprire direzioni che da soli non avremmo considerato. Non conosce però le persone, la storia e i valori di un’attività. Le sue proposte sono un punto di partenza da verificare, non una risposta pronta.',
-      'Dove entra il lavoro di una designer. Il mestiere resta fatto di ascolto, direzione, cura del dettaglio e verifica. L’AI può suggerire una gerarchia o un testo, ma la scelta di cosa dire e come dirlo nasce dalle domande giuste e dal confronto con chi quel progetto lo vive. La responsabilità resta umana.',
-      'Una sinergia fatta di strumenti e sensibilità. Il rapporto più utile è un dialogo: l’AI esplora, la persona seleziona e corregge. Serve sguardo critico per riconoscere ciò che funziona, eliminare il superfluo e mantenere coerenza con l’identità del progetto.',
-      'La tecnologia migliore è quella che lascia spazio alle persone. Usare gli strumenti con intenzione significa dedicare meno tempo alle attività ripetitive e più tempo all’ascolto e alla relazione. Il risultato è un progetto più umano, non più automatico.',
+      'Dove entra il lavoro di una designer. Il mestiere resta fatto di ascolto, direzione, cura del dettaglio e verifica. L’AI può suggerire una gerarchia o un testo',
     ],
   },
 ]
 
 export const BLOG = {
-  eyebrow: 'Blog & News',
-  title: ['Idee, appunti e', 'novità.'],
-  intro: 'Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.',
+  title: 'Blog & News',
+  subtitle: 'Pensieri su design, tecnologia e lavoro.',
 }
 
 // ---------------------------------------------------------------------------
 // FAQ
 
-type FaqItem = { q: string; a: string }
-type FaqGroup = { title: string; items: FaqItem[] }
+export type FaqGroup = {
+  id: string
+  title: string
+  items: { q: string; a: string }[]
+}
 
 export const FAQ_GROUPS: FaqGroup[] = [
   {
-    title: 'Servizi & Formule',
+    id: 'generale',
+    title: 'Generale',
     items: [
-      {
-        q: 'A chi si rivolgono i servizi?',
-        a: 'A professioniste, piccole attività e realtà locali: gelaterie, pizzerie, negozi, laboratori, studi, artigiani e B&B. In generale, a chi vuole una presenza online chiara e curata, o vuole rimettere in ordine un sito che non racconta più il proprio valore.',
-      },
-      {
-        q: 'Di quali servizi ti occupi?',
-        a: 'Consulenza strategica & UX/UI, landing page, siti web & web app su misura, Formula Sito Gestito, identità visiva & grafica e gestione di siti e account CMS esistenti.',
-      },
-      {
-        q: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',
-        a: 'Con la Formula Sito Gestito la parte tecnica resta a me: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio. Con la consegna in codice hai repository GitHub, deploy e account intestati a te, con documentazione e una formazione breve. Il sito è tuo e non dipende più da me per restare online.',
-      },
+      { q: 'Cosa fai esattamente?', a: 'Progetto e realizzo siti web, landing page e identità visive per professionisti e piccole attività. Unisco design, tecnologia e strategia per creare presenze digitali chiare e funzionali.' },
+      { q: 'Lavori solo a Macerata?', a: 'Sono basata a Macerata ma lavoro con clienti in tutta Italia, anche da remoto. Le riunioni avvengono online o di persona, a seconda delle esigenze.' },
+      { q: 'Quanto costa un sito?', a: 'Dipende dal progetto. I prezzi partono da 150 € per una consulenza, da 500 € per una landing page, da 600 € per l’identità visiva e da 1.500 € per un sito su misura. Preventivo scritto prima di decidere.' },
     ],
   },
   {
-    title: 'Prezzi & Tempi',
+    id: 'processo',
+    title: 'Processo',
     items: [
-      {
-        q: 'Quanto costa e quanto tempo serve?',
-        a: 'Si parte da 150 € per la consulenza strategica & UX/UI, da 500 € per una landing page, da 600 € per l’identità visiva, da 1.500 € per un sito su misura o la Formula Sito Gestito (da 1.500 € + 59 €/mese) e da 79 €/mese per la gestione di siti e account CMS esistenti. Una landing page richiede pochi giorni; un sito o una web app articolati fino a un paio di mesi. Tempi e costi finali sono definiti nel preventivo scritto.',
-      },
-      {
-        q: 'Cosa comprende il prezzo di partenza?',
-        a: 'Ogni servizio parte da un prezzo di partenza e comprende ciò che trovi indicato nella voce del servizio: le attività e i risultati previsti, definiti insieme. Prima di decidere ricevi un preventivo scritto, senza costi nascosti.',
-      },
-      {
-        q: 'Posso pagare a rate?',
-        a: 'Sì, il pagamento a rate è possibile. Le modalità vengono definite insieme nel preventivo.',
-      },
-      {
-        q: 'Ho un budget di circa 500 €: cosa posso fare?',
-        a: 'Con un budget di circa 500 € puoi partire da una consulenza strategica & UX/UI (da 150 €) per mettere a fuoco priorità e direzione, oppure da una landing page (da 500 €) se hai un servizio preciso da presentare e vuoi ricevere richieste di preventivo.',
-      },
-      {
-        q: 'Quanto tempo ci vuole per un progetto?',
-        a: 'Dipende dal tipo di progetto: una landing page richiede pochi giorni, mentre un sito o una web app articolati possono richiedere fino a un paio di mesi. Tempi e costi finali sono sempre definiti nel preventivo scritto.',
-      },
-    ],
-  },
-  {
-    title: 'Metodo & Collaborazione',
-    items: [
-      {
-        q: 'Come inizia una collaborazione?',
-        a: 'Con una prima chiacchierata senza impegno, via modulo, WhatsApp o telefono. Mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare; poi arriva il preventivo scritto.',
-      },
-      {
-        q: 'Lavori anche con clienti fuori da Macerata?',
-        a: 'Sì. Sono a Macerata, nelle Marche, e seguo progetti online in tutta Italia. L’incontro online è disponibile ovunque.',
-      },
-    ],
-  },
-  {
-    title: 'Tecnologia & AI',
-    items: [
-      {
-        q: 'Come usi l’intelligenza artificiale nei tuoi progetti?',
-        a: 'L’AI mi aiuta a esplorare spunti, sintetizzare informazioni e aprire direzioni. Il progetto però nasce dall’ascolto, dalle domande giuste e da scelte consapevoli: le proposte dell’AI vengono sempre verificate e la responsabilità resta umana.',
-      },
+      { q: 'Come inizia un progetto?', a: 'Con una chiacchierata per capire obiettivi, pubblico e priorità. Poi definisco struttura, contenuti e design, condividendo ogni passaggio.' },
+      { q: 'Quanto tempo ci vuole?', a: 'Una landing page richiede pochi giorni. Un sito completo o una web app articolati fino a un paio di mesi. Tempi precisi nel preventivo.' },
+      { q: 'Posso modificare il sito da solo?', a: 'Sì, con la consegna in codice hai repository GitHub, deploy e account intestati a te. Con la Formula Sito Gestito mi occupo io di tutto.' },
     ],
   },
 ]
 
 export const FAQ_PAGE = {
-  eyebrow: 'FAQ',
-  title: ['Qualche risposta,', 'prima di iniziare.'],
-  intro: 'Se hai un’esigenza specifica, possiamo parlarne durante una prima chiacchierata senza impegno.',
-  contactLink: 'Vai ai contatti',
+  title: 'Domande frequenti',
+  subtitle: 'Tutto ciò che vuoi sapere prima di iniziare.',
 }
 
 // ---------------------------------------------------------------------------
-// Contatti
+// Contatti & Footer
 
 export const CONTACT = {
-  eyebrow: 'Parliamone / Contatti',
-  title: ['Il prossimo progetto', 'potrebbe iniziare qui.'],
-  intro: 'Hai un’idea, una domanda o vuoi capire da dove partire? Raccontamela: ogni buon progetto comincia con un confronto.',
-  chatTitle: 'Una prima chiacchierata, senza impegno.',
-  chatBody: 'Conosciamoci e mettiamo a fuoco quello che ti serve. Ti aiuterò a individuare i prossimi passi, con chiarezza e senza fretta.',
-  office: 'Macerata, Marche — Incontro online disponibile ovunque.',
-  projectTypes: ['Consulenza strategica & UX/UI', 'Sito web o web app', 'Formula Sito Gestito', 'Sito su misura, in codice', 'Identità visiva & grafica', 'Non so ancora, ne parliamo'],
-  formNote: 'Si apre WhatsApp con il messaggio già pronto; controllalo e premi Invia. Il sito non invia dati.',
-  formButton: 'Continua su WhatsApp',
-  whatsappButton: 'Scrivimi su WhatsApp',
+  title: 'Parliamone',
+  subtitle: 'Raccontami il tuo progetto.',
+  email: SITE.email,
+  phone: SITE.phoneDisplay,
+  whatsapp: WHATSAPP_URL,
 }
 
 export const COOKIE = {
-  eyebrow: 'Cookie policy',
-  title: ['Cookie', 'policy.'],
+  title: 'Cookie Policy',
+  subtitle: 'Informativa sui cookie e sulle preferenze.',
 }
 
 export const PRIVACY = {
-  eyebrow: 'Privacy policy',
-  title: ['Informativa sulla', 'privacy.'],
+  title: 'Privacy Policy',
+  subtitle: 'Informativa sul trattamento dei dati personali.',
 }
-
-// ---------------------------------------------------------------------------
-// Footer
 
 export const FOOTER = {
-  pitch: 'Web e graphic design da Macerata, con progetti seguiti online in tutta Italia.',
-  invite: {
-    title: 'Hai un progetto in mente? Mettiamolo a fuoco, insieme.',
-    primary: 'Raccontami la tua idea',
-    secondary: 'Oppure scrivimi su WhatsApp',
-  },
-  exploreTitle: 'Esplora',
-  explore: [
-    { to: '/', label: 'Home' },
-    { to: '/chi-sono', label: 'Chi sono' },
-    { to: '/servizi', label: 'Servizi' },
-    { to: '/sito-in-codice', label: 'Sito in codice' },
-    { to: '/blog', label: 'Blog & News' },
-    { to: '/faq', label: 'FAQ' },
+  copyright: '© 2026 MTR Design. Tutti i diritti riservati.',
+  links: [
+    { label: 'Privacy', to: '/privacy' },
+    { label: 'Cookie', to: '/cookie' },
   ],
-  contactTitle: 'Contatti',
-  legal: [
-    { to: '/privacy-policy', label: 'Privacy' },
-    { to: '/cookie-policy', label: 'Cookie' },
-  ],
-  cookieButton: 'Preferenze cookie',
 }
 
-// ---------------------------------------------------------------------------
-// Pagine legali
-
 export const LEGAL = {
-  updated: 'Ultimo aggiornamento: 6 dicembre 2026',
-  privacy: [
-    {
-      heading: 'Titolare del trattamento',
-      paragraphs: [
-        'Il titolare del trattamento è Maria Teresa Rogani, MTR Design, P. IVA 02136780430, Macerata (Marche). Per qualunque richiesta puoi scrivere a info@mtrdesign.me.',
-      ],
-    },
-    {
-      heading: 'Dati e modulo contatti',
-      paragraphs: [
-        'Il modulo di contatti del sito non invia dati: prepara un messaggio e apre WhatsApp con il testo già pronto. I dati inseriti nel modulo restano nel tuo browser e non vengono trasmessi dal sito.',
-        'Quando scegli di inviare il messaggio tramite WhatsApp, si applica l’informativa sulla privacy di WhatsApp. I dati che ricevo (nome, email, tipologia di progetto, testo del messaggio) vengono usati solo per rispondere alla tua richiesta.',
-      ],
-    },
-    {
-      heading: 'Pulsanti di condivisione degli articoli',
-      paragraphs: [
-        'I pulsanti di condivisione di WhatsApp, LinkedIn e Facebook si aprono solo se li selezioni. Nessun dato viene inviato a questi servizi prima della tua scelta.',
-      ],
-    },
-    {
-      heading: 'Preferenze e consenso',
-      paragraphs: [
-        'Le preferenze salvate nel browser (per esempio le scelte sui cookie) restano nel localStorage del tuo dispositivo e puoi cancellarle in qualsiasi momento dalle impostazioni del browser o dal pulsante “Preferenze cookie”.',
-        'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
-      ],
-    },
-    {
-      heading: 'Diritti dell’interessato',
-      paragraphs: [
-        'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, e opporti al loro trattamento, scrivendo a info@mtrdesign.me. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.',
-      ],
-    },
-    {
-      heading: 'Aggiornamenti',
-      paragraphs: [
-        'Questa informativa può essere aggiornata per riflettere modifiche al sito o alla normativa. La data dell’ultimo aggiornamento è indicata in cima alla pagina.',
-      ],
-    },
-  ],
-  cookie: [
-    {
-      heading: 'Nessun tracciamento',
-      paragraphs: [
-        'Il sito non usa analytics, pixel o cookie proprietari di tracciamento. Non raccoglie dati di navigazione per profilazione o pubblicità.',
-      ],
-    },
-    {
-      heading: 'Preferenze salvate nel browser',
-      paragraphs: [
-        'Le preferenze (per esempio la scelta sui cookie) vengono salvate nel localStorage del tuo dispositivo. Restano sul tuo browser e puoi cancellarle dalle impostazioni del browser o dal pulsante “Preferenze cookie”.',
-      ],
-    },
-    {
-      heading: 'Preferenze e consenso',
-      paragraphs: [
-        'Le risorse di terze parti vengono caricate solo previo consenso. Il sito non usa analytics, pixel o cookie proprietari di tracciamento.',
-      ],
-    },
-    {
-      heading: 'Contenuti esterni',
-      paragraphs: [
-        'Le risorse di terze parti, come i servizi di condivisione degli articoli, vengono caricate solo previo consenso e solo dopo che hai scelto di usarle. I pulsanti di condivisione si aprono solo se li selezioni.',
-      ],
-    },
-    {
-      heading: 'Come gestire le preferenze',
-      paragraphs: [
-        'Puoi modificare le tue preferenze in qualsiasi momento dal pulsante “Preferenze cookie” nel footer e nella cookie policy. Da qui puoi accettare tutti i servizi o mantenere solo quelli necessari.',
-      ],
-    },
-    {
-      heading: 'Aggiornamenti',
-      paragraphs: [
-        'Questa cookie policy può essere aggiornata per riflettere modifiche al sito o alla normativa. La data dell’ultimo aggiornamento è indicata in cima alla pagina.',
-      ],
-    },
-  ],
+  title: 'Note legali',
+  subtitle: 'Informazioni legali e condizioni d’uso.',
 }
 
 export const NOT_FOUND = {
