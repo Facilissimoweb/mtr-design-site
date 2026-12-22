@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Accordion } from '../components/Accordion'
 import { Avatar } from '../components/Avatar'
-import { BracketExternal, BracketLabel, BracketLink } from '../components/BracketLink'
+import { BracketLabel, BracketLink } from '../components/BracketLink'
 import { ButtonArrow, ButtonLink, IconButton, buttonClass } from '../components/Button'
 import { Tag } from '../components/Chip'
 import { Field, Input, Select } from '../components/Field'
@@ -16,6 +16,7 @@ import { SectionHeading } from '../components/PageHeader'
 import { Photo } from '../components/Photo'
 import { ProgressRing } from '../components/ProgressRing'
 import { ProjectCard } from '../components/ProjectCard'
+import { ProjectLink } from '../components/ProjectLink'
 import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
@@ -226,15 +227,7 @@ function Showcase() {
             {p.name}: {p.category.toLowerCase()} tra i progetti selezionati {SITE.name}.
           </p>
           <div className="flex items-center gap-4">
-            {p.href ? (
-              <BracketExternal href={p.href} tone="light" className="text-[13px]">
-                Vedi il progetto
-              </BracketExternal>
-            ) : (
-              <BracketLink to="/contatti" tone="light" className="text-[13px]">
-                Parliamone
-              </BracketLink>
-            )}
+            <ProjectLink project={p} bracket tone="light" className="text-[13px]" />
           </div>
           <div className="flex gap-2">
             <IconButton tone="glass" aria-label="Progetto precedente" onClick={() => go(-1)}>
@@ -497,7 +490,7 @@ function SelectedWork() {
       <Reveal>
         <article className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="relative overflow-hidden rounded-[var(--radius-md)]">
-            <a href={DEWLAB.href} target="_blank" rel="noreferrer" className="group block" aria-label={`Apri il sito ${DEWLAB.title}`}>
+            <ProjectLink project={dewlabProject} className="group block">
               <Photo
                 photo={DEWLAB.cover as PhotoKey}
                 alt={DEWLAB.title}
@@ -506,7 +499,7 @@ function SelectedWork() {
               />
               {/* dark overlay for text readability, keeps image in color; fades on hover */}
               <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
-            </a>
+            </ProjectLink>
             <div className="absolute top-3 left-3 flex gap-2">
               <Tag tone="ink" size="sm">
                 {dewlabProject.category}
@@ -518,9 +511,9 @@ function SelectedWork() {
               {dewlabProject.index} <span className="mx-1">/</span> MTR Design
             </p>
             <h3 className="font-display text-[clamp(1.75rem,1.4rem+1vw,2.5rem)]">
-              <a href={DEWLAB.href} target="_blank" rel="noreferrer" className="link-underline" aria-label={`Apri il sito ${DEWLAB.title}`}>
+              <ProjectLink project={dewlabProject} className="link-underline">
                 {DEWLAB.title}
-              </a>
+              </ProjectLink>
             </h3>
             <p className="text-[15px] font-medium text-ash">
               {DEWLAB.subtitle}

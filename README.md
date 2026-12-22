@@ -9,6 +9,7 @@ Testi in italiano, immagini e componenti visivi del template originale.
 - `/chi-sono` Chi sono & Metodo: bio, formazione, competenze, metodo in 3 tappe.
 - `/servizi` Servizi & Formule: 6 servizi con prezzi di partenza.
 - `/sito-in-codice` Sito su misura in codice: cosa ricevi, 4 tappe, confronto con Sito Gestito.
+- `/prototipi` Prototipi: griglia con filtri per stato e schede di dettaglio `/prototipi/[slug]` (dati in `src/data/prototypes.ts`).
 - `/blog` Blog & News e `/blog/intelligenza-artificiale-design` articolo.
 - `/faq` FAQ in 4 gruppi.
 - `/contatti` Contatti: modulo che apre WhatsApp con il messaggio pronto; il sito non invia dati.

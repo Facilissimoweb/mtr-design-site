@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import type { Project } from '../content'
 import { cx } from '../lib/cx'
-import { BracketExternal, BracketLink } from './BracketLink'
+import { ProjectLink } from './ProjectLink'
 
 const toneClass: Record<Project['tone'], string> = {
   signal: 'bg-signal text-ink',
@@ -19,19 +19,7 @@ function ProjectPlate({ project, force, className, interactive = true }: { proje
         <span className="mt-[0.15em] block">{project.category}</span>
         <span className="mt-[0.15em] block">MTR Design</span>
       </p>
-      <div className="mt-auto">
-        {interactive ? (
-          project.href ? (
-            <BracketExternal href={project.href} aria-label={`Apri il sito ${project.name}`} className="text-[13px]">
-              Vedi il progetto
-            </BracketExternal>
-          ) : (
-            <BracketLink to="/contatti" force={force} aria-label={`Parliamone di ${project.name}`} className="text-[13px]">
-              Parliamone
-            </BracketLink>
-          )
-        ) : null}
-      </div>
+      <div className="mt-auto">{interactive ? <ProjectLink project={project} bracket force={force} className="text-[13px]" /> : null}</div>
     </div>
   )
 }

@@ -1,12 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router'
 
 import type { Project } from '../content'
 import { cx } from '../lib/cx'
 import { Tag } from './Chip'
 import { Photo } from './Photo'
+import { ProjectLink } from './ProjectLink'
 
-/** Grid card: photo, index, name and category. Links to the live site when available, otherwise to contact. */
+/** Grid card: photo, index, name and category. Prototypes link to their internal detail page, other projects to the live site when available, otherwise to contact. */
 export function ProjectCard({ project, size = 'md', force, className }: { project: Project; size?: 'md' | 'lg'; force?: 'hover' | 'focus'; className?: string }) {
   const linkClass = "inline-flex min-h-10 items-center after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
   return (
@@ -31,15 +31,9 @@ export function ProjectCard({ project, size = 'md', force, className }: { projec
             {project.index} <span className="mx-1">/</span> MTR Design
           </p>
           <h3 className="mt-1 font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]">
-            {project.href ? (
-              <a href={project.href} target="_blank" rel="noreferrer" className={linkClass} aria-label={`Apri il sito ${project.name}`}>
-                {project.name}
-              </a>
-            ) : (
-              <Link to="/contatti" className={linkClass} aria-label={`Parliamone di ${project.name}`}>
-                {project.name}
-              </Link>
-            )}
+            <ProjectLink project={project} className={linkClass}>
+              {project.name}
+            </ProjectLink>
           </h3>
           <p className="mt-1.5 text-sm text-muted">
             {project.category} <span className="mx-1">/</span> Progetto selezionato

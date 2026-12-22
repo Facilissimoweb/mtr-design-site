@@ -48,6 +48,7 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/chi-sono', label: 'Chi sono' },
   { to: '/servizi', label: 'Servizi' },
+  { to: '/prototipi', label: 'Prototipi' },
   { to: '/blog', label: 'Blog / News' },
 ] as const
 
@@ -61,13 +62,15 @@ export type Project = {
   category: string
   /** Optional live site link; shows the project as a live example. Add the real URL here when the shop is online. */
   href?: string
+  /** Slug del prototipo in PROTOTYPES (src/data/prototypes.ts), se il progetto è un prototipo: i link portano alla scheda interna. */
+  prototypeSlug?: string
   tone: 'signal' | 'flare' | 'ash'
   cover: PhotoKey
   gallery: PhotoKey[]
 }
 
 export const PROJECTS: Project[] = [
-  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/' },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
   { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
@@ -472,6 +475,7 @@ export const FOOTER = {
     { to: '/chi-sono', label: 'Chi sono' },
     { to: '/servizi', label: 'Servizi' },
     { to: '/sito-in-codice', label: 'Sito in codice' },
+    { to: '/prototipi', label: 'Prototipi' },
     { to: '/blog', label: 'Blog & News' },
     { to: '/faq', label: 'FAQ' },
   ],
