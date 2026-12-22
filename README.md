@@ -1,6 +1,6 @@
 # MTR Design — M. Teresa Rogani
 
-Sito vetrina di MTR Design, Web Designer & AI Developer a Macerata.
+Sito vetrina di MTR Design, Full-Stack Web Developer & Product Designer a Macerata.
 Testi in italiano, immagini e componenti visivi del template originale.
 
 ## Pagine

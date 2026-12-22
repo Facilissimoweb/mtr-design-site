@@ -34,7 +34,7 @@ const FAQ_PREVIEW = [FAQ_GROUPS[0].items[0], FAQ_GROUPS[1].items[2], FAQ_GROUPS[
 export function Home() {
   useDocumentTitle(
     'Web design, siti e identità visiva',
-    'MTR Design, M. Teresa Rogani: Web Designer & AI Developer a Macerata. Siti web, landing page, identità visiva e Sito Gestito, seguiti online in tutta Italia.',
+    'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer a Macerata. Siti web, landing page, identità visiva e Sito Gestito, seguiti online in tutta Italia.',
   )
   return (
     <>

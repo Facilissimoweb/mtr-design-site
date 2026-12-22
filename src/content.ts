@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'MTR Design',
   fullName: 'Maria Teresa Rogani',
-  role: 'Web Designer & AI Developer',
+  role: 'Full-Stack Web Developer & Product Designer',
   email: 'info@mtrdesign.me',
   phoneDisplay: '379 360 3321',
   whatsapp: '393793603321',
@@ -113,7 +113,7 @@ export const HOME = {
   title: ['Il digitale,', 'più umano.'],
   role: SITE.role,
   intro:
-    'Sono M. Teresa Rogani, Web Designer & AI Developer. Affianco professionisti e piccole imprese nella creazione di progetti digitali curati e intuitivi.',
+    'Sono M. Teresa Rogani, Full-Stack Web Developer & Product Designer. Affianco professionisti e piccole imprese nella creazione di progetti digitali curati e intuitivi.',
   explore: 'Scopri chi sono',
   view: 'Raccontami il tuo progetto',
   stats: [
@@ -181,10 +181,10 @@ export const STUDIO = {
   eyebrow: 'Chi sono & Metodo',
   title: ['Progetto il digitale', 'con sguardo umano.'],
   intro: 'Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.',
-  bioTitle: 'Piacere, sono Teresa.',
+  bioTitle: 'M. Teresa',
   bio: [
-    'Sono Maria Teresa Rogani, Web Designer & AI Developer. Accompagno professionisti e piccole realtà a costruire una presenza online chiara e coerente, partendo da identità e obiettivi prima dell’aspetto visivo.',
-    'La mia formazione nasce dalla comunicazione visiva: diploma in grafica pubblicitaria e laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Nel lavoro metto al centro leggibilità e accessibilità, perché un sito deve farsi capire da tutte le persone.',
+    'Full-Stack Web Developer & Product Designer. Progetto e sviluppo siti e applicazioni web in tutte le fasi: interfaccia, logica applicativa, database, integrazioni API/AI e messa in produzione.',
+    'Unisco la mia base visiva (architettura dell’informazione, leggibilità, accessibilità WCAG) allo sviluppo front-end e back-end, per consegnare prodotti coerenti, facili da mantenere e pronti all’uso. Così tra design e codice non ci sono passaggi intermedi.',
   ],
   education: 'Formata per creare, curiosa per innovare.',
   stack: 'UX/UI · HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js · Tailwind CSS · WordPress · Node.js · Python · Supabase · SEO · JSON-LD · Git · Vercel',

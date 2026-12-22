@@ -3,7 +3,7 @@
 ## Identità
 - Nome completo: Maria Teresa Rogani
 - Nomi usati: M. Teresa Rogani · MTR Design · Teresa Rogani
-- Ruolo: Web Designer & AI Developer
+- Ruolo: Full-Stack Web Developer & Product Designer
 - Slogan: “Il digitale, più umano.”
 - Tema: Umanesimo Digitale
 - Sede: Macerata, Marche — lavoro online in tutta Italia
@@ -42,7 +42,7 @@ Azione principale: scrivere su WhatsApp o compilare il modulo contatti.
 ## Pagine
 ### Home — https://www.mtrdesign.me/
 Titolo: “Web design, siti e identità visiva”.
-Hero: “Il digitale, più umano.” — “Sono M. Teresa, Web Designer & AI Developer. Aiuto professionisti e piccole realtà a trasformare idee in esperienze digitali chiare, belle da vivere e semplici da usare.” Pulsante “Raccontami il tuo progetto”.
+Hero: “Il digitale, più umano.” — “Sono M. Teresa, Full-Stack Web Developer & Product Designer. Aiuto professionisti e piccole realtà a trasformare idee in esperienze digitali chiare, belle da vivere e semplici da usare.” Pulsante “Raccontami il tuo progetto”.
 Il mio modo di lavorare: “Un buon progetto parte dalle domande giuste.” Strategia, design e tecnologia lavorano insieme.
 Per chi lavoro: “Ogni mestiere, la sua vetrina.” Scheda di autovalutazione in 5 domande per comporre un messaggio WhatsApp e suggerire un servizio di partenza.
 FAQ: “Qualche risposta, prima di iniziare.” Link “Tutte le FAQ”.
@@ -50,7 +50,7 @@ CTA finale: “Hai un’idea in mente? Facciamole spazio, insieme.” Pulsante �
 
 ### Chi sono & Metodo — https://www.mtrdesign.me/chi-sono
 Titolo: “Progetto il digitale con sguardo umano.”
-Bio: “Piacere, sono Teresa.” Comunicazione visiva e progetti digitali; accompagna realtà e professionisti a costruire una presenza online coerente, partendo da identità e obiettivi prima dell’aspetto visivo.
+Bio: “M. Teresa — Full-Stack Web Developer & Product Designer.” Progetta e sviluppa siti e applicazioni web in tutte le fasi: interfaccia, logica applicativa, database, integrazioni API/AI e messa in produzione. Base visiva (architettura dell’informazione, leggibilità, accessibilità WCAG) unita allo sviluppo front-end e back-end.
 Formazione: “Formata per creare, curiosa per innovare.”
 Competenze & strumenti: “Architettura, codice e cura visiva.” — “Non separo estetica e ingegneria: progetto interfacce, logica applicativa, dati e messa in produzione come un unico sistema.” 6 schede delle aree di competenza.
 Metodo / Umanesimo digitale: “La tecnologia ha valore quando migliora la vita di chi la usa.” 3 tappe.
