@@ -22,12 +22,12 @@ Pubblico: professioniste, piccole attività e realtà locali (gelaterie, pizzeri
 Azione principale: scrivere su WhatsApp o compilare il modulo contatti.
 
 ## Competenze (6 aree)
-1. Design & esperienza — UX/UI, architettura dell’informazione, wireframe e prototipi, design system, tipografia, accessibilità WCAG.
-2. Front-end — HTML5, CSS3, JavaScript, TypeScript, React, Next.js (App Router), Tailwind CSS, micro-interazioni.
-3. CMS & WordPress — temi e child theme, plugin, contenuti e ruoli, blog e SEO, aggiornamenti.
-4. Back-end & integrazioni — API REST, Node.js / Next.js API, Python / FastAPI, Supabase / PostgreSQL, autenticazione, integrazioni AI.
-5. SEO & contenuti per l’AI — SEO tecnica, JSON-LD, sitemap, robots, llms.txt, testi e microcopy, Open Graph.
-6. Deploy & cura — Git e GitHub, Vercel, hosting e domini, backup, monitoraggio, manutenzione.
+1. Design & Direzione Visiva — sistemi di interfaccia, gerarchia tipografica, UX/UI, prototipi e accessibilità WCAG pensati per reggere contenuti reali, non solo mockup.
+2. Front-End & Applicazioni — React, Next.js (App Router), TypeScript, Node.js, Tailwind CSS, gestione dei dati tra browser e server, micro-interazioni e performance su mobile.
+3. Back-End, Dati & AI — API REST, database relazionali (PostgreSQL / Supabase), autenticazione, flussi di pagamento/automazione e integrazioni LLM con Python, limiti di sicurezza e risposte di riserva.
+4. SEO Tecnica & Geografia dei Contenuti — struttura semantica, JSON-LD, sitemap, robots, llms.txt, metadati e copy progettati per indicizzazione classica e motori generativi.
+5. Deploy, Sicurezza & Continuità — Git/GitHub, CI/CD, Vercel, DNS/hosting, variabili d’ambiente, backup, monitoraggio e manutenzione evolutiva.
+6. CMS & WordPress (quando serve) — soluzioni gestibili in autonomia o in formula a canone per chi ha bisogno di redazione semplice, senza forzare un CMS dove serve un’app: temi, plugin, ruoli, blog, aggiornamenti e sicurezza.
 
 ## Metodo (3 pilastri)
 1. Prima le persone — ascolto, esperienze accessibili e intuitive, dialogo senza gergo.
@@ -52,7 +52,7 @@ CTA finale: “Hai un’idea in mente? Facciamole spazio, insieme.” Pulsante �
 Titolo: “Progetto il digitale con sguardo umano.”
 Bio: “Piacere, sono Teresa.” Comunicazione visiva e progetti digitali; accompagna realtà e professionisti a costruire una presenza online coerente, partendo da identità e obiettivi prima dell’aspetto visivo.
 Formazione: “Formata per creare, curiosa per innovare.”
-Competenze & strumenti: “Tecnologia con cura artigiana.” 6 schede delle aree di competenza.
+Competenze & strumenti: “Architettura, codice e cura visiva.” — “Non separo estetica e ingegneria: progetto interfacce, logica applicativa, dati e messa in produzione come un unico sistema.” 6 schede delle aree di competenza.
 Metodo / Umanesimo digitale: “La tecnologia ha valore quando migliora la vita di chi la usa.” 3 tappe.
 CTA: “Ogni progetto inizia da una conversazione. Parliamo della tua idea.” Pulsante “Contattami”.
 
