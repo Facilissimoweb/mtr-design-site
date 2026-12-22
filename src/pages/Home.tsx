@@ -486,7 +486,16 @@ function SelectedWork() {
   const dewlabProject = PROJECTS.find((p) => p.slug === 'dewlab')!
   return (
     <section aria-labelledby="selected-title" className="container-page py-20 md:py-28">
-      <SectionHeading id="selected-title" title={HOME.selected.title} action={<BracketLink to="/contatti">{HOME.selected.link}</BracketLink>} />
+      <SectionHeading
+        id="selected-title"
+        title={HOME.selected.title}
+        action={
+          <div className="flex flex-wrap items-center gap-6">
+            <BracketLink to="/prototipi">{HOME.selected.prototypesLink}</BracketLink>
+            <BracketLink to="/contatti">{HOME.selected.link}</BracketLink>
+          </div>
+        }
+      />
       <Reveal>
         <article className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="relative overflow-hidden rounded-[var(--radius-md)]">

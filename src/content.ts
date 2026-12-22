@@ -169,7 +169,7 @@ export const HOME = {
     title: ['Qualche risposta,', 'prima di iniziare.'],
     link: 'Tutte le FAQ',
   },
-  selected: { title: 'Progetti selezionati', link: 'Parliamone' },
+  selected: { title: 'Progetti selezionati', link: 'Parliamone', prototypesLink: 'Scopri i prototipi' },
   cta: {
     title: ['Hai un’idea in mente?', 'Facciamole spazio, insieme.'],
     body: 'Partiamo da una chiacchierata senza impegno: mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare.',
