@@ -24,6 +24,7 @@ import { StatFigure } from '../components/StatFigure'
 import { DEWLAB, FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import type { PhotoKey } from '../content'
 import { cx } from '../lib/cx'
+import { useIntroDone } from '../lib/intro'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
@@ -56,9 +57,18 @@ export function Home() {
 // 1. White split hero
 
 function Hero() {
+  const introDone = useIntroDone()
+  // Only on the first load: wait for the preloader to fade before entering.
+  const [waitsIntro] = useState(() => !introDone)
+  const shown = introDone || !waitsIntro
   return (
     <section aria-labelledby="hero-title" className="bg-paper">
-      <div className="grid grid-cols-1 lg:min-h-[clamp(560px,45vw,660px)] lg:grid-cols-[57fr_43fr]">
+      <motion.div
+        initial={waitsIntro ? { opacity: 0, y: 18 } : false}
+        animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="grid grid-cols-1 lg:min-h-[clamp(560px,45vw,660px)] lg:grid-cols-[57fr_43fr]"
+      >
         <div className="flex flex-col justify-between gap-16 px-5 pt-10 pb-8 md:px-10 lg:pt-[clamp(40px,3.9vw,56px)] lg:pr-6 lg:pb-[clamp(28px,2.6vw,38px)] lg:pl-[clamp(40px,4.5vw,64px)]">
           <div>
             <p className="label-track text-muted">{HOME.eyebrow}</p>
@@ -77,7 +87,7 @@ function Hero() {
           </div>
         </div>
         <HeroFigure />
-      </div>
+      </motion.div>
     </section>
   )
 }

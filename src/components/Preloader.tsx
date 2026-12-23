@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
+import { finishIntro, introPlays } from '../lib/intro'
 import { AnimatedText } from './ui/animated-shiny-text'
 
 const INTRO_MS = 1700
@@ -12,7 +13,7 @@ const FADE_MS = 450
  * It never plays with reduced motion.
  */
 export function Preloader() {
-  const [show, setShow] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [show, setShow] = useState(introPlays)
 
   useEffect(() => {
     if (!show) return
@@ -27,7 +28,7 @@ export function Preloader() {
   }, [show])
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={finishIntro}>
       {show && (
         <motion.div
           key="preloader"
