@@ -52,14 +52,14 @@ export function Preloader() {
           className="fixed inset-0 z-[300] flex flex-col items-center justify-center gap-3 bg-paper"
           exit={{ opacity: 0, transition: { duration: FADE_MS / 1000, ease: 'easeIn' } }}
         >
-          <p className="label-track text-muted">MTR. Design</p>
           <AnimatedText
-            text="Benvenuti"
+            text="MTR. Design"
             gradientColors="linear-gradient(90deg, #0a0a0a 35%, #b5b5b2 50%, #0a0a0a 65%)"
             gradientAnimationDuration={1.1}
             className="py-0"
             textClassName="font-display text-[clamp(3rem,11vw,8.5rem)] leading-none tracking-[-0.05em]"
           />
+          <p className="label-track text-muted">Benvenuti</p>
         </motion.div>
       )}
     </AnimatePresence>
