@@ -243,8 +243,124 @@ export const PROTOTYPES: Prototype[] = [
     liveUrl: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
   },
 
+  // -------------------------------------------------------------------------
+  // 02 · Sage — invito di matrimonio digitale (Soria & Antoine)
+  {
+    slug: 'sage',
+    title: 'Sage',
+    tagline: 'Invito di matrimonio digitale: storia della coppia, cerimonia, alloggi, lista nozze e RSVP online.',
+    status: 'Online',
+    category: 'Sito web',
+    year: '2025',
+    summary:
+      'Sage è un sito di invito per un matrimonio, con testi in inglese. Accoglie gli ospiti con una foto a tutta pagina, racconta la storia di Soria e Antoine, indica orari e indirizzi di cerimonia e ricevimento, propone alloggi, apre la lista nozze e raccoglie le conferme di presenza con un modulo RSVP.',
+    targetAudience:
+      'Coppie che vogliono un invito digitale curato da condividere con un link, e i loro ospiti che cercano in un solo posto tutte le informazioni utili: dove e quando, dove dormire e come confermare la presenza.',
+    problemAndApproach: {
+      problem:
+        'Le informazioni di un matrimonio arrivano sparse tra messaggi, foto e fogli stampati. Gli ospiti fanno fatica a ritrovare date, indirizzi e scadenze, e la coppia riceve le conferme in modi diversi.',
+      approach:
+        'Il sito segue l’ordine naturale delle domande degli ospiti: prima l’emozione (foto di copertina e nomi), poi il “dove e quando”, poi la storia, i alloggi e infine il modulo RSVP. Ogni pagina usa la stessa intestazione, gli stessi caratteri e gli stessi pulsanti, così il percorso resta chiaro anche per chi arriva da un link condiviso.',
+    },
+    keyFeatures: [
+      'Home con foto di copertina a tutta pagina, nomi e data del matrimonio',
+      'Cerimonia e ricevimento con orari, indirizzi e link a Google Maps',
+      'Pagina La nostra storia con citazioni dei due sposi e foto di coppia',
+      'Pagina Viaggio e alloggio con B&B, hotel e cabin consigliati',
+      'Pagina lista nozze con link esterno al registro',
+      'Modulo RSVP con nome, email, presenza, numero di ospiti, restrizioni alimentari e messaggio per la coppia, con conferma a schermo dopo l’invio',
+      'Navigazione fissa in alto con logo “S&A 10.14.25” e pulsante RSVP sempre visibile',
+      'Animazioni di ingresso al passaggio della pagina: dissolvenza e scorrimento verso l’alto, ingresso delle immagini da sinistra o destra',
+    ],
+    colorPalette: [
+      { name: 'Crema', hex: '#F6F5F3', role: 'Sfondo pagina' },
+      { name: 'Bianco', hex: '#FFFFFF', role: 'Card, moduli e intestazione chiara' },
+      { name: 'Grigio caldo chiaro', hex: '#E8E6E3', role: 'Superfici secondarie' },
+      { name: 'Carboncino', hex: '#2E2E2E', role: 'Primario (testi e pulsanti pieni)' },
+      { name: 'Grigio caldo medio', hex: '#ADA69F', role: 'Testi secondari' },
+      { name: 'Bordo sabbia', hex: '#DCD9D6', role: 'Bordi e divisori' },
+      { name: 'Salvia', hex: '#9EB493', role: 'Accento (pulsanti e stati attivi)' },
+      { name: 'Salvia scuro', hex: '#485C42', role: 'Accento in hover e testi in evidenza' },
+      { name: 'Oro chiaro', hex: '#C3A36F', role: 'Accento secondario' },
+      { name: 'Rosa cipria', hex: '#D8BCB6', role: 'Accento secondario' },
+    ],
+    typography: {
+      primary: 'Cormorant Garamond',
+      secondary: 'Montserrat',
+      note: 'Cormorant Garamond (serif, pesi 300–700, con corsivo) per titoli, nomi, orari e citazioni; Montserrat (sans-serif, pesi 300–700) per testi, etichette e pulsanti. Entrambi caricati da Google Fonts.',
+      scale: [
+        { role: 'Titolo hero', spec: 'Cormorant Garamond Light 300, 60–96px a seconda dello schermo' },
+        { role: 'Titoli di sezione', spec: 'Cormorant Garamond Light 300, 48–72px' },
+        { role: 'Sottotitoli e orari', spec: 'Cormorant Garamond, 24–30px' },
+        { role: 'Citazioni', spec: 'Cormorant Garamond corsivo, 24px, interlinea ampia' },
+        { role: 'Corpo del testo', spec: 'Montserrat Regular 400, 16–18px, interlinea 1.6' },
+        { role: 'Etichette modulo', spec: 'Montserrat Medium 500, 12px, maiuscolo, spaziatura ampia' },
+        { role: 'Pulsanti', spec: 'Montserrat Regular 400, 12–14px, maiuscolo, tracking widest' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout e griglia',
+        items: [
+          'Hero a tutta pagina (100vh) con foto di copertina, velo scuro al 30% e testo centrato',
+          'Sezione cerimonia e ricevimento a due colonne, sfondo #F0EFED, foto in proporzione 3/4',
+          'Contenitore centrale da 1152px (max-w-6xl) con padding laterale ampio',
+          'Footer a tre colonne: domande, link rapidi, hashtag #SA2025',
+        ],
+      },
+      {
+        label: 'Forme e superfici',
+        items: [
+          'Card con angoli arrotondati (12px) e ombra morbida, bordi sottili da 1px',
+          'Pulsanti rettangolari senza arrotondamento, pieni (scuro o salvia) o con solo bordo',
+          'Campi modulo trasparenti con bordo da 1px e anello salvia al focus',
+        ],
+      },
+      {
+        label: 'Movimento',
+        items: [
+          'Ingresso degli elementi al passaggio della pagina: dissolvenza e scorrimento di 40px',
+          'Zoom lento della foto di copertina da 1.1 a 1 in 1.4 secondi',
+          'Hover: zoom delle foto al 105%, leggero ingrandimento dei pulsanti e cambio di colore',
+          'Transizione di pagina in dissolvenza di 0.5 secondi',
+        ],
+      },
+      {
+        label: 'Stile fotografico',
+        items: ['Foto di coppia in esterni, luce naturale, colori caldi; le foto sono ritagliate a tutta pagina o in verticale 3/4'],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['React 19', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'shadcn/ui (Radix UI)', 'Motion', 'Lucide'] },
+      { label: 'Backend / database', items: ['Nessun backend: il modulo RSVP mostra una conferma a schermo e non salva dati'] },
+      { label: 'AI / API', items: ['Lovable (generazione e pubblicazione del sito)', 'Google Maps (link alle indicazioni)'] },
+      { label: 'Auth / pagamenti', items: ['Nessuna autenticazione', 'Nessun pagamento online'] },
+    ],
+    deployment: {
+      environment: 'Sito online su sottodominio lovable.app',
+      platform: 'Lovable',
+      cicd: 'Pubblicazione gestita da Lovable',
+      notes: ['Il modulo RSVP è una dimostrazione: non invia dati a un server.', 'Testi e immagini sono di esempio (coppia e luoghi fittizi).'],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Stato attuale: title “Lovable App” e meta description generici, in inglese come il contenuto (lang="en")',
+        'Presenti: immagine Open Graph e Twitter card predefinite di Lovable',
+        'Non presenti: URL canonico, dati strutturati JSON-LD, robots.txt e sitemap.xml',
+        'Da fare quando il sito passa a un dominio definitivo: title e description dedicati, canonical, sitemap e dati strutturati Event',
+      ],
+      accessibility: [
+        'Obiettivi di progetto, non ancora verificati: contrasto tra testo #2E2E2E e sfondo #F6F5F3, e tra testo bianco e hero scurito',
+        'Navigazione da tastiera per menu, link, modulo RSVP e scelte di presenza',
+        'Etichette visibili per tutti i campi del modulo e testo alternativo per le foto principali',
+      ],
+    },
+    coverImage: 'sage',
+    gallery: ['sageVenues', 'sageStory', 'sageRsvp'],
+    liveUrl: 'https://mtrdesgn.lovable.app/',
+  },
+
   // BOZZE / PLACEHOLDER — sostituire con progetti reali oppure rimuovere.
-  placeholder('02', 'studio', ['studio', 'workshop']),
   placeholder('03', 'workshop', ['workshop', 'gallery']),
   placeholder('04', 'gallery', ['gallery', 'studio']),
 ]

@@ -21,8 +21,7 @@ import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
-import { DEWLAB, FAQ_GROUPS, FEATURED, HOME, PHOTOS, PROJECTS, SITE, WHATSAPP_URL } from '../content'
-import type { PhotoKey } from '../content'
+import { FAQ_GROUPS, FEATURED, HOME, PHOTOS, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import { cx } from '../lib/cx'
 import { useIntroDone } from '../lib/intro'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -228,7 +227,7 @@ function Showcase() {
         <div className="relative lg:absolute lg:top-[19%] lg:right-[var(--pad)] lg:w-[60%]" style={{ ['--pad' as string]: 'clamp(20px, 4.4vw, 64px)' }}>
           <AnimatePresence mode="wait">
             <motion.div key={p.slug} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="group relative">
-              <Photo photo={p.slug === 'dewlab' ? p.cover : (p.gallery[1] ?? p.cover)} grade={p.slug !== 'dewlab'} className="aspect-[16/9] rounded-[var(--radius-lg)]" />
+              <Photo photo={p.slug === 'dewlab' ? p.cover : (p.gallery[1] ?? p.cover)} className="aspect-[16/9] rounded-[var(--radius-lg)]" />
               {p.slug === 'dewlab' && (
                 <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
               )}
@@ -510,8 +509,6 @@ function HomeFaq() {
 // 7. Selected work and the closing call to action.
 
 function SelectedWork() {
-  const list = PROJECTS.filter((p) => p.slug !== 'dewlab')
-  const dewlabProject = PROJECTS.find((p) => p.slug === 'dewlab')!
   return (
     <section aria-labelledby="selected-title" className="container-page py-20 md:py-28">
       <SectionHeading
@@ -524,53 +521,8 @@ function SelectedWork() {
           </div>
         }
       />
-      <Reveal>
-        <article className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="relative overflow-hidden rounded-[var(--radius-md)]">
-            <ProjectLink project={dewlabProject} className="group block">
-              <Photo
-                photo={DEWLAB.cover as PhotoKey}
-                alt={DEWLAB.title}
-                className="w-full aspect-[4/3]"
-                imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-              />
-              {/* dark overlay for text readability, keeps image in color; fades on hover */}
-              <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
-            </ProjectLink>
-            <div className="absolute top-3 left-3 flex gap-2">
-              <Tag tone="ink" size="sm">
-                {dewlabProject.category}
-              </Tag>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4">
-            <p className="text-[12px] text-muted tabular-nums">
-              {dewlabProject.index} <span className="mx-1">/</span> MTR Design
-            </p>
-            <h3 className="font-display text-[clamp(1.75rem,1.4rem+1vw,2.5rem)]">
-              <ProjectLink project={dewlabProject} className="link-underline">
-                {DEWLAB.title}
-              </ProjectLink>
-            </h3>
-            <p className="text-[15px] font-medium text-ash">
-              {DEWLAB.subtitle}
-            </p>
-            <ul className="mt-2 flex flex-col gap-2 text-[15px] leading-relaxed text-muted">
-              {DEWLAB.features.map((feat, i) => (
-                <li key={i} className="flex gap-2">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-[13px] text-muted">
-              <span className="font-medium text-ink">Stack tecnologico:</span> {DEWLAB.stack}
-            </p>
-          </div>
-        </article>
-      </Reveal>
-      <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-        {list.map((p, i) => (
+      <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+        {PROJECTS.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.08}>
             <ProjectCard project={p} />
           </Reveal>

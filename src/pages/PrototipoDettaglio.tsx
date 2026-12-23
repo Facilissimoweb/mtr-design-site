@@ -82,7 +82,7 @@ export function PrototipoDettaglio() {
       </header>
 
       <div className="container-page">
-        <Photo photo={p.coverImage} alt="" grade className="aspect-[16/9] rounded-[var(--radius-lg)] md:aspect-[21/9]" />
+        <Photo photo={p.coverImage} alt="" className="aspect-[16/9] rounded-[var(--radius-lg)] md:aspect-[21/9]" />
       </div>
 
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
@@ -239,7 +239,7 @@ export function PrototipoDettaglio() {
               <SectionHeading id="galleria" eyebrow="Galleria" title="Immagini." />
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {p.gallery.map((g, i) => (
-                  <Photo key={`${g}-${i}`} photo={g} grade className="aspect-[16/9] rounded-[var(--radius-md)]" />
+                  <Photo key={`${g}-${i}`} photo={g} className="aspect-[16/9] rounded-[var(--radius-md)]" />
                 ))}
               </div>
             </section>

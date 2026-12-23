@@ -29,6 +29,10 @@ export const PHOTOS = {
   dewlab: { src: '/images/dewlab.webp', alt: 'Home page del sito Dewlab, e-commerce di skincare' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Catalogo del sito Dewlab con ricerca, filtri e griglia dei prodotti' },
   dewlabQuiz: { src: '/images/dewlab-quiz.webp', alt: 'Quiz della pelle del sito Dewlab con la prima domanda e le risposte' },
+  sage: { src: '/images/sage.webp', alt: 'Home page dell’invito di matrimonio digitale Sage, con i nomi Soria e Antoine sullo sfondo della cascata' },
+  sageVenues: { src: '/images/sage-venues.webp', alt: 'Pagina Sage con gli orari e gli indirizzi di cerimonia e ricevimento' },
+  sageStory: { src: '/images/sage-story.webp', alt: 'Pagina La nostra storia del sito Sage, con il titolo How it all began' },
+  sageRsvp: { src: '/images/sage-rsvp.webp', alt: 'Modulo RSVP del sito Sage con nome, email, presenza, ospiti e restrizioni alimentari' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
   marco: { src: '/images/io5.webp', alt: '' },
   personA: { src: '/images/person-a.webp', alt: '' },
@@ -74,30 +78,12 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['dewlab', 'dewlabShop', 'dewlabQuiz'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
-  { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
+  { slug: 'sage', index: '02', name: 'Sage', category: 'Sito web', tone: 'flare', cover: 'sage', gallery: ['sageVenues', 'sageStory', 'sageRsvp'], href: 'https://mtrdesgn.lovable.app/', prototypeSlug: 'sage' },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
 ]
 
 export const FEATURED = PROJECTS.map((p) => p.slug)
-
-// ---------------------------------------------------------------------------
-// Dewlab (progetto e-commerce in evidenza nella home)
-
-export const DEWLAB = {
-  title: 'Dewlab',
-  subtitle: 'Skincare delicata, prodotta in piccoli lotti',
-  features: [
-    'Catalogo di 12 prodotti con ricerca per nome o ingrediente, filtri per tipo e problema della pelle e ordinamento',
-    "Schede prodotto con formato, ingredienti chiave, modo d'uso, recensioni e prodotti abbinati",
-    'Quiz della pelle in quattro domande, senza registrazione, con routine su misura',
-    'Carrello, pagamento in quattro rate e lista dei desideri',
-    'Storico degli ordini, recensioni dei clienti, newsletter mensile e modulo di contatto',
-  ],
-  stack: 'React 19 · TypeScript · Vite · React Router · Tailwind CSS v4 · Motion · Lucide · Cloudflare · API per ordini, recensioni, newsletter e contatti',
-  href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
-  cover: 'dewlab' as PhotoKey,
-} as const
 
 // Parole chiave della fascia nera in home
 

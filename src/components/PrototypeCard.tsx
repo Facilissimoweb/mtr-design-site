@@ -22,7 +22,6 @@ export function PrototypeCard({ prototype, index, className }: { prototype: Prot
         <Photo
           photo={p.coverImage}
           alt=""
-          grade
           className="aspect-[4/3] w-full"
           imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover/card:scale-[1.04]"
         />

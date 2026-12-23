@@ -1,23 +1,21 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import type { Project } from '../content'
-import { cx } from '../lib/cx'
 import { Tag } from './Chip'
 import { Photo } from './Photo'
 import { ProjectLink } from './ProjectLink'
 
 /** Grid card: photo, index, name and category. Prototypes link to their internal detail page, other projects to the live site when available, otherwise to contact. */
-export function ProjectCard({ project, size = 'md', force, className }: { project: Project; size?: 'md' | 'lg'; force?: 'hover' | 'focus'; className?: string }) {
+export function ProjectCard({ project }: { project: Project }) {
   const linkClass = "inline-flex min-h-10 items-center after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
   return (
-    <article data-force={force} className={cx('group/card relative flex flex-col', className)}>
+    <article className="group/card relative flex flex-col">
       <div className="relative overflow-hidden rounded-[var(--radius-md)]">
         <Photo
           photo={project.cover}
           alt=""
-          grade
-          className={cx('w-full', size === 'lg' ? 'aspect-[4/3]' : 'aspect-[5/4]')}
-          imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover/card:scale-[1.04] group-data-[force=hover]/card:scale-[1.04]"
+          className="aspect-[5/4] w-full"
+          imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover/card:scale-[1.04]"
         />
         <div className="absolute top-3 left-3 flex gap-2">
           <Tag tone="ink" size="sm">
@@ -41,12 +39,12 @@ export function ProjectCard({ project, size = 'md', force, className }: { projec
         </div>
         <span
           aria-hidden
-          className="round mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-[var(--duration-fast)] group-hover/card:border-ink group-hover/card:bg-ink group-hover/card:text-paper group-has-[a:focus-visible]/card:border-ink group-has-[a:focus-visible]/card:bg-ink group-has-[a:focus-visible]/card:text-paper group-data-[force=hover]/card:bg-ink group-data-[force=hover]/card:text-paper"
+          className="round mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-[var(--duration-fast)] group-hover/card:border-ink group-hover/card:bg-ink group-hover/card:text-paper group-has-[a:focus-visible]/card:border-ink group-has-[a:focus-visible]/card:bg-ink group-has-[a:focus-visible]/card:text-paper"
         >
           <ArrowUpRight className="size-4" />
         </span>
       </div>
-      <span aria-hidden className="pointer-events-none absolute -inset-2 rounded-[var(--radius-lg)] outline-2 outline-offset-0 outline-transparent group-has-[a:focus-visible]/card:outline-ink group-data-[force=focus]/card:outline-ink" />
+      <span aria-hidden className="pointer-events-none absolute -inset-2 rounded-[var(--radius-lg)] outline-2 outline-offset-0 outline-transparent group-has-[a:focus-visible]/card:outline-ink" />
     </article>
   )
 }
