@@ -3,40 +3,23 @@ import { useEffect, useState } from 'react'
 
 import { AnimatedText } from './ui/animated-shiny-text'
 
-const SEEN_KEY = 'mtr:preloader-seen'
 const INTRO_MS = 1700
 const FADE_MS = 450
 
 /**
- * Welcome screen on first visit: the studio name and a shiny "Benvenuti".
- * It plays once per browser session and never with reduced motion.
+ * Welcome screen: the studio name and a shiny "Benvenuti". It covers the site
+ * from the very first paint, on every page load, then fades to the page.
+ * It never plays with reduced motion.
  */
 export function Preloader() {
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    try {
-      if (sessionStorage.getItem(SEEN_KEY)) return
-    } catch {
-      // Storage can be blocked in private mode; play the intro anyway.
-    }
-    setShow(true)
-  }, [])
+  const [show, setShow] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     if (!show) return
     const root = document.documentElement
     const previous = root.style.overflow
     root.style.overflow = 'hidden'
-    const leave = window.setTimeout(() => {
-      try {
-        sessionStorage.setItem(SEEN_KEY, '1')
-      } catch {
-        // Ignore: the intro just plays again on the next load.
-      }
-      setShow(false)
-    }, INTRO_MS)
+    const leave = window.setTimeout(() => setShow(false), INTRO_MS)
     return () => {
       window.clearTimeout(leave)
       root.style.overflow = previous
