@@ -177,11 +177,11 @@ export function PrototipoDettaglio() {
             <SectionHeading id="dati-tecnici" eyebrow="Dati tecnici" title="Stack e architettura." />
             <dl className="mt-8 divide-y divide-line border-y border-line">
               {p.techStack.map((area) => (
-                <div key={area.label} className="grid gap-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
+                <div key={area.label} className="grid gap-3 py-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
                   <dt className="label-track text-muted sm:pt-1">{area.label}</dt>
-                  <dd className="flex flex-wrap gap-2">
+                  <dd className="flex min-w-0 flex-wrap gap-2">
                     {area.items.map((it) => (
-                      <Tag key={it} tone="mist" size="sm">
+                      <Tag key={it} tone="mist" size="sm" wrap>
                         {it}
                       </Tag>
                     ))}

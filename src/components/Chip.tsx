@@ -14,9 +14,10 @@ const tagTones: Record<TagTone, string> = {
 }
 
 /** Small pill label ("Prima le persone", "Umanesimo Digitale"). */
-export function Tag({ tone = 'outline', className, children, size = 'md' }: { tone?: TagTone; className?: string; children: ReactNode; size?: 'sm' | 'md' }) {
+export function Tag({ tone = 'outline', className, children, size = 'md', wrap = false }: { tone?: TagTone; className?: string; children: ReactNode; size?: 'sm' | 'md'; wrap?: boolean }) {
+  const height = wrap ? (size === 'md' ? 'min-h-8 py-1' : 'min-h-6 py-1') : (size === 'md' ? 'h-8' : 'h-6')
   return (
-    <span className={cx('round inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap', size === 'md' ? 'h-8 px-3.5 text-[13px]' : 'h-6 px-2.5 text-[11px]', tagTones[tone], className)}>
+    <span className={cx('round inline-flex items-center gap-1.5 rounded-full border font-medium', wrap ? 'whitespace-normal break-words' : 'whitespace-nowrap', height, size === 'md' ? 'px-3.5 text-[13px]' : 'px-2.5 text-[11px]', tagTones[tone], className)}>
       {children}
     </span>
   )
