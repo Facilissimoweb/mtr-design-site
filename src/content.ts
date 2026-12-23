@@ -34,7 +34,6 @@ export const PHOTOS = {
   sageStory: { src: '/images/sage-story.webp', alt: 'Pagina La nostra storia del sito Sage, con il titolo How it all began' },
   sageRsvp: { src: '/images/sage-rsvp.webp', alt: 'Modulo RSVP del sito Sage con nome, email, presenza, ospiti e restrizioni alimentari' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
-  marco: { src: '/images/io5.webp', alt: '' },
   personA: { src: '/images/person-a.webp', alt: '' },
   personB: { src: '/images/person-b.webp', alt: '' },
   personC: { src: '/images/person-c.webp', alt: '' },
