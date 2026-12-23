@@ -21,7 +21,7 @@ import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
-import { FAQ_GROUPS, FEATURED, HOME, PHOTOS, PROJECTS, SITE, WHATSAPP_URL } from '../content'
+import { FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import { cx } from '../lib/cx'
 import { useIntroDone } from '../lib/intro'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -139,10 +139,9 @@ function PhotoStage() {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  // Three layers at three speeds: photo slow, word medium, cutout fast.
+  // Two layers at two speeds: photo slow, word medium.
   const yPhoto = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   const yWord = useTransform(scrollYProgress, [0, 1], ['12%', '-12%'])
-  const yCutout = useTransform(scrollYProgress, [0, 1], ['14%', '-14%'])
   const [order, setOrder] = useState(featured.map((p) => p.slug))
   const front = PROJECTS.find((p) => p.slug === order[0])!
   const back = PROJECTS.find((p) => p.slug === order[1])!
@@ -163,16 +162,6 @@ function PhotoStage() {
         <span className="block pl-[0.3em]">{HOME.bigWord[0]}</span>
         <span className="block">{HOME.bigWord[1]}</span>
       </motion.p>
-      {/* Foreground cutout: in front of the big word, moves faster than the rest. */}
-      <motion.img
-        src={PHOTOS.marco.src}
-        alt=""
-        aria-hidden
-        loading="eager"
-        decoding="async"
-        style={reduced ? undefined : { y: yCutout }}
-        className="pointer-events-none absolute right-[-8%] bottom-[-10%] w-[clamp(280px,44vw,600px)] max-w-none select-none"
-      />
       <ProjectStack front={front} back={back} onBringForward={bringForward} className="absolute top-[4%] left-5 w-[min(76vw,340px)] md:left-[4.5%] md:w-[clamp(340px,36.5vw,525px)]" />
       <GlassCard className="absolute bottom-[34%] left-5 w-[min(calc(100vw-40px),400px)] p-4 md:bottom-auto md:left-[35.3%] md:top-[46%] md:w-[clamp(320px,27.7vw,400px)] md:p-5">
         <div className="flex items-start gap-4">
