@@ -239,7 +239,7 @@ export function PrototipoDettaglio() {
               <SectionHeading id="galleria" eyebrow="Galleria" title="Immagini." />
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {p.gallery.map((g, i) => (
-                  <Photo key={`${g}-${i}`} photo={g} grade className="aspect-[4/3] rounded-[var(--radius-md)]" />
+                  <Photo key={`${g}-${i}`} photo={g} grade className="aspect-[16/9] rounded-[var(--radius-md)]" />
                 ))}
               </div>
             </section>

@@ -27,6 +27,8 @@ export const PHOTOS = {
   lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
   studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Home page del sito Dewlab, e-commerce di skincare' },
+  dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Catalogo del sito Dewlab con ricerca, filtri e griglia dei prodotti' },
+  dewlabQuiz: { src: '/images/dewlab-quiz.webp', alt: 'Quiz della pelle del sito Dewlab con la prima domanda e le risposte' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
   marco: { src: '/images/io5.webp', alt: '' },
   personA: { src: '/images/person-a.webp', alt: '' },
@@ -71,7 +73,7 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
-  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['studio', 'lobby', 'gallery'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
+  { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['dewlab', 'dewlabShop', 'dewlabQuiz'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
   { slug: 'biblioteca-digitale', index: '02', name: 'Biblioteca Digitale', category: 'Web app', tone: 'flare', cover: 'gallery', gallery: ['gallery', 'studio', 'courtyard'] },
   { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Identità visiva', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },

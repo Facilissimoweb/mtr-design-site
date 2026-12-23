@@ -238,7 +238,7 @@ export const PROTOTYPES: Prototype[] = [
       ],
     },
     coverImage: 'dewlab',
-    gallery: ['dewlab', 'studio', 'lobby'],
+    gallery: ['dewlab', 'dewlabShop', 'dewlabQuiz'],
     // Link live reale del prototipo (lo stesso pubblicato in content.ts).
     liveUrl: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/',
   },
