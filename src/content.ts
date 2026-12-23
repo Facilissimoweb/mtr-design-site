@@ -28,7 +28,7 @@ export const PHOTOS = {
   studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Schermata del sito Dewlab, e-commerce di skincare' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
-  marco: { src: '/images/marco.webp', alt: '' },
+  marco: { src: '/images/io5.webp', alt: '' },
   personA: { src: '/images/person-a.webp', alt: '' },
   personB: { src: '/images/person-b.webp', alt: '' },
   personC: { src: '/images/person-c.webp', alt: '' },
