@@ -89,7 +89,9 @@
     background: var(--color-paper);
     color-scheme: light;
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     background: var(--color-paper);
