@@ -6,6 +6,7 @@ import { Chat } from './components/Chat'
 import { CookiePrefs } from './components/CookiePrefs'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { Preloader } from './components/Preloader'
 import { ToastProvider } from './components/Toast'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
@@ -82,6 +83,7 @@ export function App() {
           </div>
           <CookiePrefs />
           <Chat />
+          <Preloader />
         </ToastProvider>
       </BrowserRouter>
     </MotionConfig>
