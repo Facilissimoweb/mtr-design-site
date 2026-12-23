@@ -1,13 +1,15 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
-import SkeletonKeyPreloader from './ui/skeleton-key-preloader'
+import { AnimatedText } from './ui/animated-shiny-text'
 
 const SEEN_KEY = 'mtr:preloader-seen'
+const INTRO_MS = 1700
+const FADE_MS = 450
 
 /**
- * Full-screen Skeleton Key intro, in the studio's black and white.
- * It plays once per browser session and never for visitors who ask for
- * reduced motion. It does not wrap the page: it sits on top until it unlocks.
+ * Welcome screen on first visit: the studio name and a shiny "Benvenuti".
+ * It plays once per browser session and never with reduced motion.
  */
 export function Preloader() {
   const [show, setShow] = useState(false)
@@ -27,38 +29,39 @@ export function Preloader() {
     const root = document.documentElement
     const previous = root.style.overflow
     root.style.overflow = 'hidden'
+    const leave = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem(SEEN_KEY, '1')
+      } catch {
+        // Ignore: the intro just plays again on the next load.
+      }
+      setShow(false)
+    }, INTRO_MS)
     return () => {
+      window.clearTimeout(leave)
       root.style.overflow = previous
     }
   }, [show])
 
-  const finish = () => {
-    try {
-      sessionStorage.setItem(SEEN_KEY, '1')
-    } catch {
-      // Ignore: the intro just plays again on the next load.
-    }
-    setShow(false)
-  }
-
-  if (!show) return null
-
   return (
-    <div className="fixed inset-0 z-[300]">
-      <SkeletonKeyPreloader
-        greeting="benvenuta su"
-        word="mtrdesign"
-        tags={['#mtr', '#design', '#web', '#codice']}
-        name="M. Teresa Rogani"
-        aboutLabel="mtr /"
-        about={['web developer', 'siti e identità visiva', 'a Macerata.']}
-        links={['mtrdesign.me', 'Macerata']}
-        signature="mtrdesign"
-        paper="#ffffff"
-        ink="#0a0a0a"
-        durationMs={1600}
-        onComplete={finish}
-      />
-    </div>
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          key="preloader"
+          aria-hidden="true"
+          className="fixed inset-0 z-[300] flex flex-col items-center justify-center gap-3 bg-paper"
+          exit={{ opacity: 0, transition: { duration: FADE_MS / 1000, ease: 'easeIn' } }}
+        >
+          <p className="label-track text-muted">MTR. Design</p>
+          <AnimatedText
+            text="Benvenuti"
+            gradientColors="linear-gradient(90deg, #0a0a0a 35%, #b5b5b2 50%, #0a0a0a 65%)"
+            gradientAnimationDuration={1.1}
+            className="py-0"
+            textClassName="font-display text-[clamp(3rem,11vw,8.5rem)] leading-none tracking-[-0.05em]"
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
