@@ -3,31 +3,19 @@
 // project's motion import and class helper.
 
 import { motion, type Variants } from 'motion/react'
-import { useState, type HTMLAttributes } from 'react'
 
 import { cx } from '../../lib/cx'
 
-export interface AnimatedTextProps extends HTMLAttributes<HTMLDivElement> {
+export interface AnimatedTextProps {
   text: string
-  gradientColors?: string
+  gradientColors: string
   gradientAnimationDuration?: number
-  hoverEffect?: boolean
   className?: string
   textClassName?: string
 }
 
-export function AnimatedText({
-  text,
-  gradientColors = 'linear-gradient(90deg, #000, #fff, #000)',
-  gradientAnimationDuration = 1,
-  hoverEffect = false,
-  className,
-  textClassName,
-  ...props
-}: AnimatedTextProps) {
-  const [isHovered, setIsHovered] = useState(false)
-
-  const textVariants: Variants = {
+export function AnimatedText({ text, gradientColors, gradientAnimationDuration = 1, className, textClassName }: AnimatedTextProps) {
+  const variants: Variants = {
     initial: { backgroundPosition: '0 0' },
     animate: {
       backgroundPosition: '100% 0',
@@ -36,7 +24,7 @@ export function AnimatedText({
   }
 
   return (
-    <div className={cx('flex items-center justify-center py-8', className)} {...props}>
+    <div className={cx('flex items-center justify-center py-8', className)}>
       <motion.span
         className={cx('block', textClassName)}
         style={{
@@ -46,13 +34,10 @@ export function AnimatedText({
           backgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           color: 'transparent',
-          textShadow: isHovered ? '0 0 8px rgba(255,255,255,0.3)' : 'none',
         }}
-        variants={textVariants}
+        variants={variants}
         initial="initial"
         animate="animate"
-        onHoverStart={() => hoverEffect && setIsHovered(true)}
-        onHoverEnd={() => hoverEffect && setIsHovered(false)}
       >
         {text}
       </motion.span>
