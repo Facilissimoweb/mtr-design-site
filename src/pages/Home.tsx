@@ -21,7 +21,7 @@ import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
-import { DEWLAB, FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
+import { DEWLAB, FAQ_GROUPS, FEATURED, HOME, PHOTOS, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import type { PhotoKey } from '../content'
 import { cx } from '../lib/cx'
 import { useIntroDone } from '../lib/intro'
@@ -138,8 +138,12 @@ function HeroFigure() {
 
 function PhotoStage() {
   const ref = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+  // Three layers at three speeds: photo slow, word medium, cutout fast.
+  const yPhoto = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+  const yWord = useTransform(scrollYProgress, [0, 1], ['12%', '-12%'])
+  const yCutout = useTransform(scrollYProgress, [0, 1], ['14%', '-14%'])
   const [order, setOrder] = useState(featured.map((p) => p.slug))
   const front = PROJECTS.find((p) => p.slug === order[0])!
   const back = PROJECTS.find((p) => p.slug === order[1])!
@@ -147,15 +151,29 @@ function PhotoStage() {
   const bringForward = () => setOrder((o) => [...o.slice(1), o[0]])
   return (
     <section ref={ref} aria-label="Progetti selezionati" className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
-      <motion.div style={{ y }} className="absolute -inset-y-[7%] inset-x-0">
+      <motion.div style={reduced ? undefined : { y: yPhoto }} className="absolute -inset-y-[7%] inset-x-0">
         <Photo photo={front.cover} loading="eager" className="size-full" />
         {/* dark overlay for text readability, keeps image in color; fades on hover */}
         <div className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-30" style={OVERLAY_STYLE} />
       </motion.div>
-      <p aria-hidden className="pointer-events-none absolute bottom-[5%] left-1/2 w-max -translate-x-[38%] font-display text-[clamp(4.6rem,1rem+11vw,12rem)] leading-[0.82] tracking-[-0.055em] text-white max-md:left-5 max-md:translate-x-0">
+      <motion.p
+        aria-hidden
+        style={reduced ? undefined : { y: yWord }}
+        className="pointer-events-none absolute bottom-[5%] left-1/2 w-max -translate-x-[38%] font-display text-[clamp(4.6rem,1rem+11vw,12rem)] leading-[0.82] tracking-[-0.055em] text-white max-md:left-5 max-md:translate-x-0"
+      >
         <span className="block pl-[0.3em]">{HOME.bigWord[0]}</span>
         <span className="block">{HOME.bigWord[1]}</span>
-      </p>
+      </motion.p>
+      {/* Foreground cutout: in front of the big word, moves faster than the rest. */}
+      <motion.img
+        src={PHOTOS.marco.src}
+        alt=""
+        aria-hidden
+        loading="eager"
+        decoding="async"
+        style={reduced ? undefined : { y: yCutout }}
+        className="pointer-events-none absolute right-[-8%] bottom-[-10%] w-[clamp(280px,44vw,600px)] max-w-none select-none"
+      />
       <ProjectStack front={front} back={back} onBringForward={bringForward} className="absolute top-[4%] left-5 w-[min(76vw,340px)] md:left-[4.5%] md:w-[clamp(340px,36.5vw,525px)]" />
       <GlassCard className="absolute bottom-[34%] left-5 w-[min(calc(100vw-40px),400px)] p-4 md:bottom-auto md:left-[35.3%] md:top-[46%] md:w-[clamp(320px,27.7vw,400px)] md:p-5">
         <div className="flex items-start gap-4">
