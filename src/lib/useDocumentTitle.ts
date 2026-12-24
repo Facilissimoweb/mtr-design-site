@@ -10,7 +10,8 @@ export function useDocumentTitle(title?: string, description?: string) {
     const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`
     document.title = fullTitle
 
-    const url = `${SITE_URL}${window.location.pathname}`
+    const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/'
+    const url = `${SITE_URL}${normalizedPath}`
 
     if (description) {
       setMeta('name', 'description', description)

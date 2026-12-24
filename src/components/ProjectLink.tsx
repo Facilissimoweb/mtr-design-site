@@ -39,7 +39,7 @@ export function ProjectLink({ project, bracket = false, tone = 'ink', force, cla
         {content}
       </BracketExternal>
     ) : (
-      <a href={externalHref} target="_blank" rel="noreferrer" className={className} aria-label={label}>
+      <a href={externalHref} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={className} aria-label={label}>
         {content}
       </a>
     )

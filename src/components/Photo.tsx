@@ -22,6 +22,7 @@ export function Photo({
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
         className={cx('size-full object-cover transition-opacity duration-[var(--duration-slow)]', loaded ? 'opacity-100' : 'opacity-0', grade && 'photo-grade', imgClassName)}
         {...rest}
       />

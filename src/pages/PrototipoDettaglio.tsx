@@ -89,7 +89,7 @@ export function PrototipoDettaglio() {
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <aside className="flex min-w-0 flex-col items-start gap-4 lg:sticky lg:top-24 lg:self-start">
           {p.liveUrl && (
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={buttonClass('outline', 'md')}>
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonClass('outline', 'md')}>
               <span>{isEn ? 'Open live' : 'Apri live'}</span>
               <ExternalLink className="size-4" aria-hidden />
             </a>
