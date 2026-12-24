@@ -248,29 +248,30 @@ export const PROTOTYPES: Prototype[] = [
   {
     slug: 'sage',
     title: 'Sage',
-    tagline: 'Invito di matrimonio digitale: storia della coppia, cerimonia, alloggi, lista nozze e RSVP online.',
+    tagline: 'Invito di matrimonio digitale in italiano: storia della coppia, cerimonia, viaggio e alloggio, lista nozze e RSVP online.',
     status: 'Online',
     category: 'Sito web',
     year: '2025',
     summary:
-      'Sage è un sito di invito per un matrimonio, con testi in inglese. Accoglie gli ospiti con una foto a tutta pagina, racconta la storia di Soria e Antoine, indica orari e indirizzi di cerimonia e ricevimento, propone alloggi, apre la lista nozze e raccoglie le conferme di presenza con un modulo RSVP.',
+      'Sage è un invito di matrimonio digitale, in italiano. Accoglie gli ospiti con una foto a tutta pagina, racconta la storia di Soria e Antoine, indica orari e indirizzi di cerimonia e ricevimento, propone alloggi e una lista nozze e raccoglie le conferme di presenza con un modulo RSVP.',
     targetAudience:
       'Coppie che vogliono un invito digitale curato da condividere con un link, e i loro ospiti che cercano in un solo posto tutte le informazioni utili: dove e quando, dove dormire e come confermare la presenza.',
     problemAndApproach: {
       problem:
         'Le informazioni di un matrimonio arrivano sparse tra messaggi, foto e fogli stampati. Gli ospiti fanno fatica a ritrovare date, indirizzi e scadenze, e la coppia riceve le conferme in modi diversi.',
       approach:
-        'Il sito segue l’ordine naturale delle domande degli ospiti: prima l’emozione (foto di copertina e nomi), poi il “dove e quando”, poi la storia, i alloggi e infine il modulo RSVP. Ogni pagina usa la stessa intestazione, gli stessi caratteri e gli stessi pulsanti, così il percorso resta chiaro anche per chi arriva da un link condiviso.',
+        'Il sito segue l’ordine naturale delle domande degli ospiti: prima l’emozione (foto di copertina e nomi), poi il “dove e quando”, poi la storia, gli alloggi e infine il modulo RSVP. Ogni pagina usa la stessa intestazione, gli stessi caratteri e gli stessi pulsanti, così il percorso resta chiaro anche per chi arriva da un link condiviso.',
     },
     keyFeatures: [
       'Home con foto di copertina a tutta pagina, nomi e data del matrimonio',
-      'Cerimonia e ricevimento con orari, indirizzi e link a Google Maps',
-      'Pagina La nostra storia con citazioni dei due sposi e foto di coppia',
-      'Pagina Viaggio e alloggio con B&B, hotel e cabin consigliati',
-      'Pagina lista nozze con link esterno al registro',
-      'Modulo RSVP con nome, email, presenza, numero di ospiti, restrizioni alimentari e messaggio per la coppia, con conferma a schermo dopo l’invio',
-      'Navigazione fissa in alto con logo “S&A 10.14.25” e pulsante RSVP sempre visibile',
-      'Animazioni di ingresso al passaggio della pagina: dissolvenza e scorrimento verso l’alto, ingresso delle immagini da sinistra o destra',
+      'Cerimonia e ricevimento con orari, indirizzi e link “Mappa” a Google Maps',
+      'Pagina La nostra storia (“Come è iniziato tutto”) con citazioni dei due sposi e foto di coppia',
+      'Pagina Viaggio e alloggio con B&B, hotel e chalet consigliati',
+      'Pagina lista nozze con un testo per gli ospiti e il pulsante “Lista nozze S&A”, non ancora collegato a un registro esterno',
+      'Modulo RSVP con nome, email, presenza, numero di ospiti, esigenze alimentari e messaggio per gli sposi, con conferma a schermo dopo l’invio',
+      'Scadenza RSVP: 1° settembre 2025',
+      'Navigazione fissa in alto con logo “S&A 14.10.25” e pulsante RSVP sempre visibile',
+      'Animazioni allo scorrimento: dissolvenza e scorrimento verso l’alto, immagini che entrano da sinistra o da destra',
     ],
     colorPalette: [
       { name: 'Crema', hex: '#F6F5F3', role: 'Sfondo pagina' },
@@ -305,14 +306,14 @@ export const PROTOTYPES: Prototype[] = [
           'Hero a tutta pagina (100vh) con foto di copertina, velo scuro al 30% e testo centrato',
           'Sezione cerimonia e ricevimento a due colonne, sfondo #F0EFED, foto in proporzione 3/4',
           'Contenitore centrale da 1152px (max-w-6xl) con padding laterale ampio',
-          'Footer a tre colonne: domande, link rapidi, hashtag #SA2025',
+          'Footer a tre colonne: Domande, Link rapidi, Condividi (#SA2025)',
         ],
       },
       {
         label: 'Forme e superfici',
         items: [
-          'Card con angoli arrotondati (12px) e ombra morbida, bordi sottili da 1px',
-          'Pulsanti rettangolari senza arrotondamento, pieni (scuro o salvia) o con solo bordo',
+          'Nessuna card con ombra: i contenuti poggiano sullo sfondo crema #F6F5F3',
+          'Pulsanti rettangolari senza arrotondamento: pieni scuri (#2E2E2E) o bianchi sopra la foto di copertina',
           'Campi modulo trasparenti con bordo da 1px e anello salvia al focus',
         ],
       },
@@ -344,10 +345,9 @@ export const PROTOTYPES: Prototype[] = [
     },
     seoAndAccessibility: {
       seo: [
-        'Stato attuale: title “Lovable App” e meta description generici, in inglese come il contenuto (lang="en")',
-        'Presenti: immagine Open Graph e Twitter card predefinite di Lovable',
-        'Non presenti: URL canonico, dati strutturati JSON-LD, robots.txt e sitemap.xml',
-        'Da fare quando il sito passa a un dominio definitivo: title e description dedicati, canonical, sitemap e dati strutturati Event',
+        'Stato attuale: title “Soria & Antoine · 14.10.25” e meta description in italiano, coerenti con il contenuto (lang="it")',
+        'Presenti: Open Graph e Twitter card con title, description e immagine predefinita di Lovable; robots.txt predefinito che permette la scansione',
+        'Da aggiungere per un dominio definitivo: URL canonico, dati strutturati Event e sitemap.xml',
       ],
       accessibility: [
         'Obiettivi di progetto, non ancora verificati: contrasto tra testo #2E2E2E e sfondo #F6F5F3, e tra testo bianco e hero scurito',

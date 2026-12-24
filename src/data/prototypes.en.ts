@@ -220,29 +220,30 @@ export const PROTOTYPES: Prototype[] = [
   {
     slug: 'sage',
     title: 'Sage',
-    tagline: 'Digital wedding invitation: couple story, ceremony, accommodation, gift list and online RSVP.',
+    tagline: 'Digital wedding invitation in Italian: couple story, ceremony, travel and accommodation, gift list and online RSVP.',
     status: 'Online',
     category: 'Website',
     year: '2025',
     summary:
-      'Sage is a wedding invitation site, with text in English. It welcomes guests with a full-page photo, tells the story of Soria and Antoine, gives ceremony and reception times and addresses, suggests accommodation, opens the gift list and collects attendance confirmations with an RSVP form.',
+      'Sage is a digital wedding invitation in Italian. It welcomes guests with a full-page photo, tells the story of Soria and Antoine, gives ceremony and reception times and addresses, suggests accommodation and a gift list and collects attendance confirmations with an RSVP form.',
     targetAudience:
       'Couples who want a curated digital invitation to share with a link, and their guests who look for all useful information in one place: where and when, where to sleep and how to confirm attendance.',
     problemAndApproach: {
       problem:
         'Wedding information arrives scattered across messages, photos and printed sheets. Guests struggle to find dates, addresses and deadlines, and the couple receives confirmations in different ways.',
       approach:
-        'The site follows the natural order of guests questions: first emotion (cover photo and names), then "where and when", then the story, accommodation and finally the RSVP form. Each page uses the same header, the same fonts and the same buttons, so the path stays clear even for those arriving from a shared link.',
+        'The site follows the natural order of guests’ questions: first emotion (cover photo and names), then "where and when", then the story, accommodation and finally the RSVP form. Each page uses the same header, the same fonts and the same buttons, so the path stays clear even for those arriving from a shared link.',
     },
     keyFeatures: [
       'Home with full-page cover photo, names and wedding date',
-      'Ceremony and reception with times, addresses and Google Maps links',
-      'Our story page with quotes from both spouses and couple photos',
-      'Travel and accommodation page with recommended B&Bs, hotels and cabins',
-      'Gift list page with external link to the registry',
-      'RSVP form with name, email, attendance, number of guests, dietary restrictions and message for the couple, with on-screen confirmation after sending',
-      'Fixed top navigation with "S&A 10.14.25" logo and always-visible RSVP button',
-      'Page-entry animations: fade and slide up 40px, images entering from left or right',
+      'Ceremony and reception with times, addresses and "Mappa" Google Maps links',
+      'Our story page ("Come è iniziato tutto") with quotes from both spouses and couple photos',
+      'Travel and accommodation page with recommended B&Bs, hotels and chalets',
+      'Gift list page with a message for guests and the "Lista nozze S&A" button, not yet linked to an external registry',
+      'RSVP form with name, email, attendance, number of guests, dietary needs and message for the couple, with on-screen confirmation after sending',
+      'RSVP deadline: 1 September 2025',
+      'Fixed top navigation with "S&A 14.10.25" logo and always-visible RSVP button',
+      'Scroll animations: fade and slide up, images entering from left or right',
     ],
     colorPalette: [
       { name: 'Cream', hex: '#F6F5F3', role: 'Page background' },
@@ -277,14 +278,14 @@ export const PROTOTYPES: Prototype[] = [
           'Full-page hero (100vh) with cover photo, 30% dark veil and centred text',
           'Two-column ceremony and reception section, background #F0EFED, photos in 3/4 ratio',
           'Central container 1152px (max-w-6xl) with wide side padding',
-          'Three-column footer: questions, quick links, hashtag #SA2025',
+          'Three-column footer: Domande, Link rapidi, Condividi (#SA2025)',
         ],
       },
       {
         label: 'Shapes and surfaces',
         items: [
-          'Cards with rounded corners (12px) and soft shadow, 1px thin borders',
-          'Rectangular buttons with no rounding, full (dark or sage) or border only',
+          'No shadowed cards: content sits on the cream background #F6F5F3',
+          'Rectangular buttons with no rounding: dark filled (#2E2E2E) or white over the cover photo',
           'Transparent form fields with 1px border and sage ring on focus',
         ],
       },
@@ -316,10 +317,9 @@ export const PROTOTYPES: Prototype[] = [
     },
     seoAndAccessibility: {
       seo: [
-        'Current state: title "Lovable App" and generic meta description, in English like the content (lang="en")',
-        'Present: default Lovable Open Graph and Twitter card image',
-        'Not present: canonical URL, JSON-LD structured data, robots.txt and sitemap.xml',
-        'To do when the site moves to a final domain: dedicated title and description, canonical, sitemap and Event structured data',
+        'Current state: title "Soria & Antoine · 14.10.25" and meta description in Italian, consistent with the content (lang="it")',
+        'Present: Open Graph and Twitter card with title, description and default Lovable image; default robots.txt that allows crawling',
+        'To add for a final domain: canonical URL, Event structured data and sitemap.xml',
       ],
       accessibility: [
         'Project goals, not yet verified: contrast between text #2E2E2E and background #F6F5F3, and between white text and darkened hero',
