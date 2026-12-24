@@ -16,7 +16,7 @@ export function PostCard({ post, size = 'md', className }: { post: Post; size?: 
         className={cx('rounded-[var(--radius-md)]', size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/3]')}
         imgClassName="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover/post:scale-[1.04]"
       />
-      <div className={cx('mt-5', size === 'lg' && 'lg:mt-0')}>
+      <div className={cx('mt-5 min-w-0', size === 'lg' && 'lg:mt-0')}>
         <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted">
           <Tag tone="outline" size="sm">
             {post.category}
@@ -24,7 +24,7 @@ export function PostCard({ post, size = 'md', className }: { post: Post; size?: 
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>{post.minutes} min di lettura</span>
         </div>
-        <h3 className={cx('mt-3 font-display normal-case tracking-[-0.035em] text-balance', size === 'lg' ? 'text-[clamp(2rem,1.4rem+2vw,3.25rem)]' : 'text-[clamp(1.4rem,1.2rem+0.6vw,1.75rem)]')}>
+        <h3 className={cx('mt-3 font-display normal-case tracking-[-0.035em] text-balance wrap-anywhere', size === 'lg' ? 'text-[clamp(1.75rem,1.4rem+2vw,3.25rem)]' : 'text-[clamp(1.4rem,1.2rem+0.6vw,1.75rem)]')}>
           <Link to={`/blog/${post.slug}`} className="inline-flex min-h-10 items-center after:absolute after:inset-0 after:content-[''] group-hover/post:underline focus-visible:outline-none">
             {post.title}
           </Link>

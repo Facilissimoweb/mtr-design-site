@@ -25,11 +25,11 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <p className="text-[12px] text-muted tabular-nums">
             {project.index} <span className="mx-1">/</span> MTR Design
           </p>
-          <h3 className="mt-1 font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]">
+          <h3 className="mt-1 font-display text-[clamp(1.35rem,1.2rem+0.9vw,2rem)] wrap-anywhere">
             <ProjectLink project={project} className={linkClass}>
               {project.name}
             </ProjectLink>

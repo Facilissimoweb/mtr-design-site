@@ -4,7 +4,7 @@ import { CountUp } from './CountUp'
 /** A giant number with its unit set as a superscript and a short bar beneath. */
 export function StatFigure({ value, unit, label, size = 'xl', tone = 'ink', bar = true, className }: { value: number; unit?: string; label?: string; size?: 'md' | 'lg' | 'xl'; tone?: 'ink' | 'light'; bar?: boolean; className?: string }) {
   return (
-    <figure className={cx('flex flex-col', tone === 'ink' ? 'text-ink' : 'text-white', className)}>
+    <figure className={cx('flex min-w-0 max-w-full flex-col', tone === 'ink' ? 'text-ink' : 'text-white', className)}>
       <div className="relative inline-flex items-start self-start">
         <span
           className={cx(

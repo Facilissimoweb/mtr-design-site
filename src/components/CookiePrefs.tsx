@@ -55,9 +55,9 @@ export function CookiePrefs() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-3 left-3 right-20 z-[55] flex flex-col gap-4 rounded-[var(--radius-lg)] bg-paper p-5 shadow-[var(--shadow-float)] sm:bottom-6 sm:left-6 sm:right-24 sm:max-w-2xl sm:flex-row sm:items-center sm:p-6"
+            className="fixed bottom-3 left-3 right-20 z-[55] flex max-h-[calc(100dvh-5.5rem)] flex-col gap-4 overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] bg-paper p-5 shadow-[var(--shadow-float)] sm:bottom-6 sm:left-6 sm:right-24 sm:max-w-2xl sm:flex-row sm:items-center sm:p-6"
           >
-            <p className="flex-1 text-sm leading-relaxed text-muted">
+            <p className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
               {isEn ? 'I only use preferences saved in your browser. External content loads only with prior consent.' : 'Uso solo preferenze salvate nel tuo browser. I contenuti esterni si caricano solo previo consenso.'}{' '}
               <Link to="/cookie-policy" className="link-underline text-ink">
                 Cookie policy

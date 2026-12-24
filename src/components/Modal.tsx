@@ -92,13 +92,13 @@ function ModalPanel({ onClose, title, description, children, className }: Omit<P
         exit={{ opacity: 0, y: 18 }}
         transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
         className={cx(
-          'relative max-h-[92svh] w-full overflow-y-auto rounded-t-[var(--radius-lg)] bg-paper p-6 shadow-[var(--shadow-float)] focus:outline-none sm:max-w-xl sm:rounded-[var(--radius-lg)] sm:p-9',
+          'relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[var(--radius-lg)] bg-paper p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] focus:outline-none sm:max-w-xl sm:rounded-[var(--radius-lg)] sm:p-9',
           className,
         )}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <h2 id={`${id}-title`} className="font-display text-[2rem] sm:text-[2.5rem]">
+          <div className="min-w-0 flex-1">
+            <h2 id={`${id}-title`} className="font-display text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] wrap-anywhere">
               {title}
             </h2>
             {description && (

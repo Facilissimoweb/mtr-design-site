@@ -22,7 +22,7 @@ export function Prototipi() {
     <>
       <header className="container-page border-b border-line pt-14 pb-14 md:pt-20 md:pb-20">
         <BracketLabel>{PROTOTYPES_PAGE.eyebrow}</BracketLabel>
-        <h1 className="mt-8 font-display text-[clamp(2.75rem,1.4rem+5vw,6rem)] text-balance">{PROTOTYPES_PAGE.title}</h1>
+        <h1 className="mt-8 font-display text-[clamp(2.4rem,1.4rem+5vw,6rem)] text-balance wrap-anywhere">{PROTOTYPES_PAGE.title}</h1>
         <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted text-pretty">{PROTOTYPES_PAGE.intro}</p>
       </header>
 
@@ -38,7 +38,7 @@ export function Prototipi() {
                 onClick={() => setFilter(s)}
                 aria-pressed={active}
                 className={cx(
-                  'round inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors duration-[var(--duration-fast)]',
+                  'round inline-flex min-h-9 max-w-full shrink-0 items-center gap-2 rounded-full border px-4 py-1 text-[13px] font-medium transition-colors duration-[var(--duration-fast)]',
                   active ? 'border-ink bg-ink text-paper' : 'border-line-strong text-ink hover:border-ink',
                 )}
               >
@@ -51,7 +51,7 @@ export function Prototipi() {
 
         <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="min-w-0">
               <PrototypeCard prototype={p} index={pad2(PROTOTYPES.indexOf(p) + 1)} />
             </li>
           ))}

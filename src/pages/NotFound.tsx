@@ -9,9 +9,9 @@ export function NotFound() {
   useDocumentTitle(isEn ? 'Page not found' : 'Pagina non trovata')
   return (
     <section className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-      <div>
+      <div className="min-w-0">
         <BracketLabel>{NOT_FOUND.eyebrow}</BracketLabel>
-        <h1 className="mt-8 font-display text-[clamp(3rem,1.4rem+6vw,7rem)] leading-[0.88]">
+        <h1 className="mt-8 font-display text-[clamp(2.4rem,1.4rem+6vw,7rem)] leading-[0.88] wrap-anywhere">
           <span className="block">{NOT_FOUND.title[0]}</span>
           <span className="block text-ash">{NOT_FOUND.title[1]}</span>
         </h1>

@@ -31,7 +31,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       animate={{ clipPath: 'inset(0 0 0% 0)' }}
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
       transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
-      className="on-dark fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-night text-white"
+      className="on-dark fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-night text-white"
     >
       <div className="container-page flex h-20 shrink-0 items-center justify-between">
         <Wordmark tone="light" />
@@ -50,8 +50,8 @@ function Panel({ onClose }: { onClose: () => void }) {
           </IconButton>
         </div>
       </div>
-      <div className="container-page grid flex-1 gap-12 pt-6 pb-10 lg:grid-cols-[1.6fr_1fr]">
-        <nav aria-label={isEn ? 'Main menu' : 'Menu principale'}>
+      <div className="container-page grid flex-1 gap-10 pt-6 pb-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+        <nav aria-label={isEn ? 'Main menu' : 'Menu principale'} className="min-w-0">
           <ul className="flex flex-col">
             {NAV.map((n, i) => (
               <motion.li
@@ -67,19 +67,19 @@ function Panel({ onClose }: { onClose: () => void }) {
                   onClick={onClose}
                   className={({ isActive }) =>
                     cx(
-                      'group/mi flex items-baseline gap-5 py-3 font-display text-[clamp(2.5rem,1.5rem+4vw,5.25rem)] transition-colors hover:text-signal',
+                      'group/mi flex items-baseline gap-3 py-3 font-display text-[clamp(2.25rem,1.25rem+4vw,5.25rem)] wrap-anywhere transition-colors hover:text-signal sm:gap-5',
                       isActive ? 'text-signal' : 'text-white',
                     )
                   }
                 >
-                  <span className="font-sans text-[13px] tracking-normal text-night-muted tabular-nums">{String(i).padStart(2, '0')}</span>
+                  <span className="shrink-0 font-sans text-[13px] tracking-normal text-night-muted tabular-nums">{String(i).padStart(2, '0')}</span>
                   {n.label}
                 </NavLink>
               </motion.li>
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col justify-end gap-10">
+        <div className="flex min-w-0 flex-col justify-end gap-10">
           <ButtonLink to="/contatti" variant="outline-light" onClick={onClose} className="self-start">
             {isEn ? "Let's talk" : 'Parliamone'}
           </ButtonLink>

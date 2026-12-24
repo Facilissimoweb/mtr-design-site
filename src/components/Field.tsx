@@ -21,10 +21,10 @@ export function Field({ label, hint, error, optional, className, children }: Fie
   const id = useId()
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined
   return (
-    <div className={cx('flex flex-col gap-2', className)}>
-      <label htmlFor={id} className="flex items-baseline justify-between text-[13px] font-medium text-ink">
-        {label}
-        {optional && <span className="text-xs font-normal text-muted">{isEn ? 'Optional' : 'Opzionale'}</span>}
+    <div className={cx('flex min-w-0 flex-col gap-2', className)}>
+      <label htmlFor={id} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[13px] font-medium text-ink">
+        <span className="min-w-0">{label}</span>
+        {optional && <span className="shrink-0 text-xs font-normal text-muted">{isEn ? 'Optional' : 'Opzionale'}</span>}
       </label>
       {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })}
       {error ? (
@@ -50,8 +50,8 @@ export function Textarea({ className, ...rest }: TextareaHTMLAttributes<HTMLText
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <div className="relative">
-      <select className={cx(control, 'h-12 appearance-none pr-10', className)} {...rest}>
+    <div className="relative min-w-0">
+      <select className={cx(control, 'h-12 min-w-0 appearance-none truncate pr-10', className)} {...rest}>
         {children}
       </select>
       <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" aria-hidden />

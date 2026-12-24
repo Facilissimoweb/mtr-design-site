@@ -69,11 +69,11 @@ function Hero() {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="grid grid-cols-1 lg:min-h-[clamp(560px,45vw,660px)] lg:grid-cols-[57fr_43fr]"
       >
-        <div className="flex flex-col justify-between gap-16 px-5 pt-10 pb-8 md:px-10 lg:pt-[clamp(40px,3.9vw,56px)] lg:pr-6 lg:pb-[clamp(28px,2.6vw,38px)] lg:pl-[clamp(40px,4.5vw,64px)]">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between gap-12 px-5 pt-10 pb-8 sm:gap-16 md:px-10 lg:pr-6 lg:pb-[clamp(28px,2.6vw,38px)] lg:pl-[clamp(40px,4.5vw,64px)] lg:pt-[clamp(40px,3.9vw,56px)]">
+          <div className="min-w-0">
             <p className="label-track text-muted">{HOME.eyebrow}</p>
             <p className="mt-4 text-[15px] font-medium text-muted">{HOME.role}</p>
-            <h1 id="hero-title" className="mt-6 font-display text-[clamp(2.6rem,0.5rem+4.6vw,4.55rem)] leading-[0.92]">
+            <h1 id="hero-title" className="mt-6 font-display text-[clamp(2.35rem,0.5rem+4.6vw,4.55rem)] leading-[0.92] wrap-anywhere">
               <span className="block">{HOME.title[0]}</span>
               <span className="block text-ash">{HOME.title[1]}</span>
             </h1>
@@ -104,7 +104,7 @@ function HeroFigure() {
   }, [reduced, paused])
   return (
     <div
-      className="relative flex min-h-[420px] flex-col border-t border-line px-5 pt-8 pb-8 md:px-10 lg:border-t-0 lg:border-l lg:pt-[clamp(40px,3.9vw,56px)] lg:pr-10 lg:pb-[clamp(28px,2.6vw,38px)] lg:pl-[clamp(20px,1.6vw,24px)]"
+      className="relative flex min-h-[380px] min-w-0 flex-col border-t border-line px-5 pt-8 pb-8 sm:min-h-[420px] md:px-10 lg:border-t-0 lg:border-l lg:pr-10 lg:pb-[clamp(28px,2.6vw,38px)] lg:pl-[clamp(20px,1.6vw,24px)] lg:pt-[clamp(40px,3.9vw,56px)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -158,13 +158,13 @@ function PhotoStage() {
       <motion.p
         aria-hidden
         style={reduced ? undefined : { y: yWord }}
-        className="pointer-events-none absolute bottom-[5%] left-1/2 w-max -translate-x-[38%] font-display text-[clamp(4.6rem,1rem+11vw,12rem)] leading-[0.82] tracking-[-0.055em] text-white max-md:left-5 max-md:translate-x-0"
+        className="pointer-events-none absolute bottom-[5%] left-1/2 w-max max-w-[calc(100%-2.5rem)] -translate-x-[38%] font-display text-[clamp(3.6rem,1rem+11vw,12rem)] leading-[0.82] tracking-[-0.055em] text-white max-md:left-5 max-md:translate-x-0"
       >
         <span className="block pl-[0.3em]">{HOME.bigWord[0]}</span>
         <span className="block">{HOME.bigWord[1]}</span>
       </motion.p>
       <ProjectStack front={front} back={back} onBringForward={bringForward} className="absolute top-[4%] left-5 w-[min(76vw,340px)] md:left-[4.5%] md:w-[clamp(340px,36.5vw,525px)]" />
-      <GlassCard className="absolute bottom-[34%] left-5 w-[min(calc(100vw-40px),400px)] p-4 md:bottom-auto md:left-[35.3%] md:top-[46%] md:w-[clamp(320px,27.7vw,400px)] md:p-5">
+      <GlassCard className="absolute bottom-[34%] left-5 w-[min(calc(100%-2.5rem),400px)] p-4 md:bottom-auto md:left-[35.3%] md:top-[46%] md:w-[clamp(300px,27.7vw,400px)] md:p-5">
         <div className="flex items-start gap-4">
           <Avatar photo={AVATARS[n % AVATARS.length]} size={44} className="rounded-[var(--radius-xs)]" />
           <p className="text-[13px] leading-snug text-white/90">
@@ -203,7 +203,7 @@ function Showcase() {
         />
       </div>
       <div className="container-page relative grid min-h-[clamp(560px,52vw,760px)] gap-8 py-14 lg:block">
-        <h2 id="showcase-title" className="relative z-0 font-display text-[clamp(4rem,0.5rem+11vw,12.5rem)] leading-[0.84] tracking-[-0.06em]">
+        <h2 id="showcase-title" className="relative z-0 font-display text-[clamp(3.25rem,0.5rem+11vw,12.5rem)] leading-[0.84] tracking-[-0.06em] wrap-anywhere">
           <AnimatePresence mode="wait">
             <motion.span key={p.slug} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="block text-silver">
               {p.name.split(' ').map((w) => (
@@ -277,7 +277,7 @@ function Approach() {
   return (
     <section aria-labelledby="approach-title" className="border-b border-line bg-paper">
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[34fr_66fr]">
-        <div className="flex flex-col justify-between gap-14 px-5 pt-16 pb-12 md:px-10 lg:border-r lg:border-line lg:pr-10 lg:pl-[clamp(40px,4.4vw,64px)]">
+        <div className="flex min-w-0 flex-col justify-between gap-12 px-5 pt-16 pb-12 sm:gap-14 md:px-10 lg:border-r lg:border-line lg:pl-[clamp(40px,4.4vw,64px)] lg:pr-10">
           <BracketLabel as="h2" className="self-start">
             <span id="approach-title">{a.label}</span>
           </BracketLabel>
@@ -300,9 +300,9 @@ function Approach() {
             <ClientCluster />
           </div>
         </div>
-        <div className="flex flex-col px-5 pt-14 md:px-10 lg:pt-16 lg:pr-[clamp(40px,4.4vw,64px)] lg:pl-12">
+        <div className="flex min-w-0 flex-col px-5 pt-14 md:px-10 lg:pl-12 lg:pr-[clamp(40px,4.4vw,64px)] lg:pt-16">
           <Reveal>
-            <p className="max-w-[22ch] font-display text-[clamp(1.75rem,1.1rem+2vw,3.1rem)] leading-[1.08] tracking-[-0.04em] normal-case">
+            <p className="max-w-[22ch] font-display text-[clamp(1.6rem,1.1rem+2vw,3.1rem)] leading-[1.08] tracking-[-0.04em] normal-case wrap-anywhere">
               {a.lead} <span className="text-ash">{a.rest}</span>
             </p>
           </Reveal>
@@ -349,7 +349,7 @@ function Approach() {
 function ClientCluster() {
   const a = HOME.approach
   return (
-    <div className="relative h-[220px] w-[260px]" role="group" aria-label={`${a.rating}, ${a.happy}`}>
+    <div className="relative h-[220px] w-full max-w-[260px]" role="group" aria-label={`${a.rating}, ${a.happy}`}>
       <Avatar photo="clientA" size={108} className="absolute top-2 left-2" />
       <Avatar photo="clientB" size={48} className="absolute top-14 right-4" />
       <Avatar photo="clientC" size={76} className="absolute bottom-0 left-[38%]" />
@@ -409,18 +409,18 @@ function PerChi() {
   const href = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
   return (
     <section aria-labelledby="per-chi-title" className="border-b border-line bg-paper">
-      <div className="container-page grid grid-cols-1 gap-10 py-20 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
-        <div>
+      <div className="container-page grid grid-cols-1 gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+        <div className="min-w-0">
           <BracketLabel as="h2">
             <span id="per-chi-title">{p.label}</span>
           </BracketLabel>
-          <h3 className="mt-6 font-display text-[clamp(2.25rem,1.4rem+3vw,4.25rem)]">
+          <h3 className="mt-6 font-display text-[clamp(2.1rem,1.4rem+3vw,4.25rem)] wrap-anywhere">
             <span className="block">{p.title[0]}</span>
             <span className="block text-ash">{p.title[1]}</span>
           </h3>
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted">{p.body}</p>
         </div>
-        <GlassCard className="p-6 md:p-8 [&_label.text-ink]:text-signal">
+        <GlassCard className="min-w-0 p-5 sm:p-6 md:p-8 [&_label.text-ink]:text-signal">
           <p className="font-display text-[1.5rem] tracking-[-0.03em] text-white">{isEn ? 'Self-assessment card' : 'Scheda di autovalutazione'}</p>
           <p className="mt-2 text-[14px] leading-relaxed text-white/85">{isEn ? 'Five quick questions: we prepare the message and understand which service to start from.' : 'Cinque domande veloci: prepariamo il messaggio e capiamo da quale servizio partire.'}</p>
           <div className="mt-6 flex flex-col gap-4">
@@ -491,10 +491,10 @@ function HomeFaq() {
   const f = HOME.faq
   return (
     <section aria-labelledby="home-faq" className="border-b border-line bg-paper">
-      <div className="container-page grid grid-cols-1 gap-10 py-20 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <div>
+      <div className="container-page grid grid-cols-1 gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div className="min-w-0">
           <BracketLabel as="h2">FAQ</BracketLabel>
-          <h2 id="home-faq" className="mt-6 font-display text-[clamp(2.25rem,1.4rem+3vw,4.25rem)]">
+          <h2 id="home-faq" className="mt-6 font-display text-[clamp(2.1rem,1.4rem+3vw,4.25rem)] wrap-anywhere">
             <span className="block">{f.title[0]}</span>
             <span className="block text-ash">{f.title[1]}</span>
           </h2>
@@ -526,7 +526,7 @@ function SelectedWork() {
       />
       <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
         {PROJECTS.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.08}>
+          <Reveal key={p.slug} delay={i * 0.08} className="min-w-0">
             <ProjectCard project={p} />
           </Reveal>
         ))}
@@ -539,18 +539,18 @@ function CallToAction() {
   const c = HOME.cta
   return (
     <section aria-labelledby="cta-title" className="bg-signal">
-      <div className="container-page grid gap-10 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <h2 id="cta-title" className="font-display text-[clamp(3rem,1.2rem+6vw,7.5rem)] leading-[0.86]">
+      <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <h2 id="cta-title" className="min-w-0 font-display text-[clamp(2.4rem,1.2rem+6vw,7.5rem)] leading-[0.86] wrap-anywhere">
           <span className="block">{c.title[0]}</span>
           <span className="block text-ink/60">{c.title[1]}</span>
         </h2>
-        <div className="flex flex-col items-start gap-6">
+        <div className="flex min-w-0 flex-col items-start gap-6">
           <p className="max-w-md text-[17px] leading-relaxed">{c.body}</p>
           <div className="flex flex-wrap items-center gap-4">
             <ButtonLink to="/contatti" size="lg" iconRight={<ButtonArrow />}>
               {c.button}
             </ButtonLink>
-            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center text-[15px] font-medium">
+            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 max-w-full items-center text-[15px] font-medium wrap-anywhere">
               {SITE.email}
             </a>
           </div>

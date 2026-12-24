@@ -46,7 +46,7 @@ export function Article() {
           <span>{post.minutes} {isEn ? 'min read' : 'minuti di lettura'}</span>
           <span>{post.author}</span>
         </div>
-        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,1.2rem+4.5vw,5.5rem)] leading-[0.92] text-balance normal-case tracking-[-0.04em]">{post.title}</h1>
+        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.15rem,1.2rem+4.5vw,5.5rem)] leading-[0.92] text-balance normal-case tracking-[-0.04em] wrap-anywhere">{post.title}</h1>
         <div className="mt-6 flex flex-wrap gap-2">
           {post.topics.map((t) => (
             <Tag key={t} tone="mist" size="sm">
@@ -59,15 +59,15 @@ export function Article() {
         <Photo photo={post.photo} grade className="aspect-[21/9] rounded-[var(--radius-lg)]" />
       </div>
       <div className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
-        <aside className="flex flex-col items-start gap-4">
+        <aside className="flex min-w-0 flex-col items-start gap-4">
           <BracketLabel>{post.author}</BracketLabel>
           <Button variant="outline" size="sm" icon={<Link2 className="size-4" aria-hidden />} onClick={copy}>
             {isEn ? 'Copy link' : 'Copia link'}
           </Button>
         </aside>
-        <div className="max-w-2xl">
-          <p className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] leading-[1.15] tracking-[-0.035em] normal-case">{post.excerpt}</p>
-          <div className="mt-8 space-y-6 text-[18px] leading-[1.7] text-ink-2">
+        <div className="min-w-0 max-w-2xl">
+          <p className="font-display text-[clamp(1.35rem,1.2rem+1vw,2.1rem)] leading-[1.15] tracking-[-0.035em] normal-case">{post.excerpt}</p>
+          <div className="mt-8 space-y-6 text-[17px] leading-[1.7] text-ink-2 sm:text-[18px]">
             {post.body.map((b) => (
               <p key={b.slice(0, 24)}>{b}</p>
             ))}
@@ -87,10 +87,10 @@ export function Article() {
         </div>
       </div>
       <section aria-labelledby="piu-dal-blog" className="border-t border-line">
-        <div className="container-page flex flex-wrap items-end justify-between gap-6 py-16">
-          <div>
+        <div className="container-page flex flex-wrap items-end justify-between gap-x-6 gap-y-6 py-16">
+          <div className="min-w-0">
             <p className="label-track text-muted">MTR Design</p>
-            <h2 id="piu-dal-blog" className="mt-4 font-display text-[clamp(2rem,1.5rem+1.5vw,3rem)]">
+            <h2 id="piu-dal-blog" className="mt-4 font-display text-[clamp(1.8rem,1.5rem+1.5vw,3rem)] wrap-anywhere">
               {isEn ? 'Have a project in mind?' : 'Hai un progetto in mente?'}
             </h2>
           </div>

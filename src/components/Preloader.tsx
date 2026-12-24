@@ -42,7 +42,7 @@ export function Preloader() {
             gradientColors="linear-gradient(90deg, #0a0a0a 35%, #b5b5b2 50%, #0a0a0a 65%)"
             gradientAnimationDuration={1.1}
             className="py-0"
-            textClassName="font-display text-[clamp(3rem,11vw,8.5rem)] leading-none tracking-[-0.05em]"
+            textClassName="max-w-full px-4 text-center font-display text-[clamp(2.4rem,11vw,8.5rem)] leading-none tracking-[-0.05em]"
           />
           <p className="label-track text-muted">{isEn ? 'Welcome' : 'Benvenuti'}</p>
         </motion.div>

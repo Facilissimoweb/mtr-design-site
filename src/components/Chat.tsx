@@ -72,12 +72,12 @@ export function Chat() {
     <>
       {open && (
         <div
-          className="fixed bottom-24 right-4 z-[60] flex h-[min(520px,calc(100svh-120px))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-xl sm:right-6"
+          className="fixed bottom-24 right-4 z-[60] flex h-[min(520px,calc(100dvh-7.5rem))] w-[min(380px,calc(100dvw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-xl sm:right-6"
           role="dialog"
           aria-label={isEn ? 'MTR Design assistant chat' : 'Chat assistente MTR Design'}
         >
           <div className="flex items-center justify-between border-b border-line bg-mist px-4 py-3">
-            <div>
+            <div className="min-w-0">
               <p className="text-[14px] font-medium text-ink">{isEn ? 'MTR Design assistant' : 'Assistente MTR Design'}</p>
               <p className="text-[12px] text-muted">{isEn ? 'Services, starting prices, method' : 'Servizi, prezzi di partenza, metodo'}</p>
             </div>
@@ -96,7 +96,7 @@ export function Chat() {
               <div key={i} className={cx('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
                 <div
                   className={cx(
-                    'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed',
+                    'max-w-[85%] min-w-0 rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed wrap-anywhere',
                     m.role === 'user' ? 'bg-ink text-paper' : 'bg-mist text-ink',
                   )}
                 >
@@ -110,7 +110,7 @@ export function Chat() {
               </div>
             )}
             {error && (
-              <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] text-red-600">{error}</div>
+              <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] text-red-600 wrap-anywhere">{error}</div>
             )}
           </div>
 
@@ -123,7 +123,7 @@ export function Chat() {
                 onKeyDown={onKeyDown}
                 rows={1}
                 placeholder={isEn ? 'Write a message…' : 'Scrivi un messaggio…'}
-                className="max-h-24 min-h-[40px] flex-1 resize-none rounded-xl border border-line bg-paper px-3 py-2 text-[14px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+                className="max-h-24 min-h-[40px] min-w-0 flex-1 resize-none rounded-xl border border-line bg-paper px-3 py-2 text-[14px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
               />
               <button
                 type="button"

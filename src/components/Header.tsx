@@ -42,9 +42,9 @@ export function Header() {
         )}
         inert={hidden || undefined}
       >
-        <div className="container-page flex h-[72px] items-center justify-between gap-6">
+        <div className="container-page flex h-16 items-center justify-between gap-3 sm:h-[72px] sm:gap-6">
           <Wordmark />
-          <nav aria-label={isEn ? 'Main menu' : 'Menu principale'} className="hidden lg:block">
+          <nav aria-label={isEn ? 'Main menu' : 'Menu principale'} className="hidden min-w-0 lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -61,10 +61,12 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
-            <ButtonLink to="/contatti" size="sm" iconRight={<ButtonArrow />} className="max-[359px]:hidden">
-              {isEn ? "Let's talk" : 'Parliamone'}
-            </ButtonLink>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className="hidden sm:block">
+              <ButtonLink to="/contatti" size="sm" iconRight={<ButtonArrow />}>
+                {isEn ? "Let's talk" : 'Parliamone'}
+              </ButtonLink>
+            </span>
             <button
               type="button"
               onClick={() => setLang(isEn ? 'it' : 'en')}

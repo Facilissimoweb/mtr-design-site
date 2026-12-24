@@ -23,10 +23,10 @@ export function Accordion({ items, defaultOpen, multiple = false, className }: {
                 aria-expanded={isOpen}
                 aria-controls={`${base}-${it.id}`}
                 onClick={() => toggle(it.id)}
-                className="group/acc flex min-h-16 w-full items-center gap-6 py-5 text-left"
+                className="group/acc flex min-h-16 w-full items-center gap-4 py-5 text-left sm:gap-6"
               >
-                <span className="flex-1 font-display text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] normal-case tracking-[-0.03em]">{it.title}</span>
-                {it.meta && <span className="hidden text-sm text-muted sm:block">{it.meta}</span>}
+                <span className="min-w-0 flex-1 font-display text-[clamp(1.15rem,0.95rem+0.8vw,1.75rem)] normal-case tracking-[-0.03em]">{it.title}</span>
+                {it.meta && <span className="hidden shrink-0 text-sm text-muted sm:block">{it.meta}</span>}
                 <span
                   aria-hidden
                   className={cx(
@@ -48,7 +48,7 @@ export function Accordion({ items, defaultOpen, multiple = false, className }: {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-7 pr-16 text-[15px] leading-relaxed text-muted">{it.body}</div>
+                  <div className="min-w-0 pb-7 text-[15px] leading-relaxed text-muted sm:pr-16">{it.body}</div>
                 </motion.div>
               )}
             </AnimatePresence>

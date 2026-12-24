@@ -10,7 +10,7 @@ export function Wordmark({ tone = 'ink', className, size = 'md' }: { tone?: 'ink
     <Link
       to="/"
       aria-label={`${SITE.name}, ${isEn ? 'back to home' : 'torna alla home'}`}
-      className={cx('inline-flex min-h-10 items-center gap-2.5 font-display tracking-[-0.03em]', size === 'md' ? 'text-[19px]' : 'text-[28px]', tone === 'ink' ? 'text-ink' : 'on-dark text-white', className)}
+      className={cx('inline-flex min-h-10 shrink-0 items-center gap-2.5 whitespace-nowrap font-display tracking-[-0.03em]', size === 'md' ? 'text-[19px]' : 'text-[clamp(1.4rem,1.2rem+1vw,1.75rem)]', tone === 'ink' ? 'text-ink' : 'on-dark text-white', className)}
     >
       <svg viewBox="0 0 24 24" aria-hidden className={size === 'md' ? 'size-5' : 'size-7'}>
         <rect x="7" y="3" width="10" height="13" fill="currentColor" />

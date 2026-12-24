@@ -15,8 +15,8 @@ import { NotFound } from './NotFound'
 
 function InfoBox({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-[var(--radius-md)] bg-mist p-6">
-      <h3 className="label-track text-muted">{label}</h3>
+    <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
+      <h3 className="label-track text-muted wrap-anywhere">{label}</h3>
       <div className="mt-3 text-[16px] leading-relaxed">{children}</div>
     </div>
   )
@@ -54,7 +54,7 @@ export function PrototipoDettaglio() {
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="text-ink">
+            <li aria-current="page" className="min-w-0 text-ink wrap-anywhere">
               {p.title}
             </li>
           </ol>
@@ -73,7 +73,7 @@ export function PrototipoDettaglio() {
           )}
           <span className="text-[13px] text-muted tabular-nums">{p.year} · {isEn ? 'Independent prototype' : 'Prototipo indipendente'}</span>
         </div>
-        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.75rem,1.4rem+5vw,5.5rem)] leading-[0.9] text-balance">{p.title}</h1>
+        <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.35rem,1.4rem+5vw,5.5rem)] leading-[0.9] text-balance wrap-anywhere">{p.title}</h1>
         <p className="mt-6 max-w-2xl text-[clamp(1.15rem,1rem+0.5vw,1.45rem)] leading-snug text-muted text-pretty">{p.tagline}</p>
         {p.isPlaceholder && (
           <p className="mt-6 max-w-2xl rounded-[var(--radius-sm)] bg-mist p-4 text-[15px] leading-relaxed text-muted">
@@ -87,7 +87,7 @@ export function PrototipoDettaglio() {
       </div>
 
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <aside className="flex flex-col items-start gap-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="flex min-w-0 flex-col items-start gap-4 lg:sticky lg:top-24 lg:self-start">
           {p.liveUrl && (
             <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={buttonClass('outline', 'md')}>
               <span>{isEn ? 'Open live' : 'Apri live'}</span>
@@ -122,7 +122,7 @@ export function PrototipoDettaglio() {
             <SectionHeading id="palette-cromatica" eyebrow={isEn ? 'Colour palette' : 'Palette cromatica'} title={isEn ? 'Colours and roles.' : 'Colori e ruoli.'} />
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {p.colorPalette.map((c) => (
-                <li key={`${c.role}-${c.hex}`} className="flex flex-col overflow-hidden rounded-[var(--radius-md)] ring-1 ring-line">
+                <li key={`${c.role}-${c.hex}`} className="flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-md)] ring-1 ring-line">
                   <span aria-hidden className="h-24 w-full border-b border-line" style={{ backgroundColor: c.hex }} />
                   <span className="flex flex-col gap-0.5 p-4">
                     <span className="label-track text-muted">{c.role}</span>
@@ -137,14 +137,14 @@ export function PrototipoDettaglio() {
           <section aria-labelledby="tipografia">
             <SectionHeading id="tipografia" eyebrow={isEn ? 'Typography' : 'Tipografia'} title={isEn ? 'Typefaces.' : 'Caratteri.'} />
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[var(--radius-md)] bg-mist p-6">
+              <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
                 <dt className="label-track text-muted">{isEn ? 'Primary' : 'Primario'}</dt>
-                <dd className="mt-3 font-display text-[1.75rem] normal-case tracking-[-0.035em]">{p.typography.primary}</dd>
+                <dd className="mt-3 font-display text-[clamp(1.4rem,1.2rem+1vw,1.75rem)] normal-case tracking-[-0.035em] wrap-anywhere">{p.typography.primary}</dd>
               </div>
               {p.typography.secondary && (
-                <div className="rounded-[var(--radius-md)] bg-mist p-6">
+                <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
                   <dt className="label-track text-muted">{isEn ? 'Secondary' : 'Secondario'}</dt>
-                  <dd className="mt-3 font-display text-[1.75rem] normal-case tracking-[-0.035em]">{p.typography.secondary}</dd>
+                  <dd className="mt-3 font-display text-[clamp(1.4rem,1.2rem+1vw,1.75rem)] normal-case tracking-[-0.035em] wrap-anywhere">{p.typography.secondary}</dd>
                 </div>
               )}
             </dl>
@@ -210,17 +210,17 @@ export function PrototipoDettaglio() {
             <SectionHeading id="messa-online" eyebrow={isEn ? 'Publishing / deploy' : 'Messa online / deploy'} title={isEn ? 'Environment and notes.' : 'Ambiente e note.'} />
             <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {p.deployment.environment && (
-                <div className="rounded-[var(--radius-md)] bg-mist p-6">
+                <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
                   <dt className="label-track text-muted">{isEn ? 'Environment' : 'Ambiente'}</dt>
                   <dd className="mt-3 text-[16px] leading-relaxed">{p.deployment.environment}</dd>
                 </div>
               )}
-              <div className="rounded-[var(--radius-md)] bg-mist p-6">
-                                  <dt className="label-track text-muted">{isEn ? 'Platform / hosting' : 'Piattaforma / hosting'}</dt>
+              <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
+                <dt className="label-track text-muted wrap-anywhere">{isEn ? 'Platform / hosting' : 'Piattaforma / hosting'}</dt>
                 <dd className="mt-3 text-[16px] leading-relaxed">{p.deployment.platform}</dd>
               </div>
               {p.deployment.cicd && (
-                <div className="rounded-[var(--radius-md)] bg-mist p-6">
+                <div className="min-w-0 rounded-[var(--radius-md)] bg-mist p-5 sm:p-6">
                   <dt className="label-track text-muted">CI/CD</dt>
                   <dd className="mt-3 text-[16px] leading-relaxed">{p.deployment.cicd}</dd>
                 </div>

@@ -26,10 +26,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 rounded-full bg-ink py-2.5 pr-5 pl-3 text-sm text-paper shadow-[var(--shadow-float)]"
+              className="inline-flex max-w-full items-center gap-3 rounded-full bg-ink py-2.5 pr-5 pl-3 text-sm text-paper shadow-[var(--shadow-float)]"
             >
-              <span aria-hidden className="round size-2 rounded-full bg-signal" />
-              {t.message}
+              <span aria-hidden className="round size-2 shrink-0 rounded-full bg-signal" />
+              <span className="min-w-0">{t.message}</span>
             </motion.div>
           ))}
         </AnimatePresence>

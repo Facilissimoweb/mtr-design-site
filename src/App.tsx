@@ -77,7 +77,7 @@ export function App() {
           <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-2.5 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
             {isEn ? 'Skip to content' : 'Vai al contenuto'}
           </a>
-          <div className="flex min-h-svh flex-col">
+          <div className="flex min-h-svh supports-[height:100dvh]:min-h-dvh flex-col">
             <Header />
             <Pages />
             <Footer />

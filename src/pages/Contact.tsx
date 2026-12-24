@@ -39,10 +39,10 @@ export function Contact() {
     <>
       <PageHeader eyebrow={CONTACT.eyebrow} title={CONTACT.title as [string, string]} intro={CONTACT.intro} />
       <section className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <aside className="flex flex-col gap-10">
-          <div className="rounded-[var(--radius-lg)] bg-night p-8 text-white on-dark">
+        <aside className="flex min-w-0 flex-col gap-10">
+          <div className="rounded-[var(--radius-lg)] bg-night p-6 text-white on-dark sm:p-8">
             <BracketLabel tone="light">{isEn ? 'Contact' : 'Contatti'}</BracketLabel>
-            <h2 className="mt-6 font-display text-[clamp(2rem,1.5rem+1.5vw,3rem)]">{CONTACT.chatTitle}</h2>
+            <h2 className="mt-6 font-display text-[clamp(1.8rem,1.5rem+1.5vw,3rem)] wrap-anywhere">{CONTACT.chatTitle}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/80">{CONTACT.chatBody}</p>
             <div className="mt-8 flex flex-col gap-2 text-white">
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={buttonClass('light', 'md')}>
@@ -63,13 +63,13 @@ export function Contact() {
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center text-muted hover:text-ink">
                 WhatsApp
               </a>
-              <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center text-muted hover:text-ink">
+              <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 max-w-full items-center text-muted wrap-anywhere hover:text-ink">
                 {SITE.email}
               </a>
             </address>
           </div>
         </aside>
-        <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+        <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-6">
           <Field label={isEn ? 'Name' : 'Nome'} error={errors.name}>
             {(a) => <Input {...a} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />}
           </Field>

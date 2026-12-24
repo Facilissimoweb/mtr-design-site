@@ -39,11 +39,11 @@ export function PrototypeCard({ prototype, index, className }: { prototype: Prot
           )}
         </div>
       </div>
-      <div className="mt-4 flex flex-1 flex-col">
+      <div className="mt-4 flex min-w-0 flex-1 flex-col">
         <p className="text-[12px] text-muted tabular-nums">
           {index} <span className="mx-1">/</span> {p.category} <span className="mx-1">/</span> {p.year}
         </p>
-        <h2 className="mt-1 font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]">
+        <h2 className="mt-1 font-display text-[clamp(1.35rem,1.2rem+0.9vw,2rem)] wrap-anywhere">
           <Link to={`/prototipi/${p.slug}`} className={linkClass} aria-label={isEn ? `Open the page of ${p.title}` : `Apri la scheda di ${p.title}`}>
             {p.title}
           </Link>

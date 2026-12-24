@@ -11,7 +11,7 @@ export function MetaRow({ items, tone = 'light', className, as: Tag = 'dl' }: { 
         <div
           key={it.label}
           className={cx(
-            'flex flex-col gap-1.5 border-l py-1 pl-4 first:border-l-0 first:pl-0 max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(3)]:pl-0 max-md:[&:nth-child(n+3)]:mt-5',
+            'flex min-w-0 flex-col gap-1.5 border-l py-1 pl-4 first:border-l-0 first:pl-0 max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(3)]:pl-0 max-md:[&:nth-child(n+3)]:mt-5',
             tone === 'light' ? 'border-night-line' : 'border-line',
           )}
         >

@@ -10,8 +10,8 @@ import { Wordmark } from './Wordmark'
 export function Footer() {
   return (
     <footer className="on-dark bg-night text-white">
-      <div className="container-page grid grid-cols-1 gap-12 pt-20 pb-12 lg:grid-cols-[1.3fr_1fr_1fr]">
-        <div className="max-w-md">
+      <div className="container-page grid grid-cols-1 gap-12 pt-16 pb-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:pt-20">
+        <div className="min-w-0 max-w-md sm:col-span-2 lg:col-span-1">
           <Wordmark tone="light" size="lg" />
           <p className="mt-5 text-[15px] text-night-muted">
             {SITE.fullName} — {SITE.role}. {FOOTER.pitch}
@@ -26,11 +26,11 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <nav aria-label={isEn ? 'Explore' : 'Esplora'}>
+        <nav aria-label={isEn ? 'Explore' : 'Esplora'} className="min-w-0">
           <h2 className="label-track text-night-muted">{FOOTER.exploreTitle}</h2>
-          <ul className="mt-5 grid grid-cols-2 gap-x-6">
+          <ul className="mt-5 grid grid-cols-2 gap-x-4 sm:gap-x-6">
             {FOOTER.explore.map((n) => (
-              <li key={n.to}>
+              <li key={n.to} className="min-w-0">
                 <Link to={n.to} className="link-underline inline-flex min-h-10 min-w-10 items-center text-[15px]">
                   {n.label}
                 </Link>
@@ -38,7 +38,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label={isEn ? 'Contacts' : 'Contatti'}>
+        <nav aria-label={isEn ? 'Contacts' : 'Contatti'} className="min-w-0">
           <h2 className="label-track text-night-muted">{FOOTER.contactTitle}</h2>
           <address className="mt-5 flex flex-col items-start gap-1 text-[15px] leading-relaxed not-italic">
             <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
@@ -50,7 +50,7 @@ export function Footer() {
             <Link to="/contatti" className="link-underline inline-flex min-h-10 min-w-10 items-center">
               {isEn ? 'Contact form' : 'Modulo di contatto'}
             </Link>
-            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
+            <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 min-w-10 max-w-full items-center wrap-anywhere">
               {SITE.email}
             </a>
             <span className="mt-2 inline-flex items-center gap-2 text-night-muted">
@@ -59,8 +59,8 @@ export function Footer() {
           </address>
         </nav>
       </div>
-      <div className="container-page flex flex-col gap-4 border-t border-night-line py-6 text-[13px] text-night-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
+      <div className="container-page flex flex-col gap-4 border-t border-night-line py-6 text-[13px] text-night-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <p className="min-w-0">
           © {new Date().getFullYear()} {SITE.fullName} — {SITE.name} · P. IVA {SITE.vat}
         </p>
         <ul className="flex flex-wrap items-center gap-x-6">
