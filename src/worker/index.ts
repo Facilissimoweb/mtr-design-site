@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { runChat, sanitizeMessages } from '../lib/chatContext'
+import { runChat, sanitizeLang, sanitizeMessages } from '../lib/chatContext'
 
 type Env = {
   ASSETS: Fetcher
@@ -8,20 +8,21 @@ type Env = {
   MTRDESIGN_GROQ_MODEL?: string
   GROQ_API_KEY?: string
   GROQ_MODEL?: string
- }
+}
 
 const app = new Hono<{ Bindings: Env }>()
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
 app.post('/api/chat', async (c) => {
-  let body: { messages?: unknown } = {}
+  let body: { messages?: unknown; lang?: unknown } = {}
   try {
     body = await c.req.json()
   } catch {
     return c.json({ error: 'Body non valido.' }, 400)
   }
 
+  const lang = sanitizeLang(body.lang)
   const messages = sanitizeMessages(body.messages)
   const result = await runChat(
     {
@@ -29,6 +30,7 @@ app.post('/api/chat', async (c) => {
       model: c.env.MTRDESIGN_GROQ_MODEL || c.env.GROQ_MODEL,
     },
     messages,
+    lang,
   )
 
   if (!result.ok) {

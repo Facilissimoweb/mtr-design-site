@@ -1,3 +1,4 @@
+import { Globe } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 
@@ -67,9 +68,11 @@ export function Header() {
             <button
               type="button"
               onClick={() => setLang(isEn ? 'it' : 'en')}
-              className="inline-flex h-10 items-center rounded-full px-3 text-[13px] font-medium text-muted transition-colors hover:bg-mist hover:text-ink"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line-strong px-3 text-[13px] font-medium text-ink transition-colors hover:border-ink hover:bg-mist"
               aria-label={isEn ? 'Switch to Italian' : 'Switch to English'}
+              title={isEn ? 'Passa all’italiano' : 'Switch to English'}
             >
+              <Globe className="size-4" aria-hidden />
               {isEn ? 'IT' : 'EN'}
             </button>
             <MenuButton open={open} onClick={() => setOpen(true)} className="lg:hidden" />

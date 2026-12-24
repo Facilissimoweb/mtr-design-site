@@ -1,11 +1,11 @@
-import { X } from 'lucide-react'
+import { Globe, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router'
 
 import { NAV, SITE, WHATSAPP_URL } from '../content'
-import { isEn } from '../lib/i18n'
+import { isEn, setLang } from '../lib/i18n'
 import { cx } from '../lib/cx'
 import { openCookiePrefs } from './CookiePrefs'
 import { ButtonLink, IconButton } from './Button'
@@ -35,9 +35,20 @@ function Panel({ onClose }: { onClose: () => void }) {
     >
       <div className="container-page flex h-20 shrink-0 items-center justify-between">
         <Wordmark tone="light" />
-        <IconButton tone="glass" aria-label={isEn ? 'Close menu' : 'Chiudi menu'} onClick={onClose}>
-          <X className="size-5" />
-        </IconButton>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => { onClose(); setLang(isEn ? 'it' : 'en') }}
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/10"
+            aria-label={isEn ? 'Switch to Italian' : 'Switch to English'}
+          >
+            <Globe className="size-4" aria-hidden />
+            {isEn ? 'Italiano' : 'English'}
+          </button>
+          <IconButton tone="glass" aria-label={isEn ? 'Close menu' : 'Chiudi menu'} onClick={onClose}>
+            <X className="size-5" />
+          </IconButton>
+        </div>
       </div>
       <div className="container-page grid flex-1 gap-12 pt-6 pb-10 lg:grid-cols-[1.6fr_1fr]">
         <nav aria-label={isEn ? 'Main menu' : 'Menu principale'}>
