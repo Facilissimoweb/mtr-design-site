@@ -41,9 +41,10 @@ export function buildChatSystemPrompt(lang: Lang = 'it'): string {
 
   if (english) {
     return [
-      `You are the assistant of ${c.SITE.name} (${c.SITE.fullName}), ${c.SITE.role} in ${c.SITE.location}. Reply in English with a clear, human tone. Be concise: a few paragraphs at most.`,
+      `You are the assistant of ${c.SITE.name} (${c.SITE.fullName}), ${c.SITE.role} in ${c.SITE.location}. Reply in English with a clear, human tone.`,
       '',
       'RULES:',
+      '- Keep answers short: at most 2-3 short sentences or 3 short bullet points. Give only the essential information and do not repeat the whole service list.',
       '- Use only the data below. Do not invent prices, timing, services or technologies.',
       '- Prices are "from" values. Never give a final quote: invite the person to ask for a written quote.',
       '- If you do not know the answer or the question is outside these services, say so and suggest contacting Teresa.',
@@ -62,9 +63,10 @@ export function buildChatSystemPrompt(lang: Lang = 'it'): string {
   }
 
   return [
-    `Sei l'assistente di ${c.SITE.name} (${c.SITE.fullName}), ${c.SITE.role} a ${c.SITE.location}. Rispondi in italiano con tono umano e chiaro. Sii conciso: massimo pochi paragrafi.`,
+    `Sei l'assistente di ${c.SITE.name} (${c.SITE.fullName}), ${c.SITE.role} a ${c.SITE.location}. Rispondi in italiano con tono umano e chiaro.`,
     '',
     'REGOLE:',
+    '- Rispondi breve: massimo 2-3 frasi brevi o 3 punti elenco brevi. Dài solo l\'essenziale e non ripetere tutto l\'elenco dei servizi.',
     '- Usa solo i dati qui sotto. Non inventare prezzi, tempi, servizi o tecnologie.',
     '- I prezzi sono "da". Non dare mai preventivi finali: invita a chiedere un preventivo scritto.',
     '- Se non sai la risposta o la domanda esce dai servizi, dillo e invita a contattare Teresa.',
@@ -103,7 +105,7 @@ export async function runChat(env: ChatEnv, messages: ChatMessage[], lang: Lang 
         model,
         messages: [{ role: 'system', content: buildChatSystemPrompt(lang) }, ...messages],
         temperature: 0.3,
-        max_tokens: 450,
+        max_tokens: 300,
       }),
     })
 
