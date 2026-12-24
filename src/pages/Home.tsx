@@ -473,7 +473,7 @@ function PerChi() {
               </p>
             )}
             <div className="flex flex-wrap items-center gap-3">
-              <a href={href} target="_blank" rel="noreferrer" className={buttonClass('solid', 'md')}>
+              <a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonClass('solid', 'md')}>
                 {isEn ? 'Write to me on WhatsApp' : 'Scrivimi su WhatsApp'}
               </a>
             </div>

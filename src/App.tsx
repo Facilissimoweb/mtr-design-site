@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Chat } from './components/Chat'
 import { CookiePrefs } from './components/CookiePrefs'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Preloader } from './components/Preloader'
@@ -46,8 +47,9 @@ function Pages() {
         className="flex-1"
         tabIndex={-1}
       >
-        <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-muted">{isEn ? 'Loading…' : 'Caricamento…'}</div>}>
-          <Routes location={location}>
+        <ErrorBoundary>
+          <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-muted">{isEn ? 'Loading…' : 'Caricamento…'}</div>}>
+            <Routes location={location}>
             <Route index element={<Home />} />
             <Route path="chi-sono" element={<ChiSono />} />
             <Route path="servizi" element={<Servizi />} />
@@ -62,7 +64,8 @@ function Pages() {
             <Route path="cookie-policy" element={<CookiePolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Suspense>
+          </Suspense>
+        </ErrorBoundary>
       </motion.main>
     </AnimatePresence>
   )

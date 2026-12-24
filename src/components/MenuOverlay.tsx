@@ -91,7 +91,7 @@ function Panel({ onClose }: { onClose: () => void }) {
               <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 items-center">
                 {SITE.phoneDisplay}
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="link-underline inline-flex min-h-10 items-center">
                 WhatsApp
               </a>
               <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center">

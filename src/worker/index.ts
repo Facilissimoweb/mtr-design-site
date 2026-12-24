@@ -40,6 +40,13 @@ app.post('/api/chat', async (c) => {
 })
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
-app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
+app.all('*', async (c) => {
+  const res = await c.env.ASSETS.fetch(c.req.raw)
+  const headers = new Headers(res.headers)
+  if (headers.get('content-type')?.includes('text/html')) {
+    headers.set('Cache-Control', 'no-cache, no-store, must-revalidate')
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers })
+})
 
 export default app

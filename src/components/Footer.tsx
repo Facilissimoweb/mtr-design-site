@@ -21,7 +21,7 @@ export function Footer() {
             <Link to="/contatti" className={buttonClass('solid', 'sm')}>
               {FOOTER.invite.primary}
             </Link>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={buttonClass('outline-light', 'sm')}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonClass('outline-light', 'sm')}>
               {FOOTER.invite.secondary}
             </a>
           </div>
@@ -44,7 +44,7 @@ export function Footer() {
             <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
               {SITE.phoneDisplay}
             </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 min-w-10 items-center">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="link-underline inline-flex min-h-10 min-w-10 items-center">
               WhatsApp
             </a>
             <Link to="/contatti" className="link-underline inline-flex min-h-10 min-w-10 items-center">

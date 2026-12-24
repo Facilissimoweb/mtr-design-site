@@ -77,7 +77,7 @@ export function Article() {
             <ul className="mt-4 flex flex-wrap gap-3">
               {share.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="round inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[14px] font-medium text-ink transition-colors hover:border-ink">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="round inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[14px] font-medium text-ink transition-colors hover:border-ink">
                     {s.label}
                   </a>
                 </li>

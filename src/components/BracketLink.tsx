@@ -36,7 +36,7 @@ export function BracketLink({ tone = 'ink', force, className, children, ...rest 
 /** Same bracket link, for external addresses. */
 export function BracketExternal({ tone = 'ink', className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { tone?: 'ink' | 'light' }) {
   return (
-    <a className={cls(tone, className)} target="_blank" rel="noreferrer" {...rest}>
+    <a className={cls(tone, className)} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" {...rest}>
       <Inner>{children}</Inner>
     </a>
   )
