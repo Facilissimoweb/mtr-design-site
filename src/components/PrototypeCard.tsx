@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 import type { Prototype, PrototypeStatus } from '../data/prototypes'
+import { isEn } from '../lib/i18n'
 import { cx } from '../lib/cx'
 import { Tag, type TagTone } from './Chip'
 import { Photo } from './Photo'
@@ -10,6 +11,8 @@ export const PROTOTYPE_STATUS_TONE: Record<PrototypeStatus, TagTone> = {
   Online: 'signal',
   'In evoluzione': 'outline',
   Archiviato: 'mist',
+  'In progress': 'outline',
+  Archived: 'mist',
 }
 
 /** Card della griglia /prototipi. Porta SEMPRE alla scheda interna /prototipi/[slug]. */
@@ -31,7 +34,7 @@ export function PrototypeCard({ prototype, index, className }: { prototype: Prot
           </Tag>
           {p.isPlaceholder && (
             <Tag tone="ink" size="sm">
-              Bozza
+              {isEn ? 'Draft' : 'Bozza'}
             </Tag>
           )}
         </div>
@@ -41,13 +44,13 @@ export function PrototypeCard({ prototype, index, className }: { prototype: Prot
           {index} <span className="mx-1">/</span> {p.category} <span className="mx-1">/</span> {p.year}
         </p>
         <h2 className="mt-1 font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]">
-          <Link to={`/prototipi/${p.slug}`} className={linkClass} aria-label={`Apri la scheda di ${p.title}`}>
+          <Link to={`/prototipi/${p.slug}`} className={linkClass} aria-label={isEn ? `Open the page of ${p.title}` : `Apri la scheda di ${p.title}`}>
             {p.title}
           </Link>
         </h2>
         <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted">{p.tagline}</p>
         <p className="mt-4 flex items-center gap-2 text-[13px] font-medium text-ink">
-          Scheda progetto
+          {isEn ? 'Project page' : 'Scheda progetto'}
           <span
             aria-hidden
             className="round inline-flex size-8 items-center justify-center rounded-full border border-line-strong transition-colors duration-[var(--duration-fast)] group-hover/card:border-ink group-hover/card:bg-ink group-hover/card:text-paper group-has-[a:focus-visible]/card:border-ink group-has-[a:focus-visible]/card:bg-ink group-has-[a:focus-visible]/card:text-paper"

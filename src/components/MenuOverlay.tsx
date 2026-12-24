@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router'
 
 import { NAV, SITE, WHATSAPP_URL } from '../content'
+import { isEn } from '../lib/i18n'
 import { cx } from '../lib/cx'
 import { openCookiePrefs } from './CookiePrefs'
 import { ButtonLink, IconButton } from './Button'
@@ -25,7 +26,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label="Menu del sito"
+      aria-label={isEn ? 'Site menu' : 'Menu del sito'}
       initial={{ clipPath: 'inset(0 0 100% 0)' }}
       animate={{ clipPath: 'inset(0 0 0% 0)' }}
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -34,12 +35,12 @@ function Panel({ onClose }: { onClose: () => void }) {
     >
       <div className="container-page flex h-20 shrink-0 items-center justify-between">
         <Wordmark tone="light" />
-        <IconButton tone="glass" aria-label="Chiudi menu" onClick={onClose}>
+        <IconButton tone="glass" aria-label={isEn ? 'Close menu' : 'Chiudi menu'} onClick={onClose}>
           <X className="size-5" />
         </IconButton>
       </div>
       <div className="container-page grid flex-1 gap-12 pt-6 pb-10 lg:grid-cols-[1.6fr_1fr]">
-        <nav aria-label="Menu principale">
+        <nav aria-label={isEn ? 'Main menu' : 'Menu principale'}>
           <ul className="flex flex-col">
             {NAV.map((n, i) => (
               <motion.li
@@ -69,7 +70,7 @@ function Panel({ onClose }: { onClose: () => void }) {
         </nav>
         <div className="flex flex-col justify-end gap-10">
           <ButtonLink to="/contatti" variant="outline-light" onClick={onClose} className="self-start">
-            Parliamone
+            {isEn ? "Let's talk" : 'Parliamone'}
           </ButtonLink>
           <div>
             <p className="flex items-center gap-2 label-track text-night-muted">
@@ -89,7 +90,7 @@ function Panel({ onClose }: { onClose: () => void }) {
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
             <button type="button" onClick={() => { onClose(); openCookiePrefs() }} className="link-underline inline-flex min-h-10 items-center text-white">
-              Preferenze cookie
+              {isEn ? 'Cookie preferences' : 'Preferenze cookie'}
             </button>
             <Link to="/privacy-policy" onClick={onClose} className="link-underline inline-flex min-h-10 items-center text-night-muted hover:text-white">
               Privacy

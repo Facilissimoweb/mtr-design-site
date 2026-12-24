@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 import { IconButton } from './Button'
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
@@ -106,7 +107,7 @@ function ModalPanel({ onClose, title, description, children, className }: Omit<P
               </p>
             )}
           </div>
-          <IconButton aria-label="Chiudi" size="sm" onClick={onClose} className="-mt-1 -mr-1">
+          <IconButton aria-label={isEn ? 'Close' : 'Chiudi'} size="sm" onClick={onClose} className="-mt-1 -mr-1">
             <X className="size-4" />
           </IconButton>
         </div>

@@ -23,6 +23,7 @@ import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
 import { FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 import { useIntroDone } from '../lib/intro'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
@@ -34,8 +35,8 @@ const FAQ_PREVIEW = [FAQ_GROUPS[0].items[0], FAQ_GROUPS[1].items[2], FAQ_GROUPS[
 
 export function Home() {
   useDocumentTitle(
-    'Web design, siti e identità visiva',
-    'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer a Macerata. Siti web, landing page, identità visiva e Sito Gestito, seguiti online in tutta Italia.',
+    isEn ? 'Web design, websites and visual identity' : 'Web design, siti e identità visiva',
+    isEn ? 'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer in Macerata. Websites, landing pages, visual identity and managed website, followed online all over Italy.' : 'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer a Macerata. Siti web, landing page, identità visiva e Sito Gestito, seguiti online in tutta Italia.',
   )
   return (
     <>
@@ -124,7 +125,7 @@ function HeroFigure() {
           {stat.label}
         </p>
         <button type="button" onClick={() => setI((n) => (n + 1) % HOME.stats.length)} className="inline-flex min-h-10 items-center rounded-full px-1">
-          <span className="sr-only">Figura successiva, </span>
+          <span className="sr-only">{isEn ? 'Next figure, ' : 'Figura successiva, '}</span>
           <ProgressRing value={(i + 1) / HOME.stats.length} label={`${i + 1}/${HOME.stats.length}`} tone="ink" />
         </button>
       </div>
@@ -148,7 +149,7 @@ function PhotoStage() {
   const n = featured.findIndex((p) => p.slug === front.slug)
   const bringForward = () => setOrder((o) => [...o.slice(1), o[0]])
   return (
-    <section ref={ref} aria-label="Progetti selezionati" className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
+    <section ref={ref} aria-label={isEn ? 'Selected projects' : 'Progetti selezionati'} className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
       <motion.div style={reduced ? undefined : { y: yPhoto }} className="absolute -inset-y-[7%] inset-x-0">
         <Photo photo={front.cover} loading="eager" className="size-full" />
         {/* dark overlay for text readability, keeps image in color; fades on hover */}
@@ -167,7 +168,7 @@ function PhotoStage() {
         <div className="flex items-start gap-4">
           <Avatar photo={AVATARS[n % AVATARS.length]} size={44} className="rounded-[var(--radius-xs)]" />
           <p className="text-[13px] leading-snug text-white/90">
-            {front.name} · {front.category} · Progetto selezionato
+            {front.name} · {front.category} · {isEn ? 'Selected project' : 'Progetto selezionato'}
           </p>
         </div>
         <div className="mt-4 flex items-end justify-between">
@@ -194,10 +195,10 @@ function Showcase() {
       <div className="container-page pt-6">
         <MetaRow
           items={[
-            { label: 'Progetto', value: p.name },
-            { label: 'Categoria', value: p.category },
-            { label: 'Tipo', value: 'Progetto selezionato' },
-            { label: 'Studio', value: SITE.name },
+            { label: isEn ? 'Project' : 'Progetto', value: p.name },
+            { label: isEn ? 'Category' : 'Categoria', value: p.category },
+            { label: isEn ? 'Type' : 'Tipo', value: isEn ? 'Selected project' : 'Progetto selezionato' },
+            { label: isEn ? 'Studio' : 'Studio', value: SITE.name },
           ]}
         />
       </div>
@@ -229,7 +230,7 @@ function Showcase() {
           </AnimatePresence>
           <GlassCard className="mt-4 w-full lg:absolute lg:top-[16%] lg:-left-[18%] lg:mt-0 lg:w-[clamp(280px,24vw,350px)]">
             <div className="flex items-center justify-between text-[13px] text-white/90">
-              <span>Progetto {String(i + 1).padStart(3, '0')}</span>
+              <span>{isEn ? 'Project' : 'Progetto'} {String(i + 1).padStart(3, '0')}</span>
               <ProgressRing value={(i + 1) / featured.length} label={`${i + 1}/${featured.length}`} />
             </div>
             <p className="mt-3 flex items-start font-figure text-[clamp(2.8rem,2rem+2vw,3.6rem)] leading-none">{p.index}</p>
@@ -240,16 +241,18 @@ function Showcase() {
         </div>
         <div className="relative flex flex-col gap-6 lg:absolute lg:bottom-14 lg:left-[clamp(20px,4.4vw,64px)] lg:max-w-[360px]">
           <p className="text-[14px] leading-relaxed text-white/85">
-            {p.name}: {p.category.toLowerCase()} tra i progetti selezionati {SITE.name}.
+            {isEn
+              ? `${p.name}: ${p.category.toLowerCase()} among the selected projects of ${SITE.name}.`
+              : `${p.name}: ${p.category.toLowerCase()} tra i progetti selezionati ${SITE.name}.`}
           </p>
           <div className="flex items-center gap-4">
             <ProjectLink project={p} bracket tone="light" className="text-[13px]" />
           </div>
           <div className="flex gap-2">
-            <IconButton tone="glass" aria-label="Progetto precedente" onClick={() => go(-1)}>
+            <IconButton tone="glass" aria-label={isEn ? 'Previous project' : 'Progetto precedente'} onClick={() => go(-1)}>
               <ArrowLeft className="size-4" />
             </IconButton>
-            <IconButton tone="glass" aria-label="Progetto successivo" onClick={() => go(1)}>
+            <IconButton tone="glass" aria-label={isEn ? 'Next project' : 'Progetto successivo'} onClick={() => go(1)}>
               <ArrowRight className="size-4" />
             </IconButton>
           </div>
@@ -289,7 +292,7 @@ function Approach() {
               <div className="mt-3 flex items-center justify-between">
                 <span className="text-[13px]">{card.label}</span>
                 <button type="button" onClick={() => setI((n) => (n + 1) % a.cards.length)} className="-mr-2 inline-flex min-h-10 items-center rounded-full px-2">
-                  <span className="sr-only">Figura successiva, </span>
+                  <span className="sr-only">{isEn ? 'Next figure, ' : 'Figura successiva, '}</span>
                   <ProgressRing value={(i + 1) / a.cards.length} label={`${i + 1}/${String(a.cards.length).padStart(2, '0')}`} />
                 </button>
               </div>
@@ -303,7 +306,7 @@ function Approach() {
               {a.lead} <span className="text-ash">{a.rest}</span>
             </p>
           </Reveal>
-          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Pilastri del metodo">
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label={isEn ? 'Method pillars' : 'Pilastri del metodo'}>
             {a.tags.map((t, n) => {
               const open = pillar === n
               return (
@@ -363,14 +366,15 @@ function ClientCluster() {
 // ---------------------------------------------------------------------------
 // 5. Per chi lavoro: self-assessment card that composes a WhatsApp message.
 
-function startService(goal: string, status: string) {
-  if (goal === 'Partire con una landing page') return 'Landing page (da 500 €)'
-  if (goal === 'Ricevere richieste di preventivo') return 'Landing page (da 500 €)'
-  if (goal === 'Rinnovare l’identità visiva') return 'Identità visiva & grafica (da 600 €)'
-  if (goal === 'Mettere in ordine la parte tecnica') return status === 'Non ho un sito' ? 'Siti web & web app su misura (da 1.500 €)' : 'Gestione di siti e account CMS esistenti (da 79 €/mese)'
-  if (status === 'Non ho un sito') return 'Siti web & web app su misura (da 1.500 €)'
-  if (status === 'Ho un sito da migliorare') return 'Formula “Sito Gestito” (da 1.500 € + 59 €/mese)'
-  return 'Consulenza strategica & UX/UI (da 150 €)'
+// Goal and status are option indexes of HOME.perChi, so the logic works in both languages.
+function startService(goal: number, status: number) {
+  const custom = isEn ? 'Custom websites & web apps (from 1,500 EUR)' : 'Siti web & web app su misura (da 1.500 €)'
+  if (goal === 1 || goal === 2) return isEn ? 'Landing page (from 500 EUR)' : 'Landing page (da 500 €)'
+  if (goal === 3) return isEn ? 'Visual identity & graphic design (from 600 EUR)' : 'Identità visiva & grafica (da 600 €)'
+  if (goal === 4) return status === 0 ? custom : isEn ? 'Management of existing sites and CMS accounts (from 79 EUR/month)' : 'Gestione di siti e account CMS esistenti (da 79 €/mese)'
+  if (status === 0) return custom
+  if (status === 1) return isEn ? 'Managed website formula (from 1,500 EUR + 59 EUR/month)' : 'Formula “Sito Gestito” (da 1.500 € + 59 €/mese)'
+  return isEn ? 'Strategic consulting & UX/UI (from 150 EUR)' : 'Consulenza strategica & UX/UI (da 150 €)'
 }
 
 function PerChi() {
@@ -380,16 +384,26 @@ function PerChi() {
   const [status, setStatus] = useState('')
   const [goal, setGoal] = useState('')
   const [nameCity, setNameCity] = useState('')
-  const suggestion = goal ? startService(goal, status) : null
-  const message = [
-    'Ciao Teresa,',
-    `vorrei parlarti di un progetto per la mia attività${category ? ` (${category})` : ''}.`,
-    people ? `Siamo: ${people}.` : '',
-    status ? `Situazione online: ${status}.` : '',
-    goal ? `Obiettivo: ${goal}.` : '',
-    suggestion ? `Servizio di partenza suggerito: ${suggestion}.` : '',
-    nameCity ? `Attività e città: ${nameCity}.` : '',
-  ]
+  const suggestion = goal ? startService(Number(goal), status ? Number(status) : -1) : null
+  const message = (isEn
+    ? [
+        'Hi Teresa,',
+        `I would like to talk about a project for my business${category ? ` (${category})` : ''}.`,
+        people ? `We are: ${people}.` : '',
+        status ? `Online situation: ${p.onlineStatus[Number(status)]}.` : '',
+        goal ? `Goal: ${p.goals[Number(goal)]}.` : '',
+        suggestion ? `Suggested starting service: ${suggestion}.` : '',
+        nameCity ? `Business and city: ${nameCity}.` : '',
+      ]
+    : [
+        'Ciao Teresa,',
+        `vorrei parlarti di un progetto per la mia attività${category ? ` (${category})` : ''}.`,
+        people ? `Siamo: ${people}.` : '',
+        status ? `Situazione online: ${p.onlineStatus[Number(status)]}.` : '',
+        goal ? `Obiettivo: ${p.goals[Number(goal)]}.` : '',
+        suggestion ? `Servizio di partenza suggerito: ${suggestion}.` : '',
+        nameCity ? `Attività e città: ${nameCity}.` : '',
+      ])
     .filter(Boolean)
     .join(' ')
   const href = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
@@ -407,60 +421,60 @@ function PerChi() {
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted">{p.body}</p>
         </div>
         <GlassCard className="p-6 md:p-8 [&_label.text-ink]:text-signal">
-          <p className="font-display text-[1.5rem] tracking-[-0.03em] text-white">Scheda di autovalutazione</p>
-          <p className="mt-2 text-[14px] leading-relaxed text-white/85">Cinque domande veloci: prepariamo il messaggio e capiamo da quale servizio partire.</p>
+          <p className="font-display text-[1.5rem] tracking-[-0.03em] text-white">{isEn ? 'Self-assessment card' : 'Scheda di autovalutazione'}</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-white/85">{isEn ? 'Five quick questions: we prepare the message and understand which service to start from.' : 'Cinque domande veloci: prepariamo il messaggio e capiamo da quale servizio partire.'}</p>
           <div className="mt-6 flex flex-col gap-4">
-            <Field label="Categoria attività">
+            <Field label={isEn ? 'Business category' : 'Categoria attività'}>
               {(a) => (
                 <Select {...a} value={category} onChange={(e) => setCategory(e.target.value)}>
-                  <option value="">Scegli una categoria</option>
+                  <option value="">{isEn ? 'Choose a category' : 'Scegli una categoria'}</option>
                   {p.businessTypes.map((o) => (
                     <option key={o}>{o}</option>
                   ))}
                 </Select>
               )}
             </Field>
-            <Field label="Quante persone lavorano nella tua attività?">
+            <Field label={isEn ? 'How many people work in your business?' : 'Quante persone lavorano nella tua attività?'}>
               {(a) => (
                 <Select {...a} value={people} onChange={(e) => setPeople(e.target.value)}>
-                  <option value="">Scegli una risposta</option>
+                  <option value="">{isEn ? 'Choose an answer' : 'Scegli una risposta'}</option>
                   {p.people.map((o) => (
                     <option key={o}>{o}</option>
                   ))}
                 </Select>
               )}
             </Field>
-            <Field label="Com’è la tua situazione online oggi?">
+            <Field label={isEn ? 'What is your online situation today?' : 'Com’è la tua situazione online oggi?'}>
               {(a) => (
                 <Select {...a} value={status} onChange={(e) => setStatus(e.target.value)}>
-                  <option value="">Scegli una risposta</option>
-                  {p.onlineStatus.map((o) => (
-                    <option key={o}>{o}</option>
+                  <option value="">{isEn ? 'Choose an answer' : 'Scegli una risposta'}</option>
+                  {p.onlineStatus.map((o, i) => (
+                    <option key={o} value={i}>{o}</option>
                   ))}
                 </Select>
               )}
             </Field>
-            <Field label="Qual è il tuo obiettivo principale?">
+            <Field label={isEn ? 'What is your main goal?' : 'Qual è il tuo obiettivo principale?'}>
               {(a) => (
                 <Select {...a} value={goal} onChange={(e) => setGoal(e.target.value)}>
-                  <option value="">Scegli una risposta</option>
-                  {p.goals.map((o) => (
-                    <option key={o}>{o}</option>
+                  <option value="">{isEn ? 'Choose an answer' : 'Scegli una risposta'}</option>
+                  {p.goals.map((o, i) => (
+                    <option key={o} value={i}>{o}</option>
                   ))}
                 </Select>
               )}
             </Field>
-            <Field label="Nome attività e città" optional>
-              {(a) => <Input {...a} value={nameCity} onChange={(e) => setNameCity(e.target.value)} placeholder="Es. Gelateria Sole, Macerata" />}
+            <Field label={isEn ? 'Business name and city' : 'Nome attività e città'} optional>
+              {(a) => <Input {...a} value={nameCity} onChange={(e) => setNameCity(e.target.value)} placeholder={isEn ? 'E.g. Sole ice cream shop, Macerata' : 'Es. Gelateria Sole, Macerata'} />}
             </Field>
             {suggestion && (
               <p className="rounded-[var(--radius-sm)] border border-white/20 bg-white/10 px-4 py-3 text-[14px] text-white">
-                Servizio di partenza: <strong className="font-semibold">{suggestion}</strong>
+                {isEn ? 'Starting service:' : 'Servizio di partenza:'} <strong className="font-semibold">{suggestion}</strong>
               </p>
             )}
             <div className="flex flex-wrap items-center gap-3">
               <a href={href} target="_blank" rel="noreferrer" className={buttonClass('solid', 'md')}>
-                Scrivimi su WhatsApp
+                {isEn ? 'Write to me on WhatsApp' : 'Scrivimi su WhatsApp'}
               </a>
             </div>
           </div>

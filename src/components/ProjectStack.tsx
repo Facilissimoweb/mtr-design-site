@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import type { Project } from '../content'
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 import { ProjectLink } from './ProjectLink'
 
 const toneClass: Record<Project['tone'], string> = {
@@ -42,7 +43,7 @@ export function ProjectStack({ front, back, onBringForward, className }: { front
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="block size-full rounded-[var(--radius-lg)] text-left focus-visible:outline-offset-4"
         >
-          <span className="sr-only">Mostra {back.name}</span>
+          <span className="sr-only">{isEn ? 'Show' : 'Mostra'} {back.name}</span>
           <span aria-hidden className="block size-full">
             <ProjectPlate project={back} interactive={false} className="size-full" />
           </span>

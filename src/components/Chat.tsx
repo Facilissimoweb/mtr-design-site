@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { MessageCircle, Send, X } from 'lucide-react'
 
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 
 type Msg = { role: 'user' | 'assistant'; content: string }
 
-const WELCOME = 'Ciao! Sono l’assistente di MTR Design. Posso risponderti su servizi, prezzi di partenza, tempi e metodo. Da dove partiamo?'
+const WELCOME = isEn
+  ? "Hi! I'm the MTR Design assistant. I can answer about services, starting prices, timing and method. Where shall we start?"
+  : 'Ciao! Sono l’assistente di MTR Design. Posso risponderti su servizi, prezzi di partenza, tempi e metodo. Da dove partiamo?'
 
 export function Chat() {
   const [open, setOpen] = useState(false)
@@ -46,13 +49,13 @@ export function Chat() {
       try { data = raw ? JSON.parse(raw) : {} } catch { /* not json */ }
       if (!res.ok) {
         const msg = data.detail
-          ? `${data.error || 'Errore'}: ${data.detail}`
-          : (data.error || raw || `Errore HTTP ${res.status}`)
+          ? `${data.error || (isEn ? 'Error' : 'Errore')}: ${data.detail}`
+          : (data.error || raw || `${isEn ? 'HTTP error' : 'Errore HTTP'} ${res.status}`)
         throw new Error(msg)
       }
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || '' }])
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Errore di rete')
+      setError(e instanceof Error ? e.message : isEn ? 'Network error' : 'Errore di rete')
     } finally {
       setLoading(false)
     }
@@ -71,17 +74,17 @@ export function Chat() {
         <div
           className="fixed bottom-24 right-4 z-[60] flex h-[min(520px,calc(100svh-120px))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-xl sm:right-6"
           role="dialog"
-          aria-label="Chat assistente MTR Design"
+          aria-label={isEn ? 'MTR Design assistant chat' : 'Chat assistente MTR Design'}
         >
           <div className="flex items-center justify-between border-b border-line bg-mist px-4 py-3">
             <div>
-              <p className="text-[14px] font-medium text-ink">Assistente MTR Design</p>
-              <p className="text-[12px] text-muted">Servizi, prezzi di partenza, metodo</p>
+              <p className="text-[14px] font-medium text-ink">{isEn ? 'MTR Design assistant' : 'Assistente MTR Design'}</p>
+              <p className="text-[12px] text-muted">{isEn ? 'Services, starting prices, method' : 'Servizi, prezzi di partenza, metodo'}</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Chiudi chat"
+              aria-label={isEn ? 'Close chat' : 'Chiudi chat'}
               className="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
             >
               <X className="size-4" />
@@ -103,7 +106,7 @@ export function Chat() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl bg-mist px-3.5 py-2.5 text-[14px] text-muted">Sto scrivendo…</div>
+                <div className="rounded-2xl bg-mist px-3.5 py-2.5 text-[14px] text-muted">{isEn ? 'Typing…' : 'Sto scrivendo…'}</div>
               </div>
             )}
             {error && (
@@ -119,20 +122,20 @@ export function Chat() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
                 rows={1}
-                placeholder="Scrivi un messaggio…"
+                placeholder={isEn ? 'Write a message…' : 'Scrivi un messaggio…'}
                 className="max-h-24 min-h-[40px] flex-1 resize-none rounded-xl border border-line bg-paper px-3 py-2 text-[14px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
               />
               <button
                 type="button"
                 onClick={send}
                 disabled={loading || !input.trim()}
-                aria-label="Invia"
+                aria-label={isEn ? 'Send' : 'Invia'}
                 className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-opacity disabled:opacity-40"
               >
                 <Send className="size-4" />
               </button>
             </div>
-            <p className="mt-2 text-[11px] text-muted">I prezzi sono di partenza; per un preventivo preciso contatta Teresa.</p>
+            <p className="mt-2 text-[11px] text-muted">{isEn ? 'Prices are starting prices; for an exact quote contact Teresa.' : 'I prezzi sono di partenza; per un preventivo preciso contatta Teresa.'}</p>
           </div>
         </div>
       )}
@@ -140,7 +143,7 @@ export function Chat() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Chiudi chat' : 'Apri chat assistente'}
+        aria-label={open ? (isEn ? 'Close chat' : 'Chiudi chat') : (isEn ? 'Open assistant chat' : 'Apri chat assistente')}
         className="fixed bottom-6 right-4 z-[60] inline-flex size-14 items-center justify-center rounded-full bg-ink text-paper shadow-lg transition-transform hover:scale-105 sm:right-6"
       >
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}

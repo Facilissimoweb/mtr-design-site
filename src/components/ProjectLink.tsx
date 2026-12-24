@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { PROTOTYPES } from '../data/prototypes'
+import { isEn } from '../lib/i18n'
 import { BracketExternal, BracketLink } from './BracketLink'
 
 type ProjectRef = {
@@ -29,8 +30,8 @@ type Props = {
 export function ProjectLink({ project, bracket = false, tone = 'ink', force, className, children }: Props) {
   const prototype = PROTOTYPES.find((p) => p.slug === (project.prototypeSlug ?? project.slug))
   const externalHref = prototype ? undefined : project.href
-  const label = prototype ? `Apri la scheda di ${project.name}` : externalHref ? `Apri il sito ${project.name}` : `Parliamone di ${project.name}`
-  const content = children ?? (prototype ? 'Scheda progetto' : externalHref ? 'Vedi il progetto' : 'Parliamone')
+  const label = prototype ? (isEn ? `Open the project page of ${project.name}` : `Apri la scheda di ${project.name}`) : externalHref ? (isEn ? `Open the site ${project.name}` : `Apri il sito ${project.name}`) : (isEn ? `Let's talk about ${project.name}` : `Parliamone di ${project.name}`)
+  const content = children ?? (prototype ? (isEn ? 'Project page' : 'Scheda progetto') : externalHref ? (isEn ? 'View project' : 'Vedi il progetto') : (isEn ? "Let's talk" : 'Parliamone'))
 
   if (externalHref) {
     return bracket ? (

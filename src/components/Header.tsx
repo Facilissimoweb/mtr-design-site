@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 
 import { NAV } from '../content'
+import { isEn, setLang } from '../lib/i18n'
 import { cx } from '../lib/cx'
 import { ButtonArrow, ButtonLink } from './Button'
 import { MenuButton } from './MenuButton'
@@ -42,7 +43,7 @@ export function Header() {
       >
         <div className="container-page flex h-[72px] items-center justify-between gap-6">
           <Wordmark />
-          <nav aria-label="Menu principale" className="hidden lg:block">
+          <nav aria-label={isEn ? 'Main menu' : 'Menu principale'} className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -61,8 +62,16 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <ButtonLink to="/contatti" size="sm" iconRight={<ButtonArrow />} className="max-[359px]:hidden">
-              Parliamone
+              {isEn ? "Let's talk" : 'Parliamone'}
             </ButtonLink>
+            <button
+              type="button"
+              onClick={() => setLang(isEn ? 'it' : 'en')}
+              className="inline-flex h-10 items-center rounded-full px-3 text-[13px] font-medium text-muted transition-colors hover:bg-mist hover:text-ink"
+              aria-label={isEn ? 'Switch to Italian' : 'Switch to English'}
+            >
+              {isEn ? 'IT' : 'EN'}
+            </button>
             <MenuButton open={open} onClick={() => setOpen(true)} className="lg:hidden" />
           </div>
         </div>

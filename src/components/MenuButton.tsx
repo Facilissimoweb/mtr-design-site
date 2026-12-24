@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 
 /** The three-line menu trigger. `size="hero"` is the oversized one on the home page. */
 export function MenuButton({
@@ -15,7 +16,7 @@ export function MenuButton({
   return (
     <button
       type="button"
-      aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+      aria-label={open ? (isEn ? 'Close menu' : 'Chiudi menu') : (isEn ? 'Open menu' : 'Apri menu')}
       aria-expanded={open}
       aria-haspopup="dialog"
       data-force={force}

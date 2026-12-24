@@ -4,10 +4,11 @@ import { PageHeader, SectionHeading } from '../components/PageHeader'
 import { Photo } from '../components/Photo'
 import { StatFigure } from '../components/StatFigure'
 import { SITE, STUDIO } from '../content'
+import { isEn } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function ChiSono() {
-  useDocumentTitle('Chi sono & Metodo', 'Il percorso e il metodo di M. Teresa Rogani: ascolto, progettazione e verifica per creare siti accessibili, curati e facili da gestire.')
+  useDocumentTitle(isEn ? 'About & method' : 'Chi sono & Metodo', isEn ? 'The path and method of M. Teresa Rogani: listening, design and verification to create accessible, curated and easy-to-manage sites.' : 'Il percorso e il metodo di M. Teresa Rogani: ascolto, progettazione e verifica per creare siti accessibili, curati e facili da gestire.')
   return (
     <>
       <PageHeader eyebrow={STUDIO.eyebrow} title={STUDIO.title as [string, string]} intro={STUDIO.intro} />
@@ -16,7 +17,7 @@ export function ChiSono() {
         <Photo photo="studio" grade className="aspect-[4/3] rounded-[var(--radius-lg)] lg:aspect-[5/4]" />
         <div>
           <BracketLabel as="h2">
-            <span id="bio">Chi sono</span>
+            <span id="bio">{isEn ? 'About' : 'Chi sono'}</span>
           </BracketLabel>
           <h2 className="mt-6 font-display text-[clamp(2.25rem,1.4rem+3vw,4rem)] normal-case tracking-[-0.04em]">{STUDIO.bioTitle}</h2>
           <div className="mt-6 flex flex-col gap-4 text-[17px] leading-relaxed text-muted">
@@ -54,7 +55,7 @@ export function ChiSono() {
       </section>
 
       <section aria-labelledby="competenze" className="container-page py-16">
-        <SectionHeading id="competenze" eyebrow="Competenze & strumenti" title={STUDIO.skillsTitle.join(' ')} />
+        <SectionHeading id="competenze" eyebrow={isEn ? 'Skills & tools' : 'Competenze & strumenti'} title={STUDIO.skillsTitle.join(' ')} />
         <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted">{STUDIO.skillsIntro}</p>
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {STUDIO.skills.map((s, i) => (
@@ -70,7 +71,7 @@ export function ChiSono() {
       <section aria-labelledby="metodo" className="on-dark bg-night text-white">
         <div className="container-page py-20">
           <BracketLabel tone="light" as="h2">
-            <span id="metodo">Metodo / Umanesimo digitale</span>
+            <span id="metodo">{isEn ? 'Method / Digital humanism' : 'Metodo / Umanesimo digitale'}</span>
           </BracketLabel>
           <p className="mt-8 max-w-3xl font-display text-[clamp(1.75rem,1.1rem+2vw,3.1rem)] leading-[1.08] tracking-[-0.04em] normal-case">
             {STUDIO.methodTitle}
@@ -89,7 +90,7 @@ export function ChiSono() {
           </ol>
           <div className="mt-12 flex flex-wrap gap-6">
             <BracketLink to="/servizi" tone="light">
-              Scopri come posso aiutarti
+              {isEn ? 'Discover how I can help' : 'Scopri come posso aiutarti'}
             </BracketLink>
           </div>
         </div>
@@ -98,8 +99,8 @@ export function ChiSono() {
       <section aria-labelledby="chi-cta" className="bg-signal">
         <div className="container-page grid grid-cols-1 gap-10 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 id="chi-cta" className="font-display text-[clamp(2rem,1rem+4vw,5.5rem)] leading-[0.9]">
-            Ogni progetto inizia da una conversazione.
-            <span className="block text-ink/60">Parliamo della tua idea.</span>
+            {isEn ? 'Every project starts with a conversation.' : 'Ogni progetto inizia da una conversazione.'}
+            <span className="block text-ink/60">{isEn ? "Let's talk about your idea." : 'Parliamo della tua idea.'}</span>
           </h2>
           <div className="flex flex-col items-start gap-6">
             <p className="max-w-md text-[17px] leading-relaxed">{STUDIO.cta.title}</p>

@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 
 const control =
   'w-full rounded-[var(--radius-sm)] border border-line-strong bg-paper px-4 text-[15px] text-ink placeholder:text-muted/80 transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-ink/50 focus:border-ink focus:shadow-[var(--shadow-focus)] focus:outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-mist disabled:text-muted aria-[invalid=true]:border-danger aria-[invalid=true]:focus:shadow-[0_0_0_3px_rgb(180_35_24/0.2)]'
@@ -23,7 +24,7 @@ export function Field({ label, hint, error, optional, className, children }: Fie
     <div className={cx('flex flex-col gap-2', className)}>
       <label htmlFor={id} className="flex items-baseline justify-between text-[13px] font-medium text-ink">
         {label}
-        {optional && <span className="text-xs font-normal text-muted">Opzionale</span>}
+        {optional && <span className="text-xs font-normal text-muted">{isEn ? 'Optional' : 'Opzionale'}</span>}
       </label>
       {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })}
       {error ? (

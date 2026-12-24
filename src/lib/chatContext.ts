@@ -1,4 +1,6 @@
 import { FAQ_GROUPS, SERVICES, SERVICES_NOTE, SITE, STUDIO } from '../content'
+import { isEn } from './i18n'
+
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
@@ -25,7 +27,9 @@ export function buildChatSystemPrompt(): string {
   const faq = FAQ_GROUPS.flatMap((g) => g.items.map((i) => `D: ${i.q}\nR: ${i.a}`)).join('\n\n')
 
   return [
-    `Sei l'assistente conversazionale di ${SITE.name} (${SITE.fullName}), ${SITE.role} a ${SITE.location}. Rispondi sempre in italiano, con tono umano, chiaro e professionale. Sei conciso (massimo pochi paragrafi).`,
+    isEn
+      ? `You are the conversational assistant of ${SITE.name} (${SITE.fullName}), ${SITE.role} in ${SITE.location}. Always reply in English, with a human, clear and professional tone. Be concise (a few paragraphs at most).`
+      : `Sei l'assistente conversazionale di ${SITE.name} (${SITE.fullName}), ${SITE.role} a ${SITE.location}. Rispondi sempre in italiano, con tono umano, chiaro e professionale. Sei conciso (massimo pochi paragrafi).`,
     '',
     'REGOLE FONDAMENTALI:',
     '- Attingi solo ai servizi, ai prezzi di partenza e alle informazioni reali elencati qui sotto. Non inventare prezzi, tempi, servizi, funzionalità o soluzioni astratte.',

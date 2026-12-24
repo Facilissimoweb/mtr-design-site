@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 
 import { FOOTER, SITE, WHATSAPP_URL } from '../content'
+import { isEn } from '../lib/i18n'
 import { openCookiePrefs } from './CookiePrefs'
 import { buttonClass } from './Button'
 import { Spark } from './Spark'
@@ -25,7 +26,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <nav aria-label="Esplora">
+        <nav aria-label={isEn ? 'Explore' : 'Esplora'}>
           <h2 className="label-track text-night-muted">{FOOTER.exploreTitle}</h2>
           <ul className="mt-5 grid grid-cols-2 gap-x-6">
             {FOOTER.explore.map((n) => (
@@ -37,7 +38,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Contatti">
+        <nav aria-label={isEn ? 'Contacts' : 'Contatti'}>
           <h2 className="label-track text-night-muted">{FOOTER.contactTitle}</h2>
           <address className="mt-5 flex flex-col items-start gap-1 text-[15px] leading-relaxed not-italic">
             <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
@@ -47,7 +48,7 @@ export function Footer() {
               WhatsApp
             </a>
             <Link to="/contatti" className="link-underline inline-flex min-h-10 min-w-10 items-center">
-              Modulo di contatto
+              {isEn ? 'Contact form' : 'Modulo di contatto'}
             </Link>
             <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 min-w-10 items-center">
               {SITE.email}

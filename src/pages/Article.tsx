@@ -8,13 +8,14 @@ import { Photo } from '../components/Photo'
 import { useToast } from '../components/Toast'
 import { POSTS } from '../content'
 import { formatDate } from '../lib/format'
+import { isEn } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { NotFound } from './NotFound'
 
 export function Article() {
   const { slug } = useParams()
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? 'Pagina non trovata', post?.excerpt)
+  useDocumentTitle(post?.title ?? (isEn ? 'Page not found' : 'Pagina non trovata'), post?.excerpt)
   const toast = useToast()
   if (!post) return <NotFound />
   const url = typeof window !== 'undefined' ? window.location.href : ''
@@ -26,23 +27,23 @@ export function Article() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
-      toast('Link copiato')
+      toast(isEn ? 'Link copied' : 'Link copiato')
     } catch {
-      toast('Copia l’indirizzo dalla barra del browser')
+      toast(isEn ? 'Copy the address from the browser bar' : 'Copia l’indirizzo dalla barra del browser')
     }
   }
   return (
     <article>
       <header className="container-page pt-12 pb-10 md:pt-16">
         <Link to="/blog" className="link-underline inline-flex min-h-10 items-center gap-2 text-sm text-muted hover:text-ink">
-          <ArrowLeft className="size-4" aria-hidden /> Blog & News
+          <ArrowLeft className="size-4" aria-hidden /> {isEn ? 'Blog & News' : 'Blog & News'}
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted">
           <Tag tone="outline" size="sm">
             {post.category}
           </Tag>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.minutes} minuti di lettura</span>
+          <span>{post.minutes} {isEn ? 'min read' : 'minuti di lettura'}</span>
           <span>{post.author}</span>
         </div>
         <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.5rem,1.2rem+4.5vw,5.5rem)] leading-[0.92] text-balance normal-case tracking-[-0.04em]">{post.title}</h1>
@@ -61,7 +62,7 @@ export function Article() {
         <aside className="flex flex-col items-start gap-4">
           <BracketLabel>{post.author}</BracketLabel>
           <Button variant="outline" size="sm" icon={<Link2 className="size-4" aria-hidden />} onClick={copy}>
-            Copia link
+            {isEn ? 'Copy link' : 'Copia link'}
           </Button>
         </aside>
         <div className="max-w-2xl">
@@ -72,7 +73,7 @@ export function Article() {
             ))}
           </div>
           <div className="mt-10 border-t border-line pt-8">
-            <p className="label-track text-muted">Condividi</p>
+            <p className="label-track text-muted">{isEn ? 'Share' : 'Condividi'}</p>
             <ul className="mt-4 flex flex-wrap gap-3">
               {share.map((s) => (
                 <li key={s.label}>
@@ -90,14 +91,14 @@ export function Article() {
           <div>
             <p className="label-track text-muted">MTR Design</p>
             <h2 id="piu-dal-blog" className="mt-4 font-display text-[clamp(2rem,1.5rem+1.5vw,3rem)]">
-              Hai un progetto in mente?
+              {isEn ? 'Have a project in mind?' : 'Hai un progetto in mente?'}
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <ButtonLink to="/contatti" size="lg" iconRight={<ButtonArrow />}>
               Parliamone
             </ButtonLink>
-            <BracketLink to="/blog">Tutti gli articoli</BracketLink>
+            <BracketLink to="/blog">{isEn ? 'All articles' : 'Tutti gli articoli'}</BracketLink>
           </div>
         </div>
       </section>

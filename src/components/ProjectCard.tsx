@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import type { Project } from '../content'
+import { isEn } from '../lib/i18n'
 import { Tag } from './Chip'
 import { Photo } from './Photo'
 import { ProjectLink } from './ProjectLink'
@@ -34,7 +35,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </ProjectLink>
           </h3>
           <p className="mt-1.5 text-sm text-muted">
-            {project.category} <span className="mx-1">/</span> Progetto selezionato
+            {project.category} <span className="mx-1">/</span> {isEn ? 'Selected project' : 'Progetto selezionato'}
           </p>
         </div>
         <span

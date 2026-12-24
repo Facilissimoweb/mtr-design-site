@@ -8,6 +8,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Preloader } from './components/Preloader'
 import { ToastProvider } from './components/Toast'
+import { isEn } from './lib/i18n'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
@@ -45,7 +46,7 @@ function Pages() {
         className="flex-1"
         tabIndex={-1}
       >
-        <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-muted">Caricamento…</div>}>
+        <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-muted">{isEn ? 'Loading…' : 'Caricamento…'}</div>}>
           <Routes location={location}>
             <Route index element={<Home />} />
             <Route path="chi-sono" element={<ChiSono />} />
@@ -74,7 +75,7 @@ export function App() {
         <ToastProvider>
           <ScrollToTop />
           <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-2.5 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-            Vai al contenuto
+            {isEn ? 'Skip to content' : 'Vai al contenuto'}
           </a>
           <div className="flex min-h-svh flex-col">
             <Header />

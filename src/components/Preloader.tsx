@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 import { finishIntro, introPlays } from '../lib/intro'
+import { isEn } from '../lib/i18n'
 import { AnimatedText } from './ui/animated-shiny-text'
 
 const INTRO_MS = 1700
@@ -43,7 +44,7 @@ export function Preloader() {
             className="py-0"
             textClassName="font-display text-[clamp(3rem,11vw,8.5rem)] leading-none tracking-[-0.05em]"
           />
-          <p className="label-track text-muted">Benvenuti</p>
+          <p className="label-track text-muted">{isEn ? 'Welcome' : 'Benvenuti'}</p>
         </motion.div>
       )}
     </AnimatePresence>

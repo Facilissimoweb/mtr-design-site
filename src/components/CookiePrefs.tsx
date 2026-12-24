@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 
 import { readJson, writeJson } from '../lib/storage'
+import { isEn } from '../lib/i18n'
 import { Button } from './Button'
 import { Modal } from './Modal'
 
@@ -49,7 +50,7 @@ export function CookiePrefs() {
         {banner && (
           <motion.div
             role="region"
-            aria-label="Avviso cookie"
+            aria-label={isEn ? 'Cookie notice' : 'Avviso cookie'}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
@@ -57,17 +58,17 @@ export function CookiePrefs() {
             className="fixed bottom-3 left-3 right-20 z-[55] flex flex-col gap-4 rounded-[var(--radius-lg)] bg-paper p-5 shadow-[var(--shadow-float)] sm:bottom-6 sm:left-6 sm:right-24 sm:max-w-2xl sm:flex-row sm:items-center sm:p-6"
           >
             <p className="flex-1 text-sm leading-relaxed text-muted">
-              Uso solo preferenze salvate nel tuo browser. I contenuti esterni si caricano solo previo consenso.{' '}
+              {isEn ? 'I only use preferences saved in your browser. External content loads only with prior consent.' : 'Uso solo preferenze salvate nel tuo browser. I contenuti esterni si caricano solo previo consenso.'}{' '}
               <Link to="/cookie-policy" className="link-underline text-ink">
                 Cookie policy
               </Link>
             </p>
             <div className="flex flex-wrap gap-3">
               <Button size="sm" onClick={() => save(true)}>
-                Accetta tutti
+                {isEn ? 'Accept all' : 'Accetta tutti'}
               </Button>
               <Button size="sm" variant="outline" onClick={() => save(false)}>
-                Solo necessari
+                {isEn ? 'Necessary only' : 'Solo necessari'}
               </Button>
             </div>
           </motion.div>
@@ -76,20 +77,20 @@ export function CookiePrefs() {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="Preferenze cookie"
-        description="Scegli come usare preferenze e contenuti esterni. Nessun analytics, pixel o cookie di tracciamento."
+        title={isEn ? 'Cookie preferences' : 'Preferenze cookie'}
+        description={isEn ? 'Choose how to use preferences and external content. No analytics, pixels or tracking cookies.' : 'Scegli come usare preferenze e contenuti esterni. Nessun analytics, pixel o cookie di tracciamento.'}
       >
         <div className="flex flex-col gap-5 text-[15px] leading-relaxed text-muted">
           <p>
-            Le preferenze vengono salvate solo nel tuo browser. I contenuti esterni e i servizi di condivisione si caricano solo previo consenso.
+            {isEn ? 'Preferences are saved only in your browser. External content and sharing services load only with prior consent.' : 'Le preferenze vengono salvate solo nel tuo browser. I contenuti esterni e i servizi di condivisione si caricano solo previo consenso.'}
           </p>
           <p className="text-[13px]">
-            {consent ? (consent.all ? 'Hai accettato tutti i servizi.' : 'Hai scelto solo i servizi necessari.') : 'Non hai ancora espresso una preferenza.'}
+            {consent ? (consent.all ? (isEn ? 'You accepted all services.' : 'Hai accettato tutti i servizi.') : (isEn ? 'You chose necessary services only.' : 'Hai scelto solo i servizi necessari.')) : (isEn ? 'You have not expressed a preference yet.' : 'Non hai ancora espresso una preferenza.')}
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => save(true)}>Accetta tutti</Button>
+            <Button onClick={() => save(true)}>{isEn ? 'Accept all' : 'Accetta tutti'}</Button>
             <Button variant="outline" onClick={() => save(false)}>
-              Solo necessari
+              {isEn ? 'Necessary only' : 'Solo necessari'}
             </Button>
           </div>
         </div>

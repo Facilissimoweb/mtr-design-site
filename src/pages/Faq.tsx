@@ -5,14 +5,14 @@ import { FAQ_GROUPS, FAQ_PAGE } from '../content'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Faq() {
-  useDocumentTitle('FAQ', 'Risposte su servizi, prezzi, tempi, metodo e intelligenza artificiale di MTR Design.')
+  useDocumentTitle('FAQ', FAQ_PAGE.metaDescription)
   return (
     <>
       <PageHeader eyebrow={FAQ_PAGE.eyebrow} title={FAQ_PAGE.title as [string, string]} intro={FAQ_PAGE.intro} />
-      <section aria-label="Domande frequenti" className="container-page py-16">
+      <section aria-label={FAQ_PAGE.listLabel} className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <BracketLabel as="h2">Argomenti</BracketLabel>
+            <BracketLabel as="h2">{FAQ_PAGE.topicsLabel}</BracketLabel>
             <ul className="mt-6 flex flex-col gap-2">
               {FAQ_GROUPS.map((g, i) => (
                 <li key={g.title}>

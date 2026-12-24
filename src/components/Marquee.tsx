@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 import { MARQUEE } from '../content'
 import { cx } from '../lib/cx'
+import { isEn } from '../lib/i18n'
 import { Spark } from './Spark'
 
 /** The black band of services with sparks between them. Pauses on hover and focus. */
@@ -23,7 +24,7 @@ export function Marquee({ items = MARQUEE, className }: { items?: readonly strin
     </ul>
   )
   return (
-    <nav aria-label="Servizi" className={cx('group/mq relative overflow-hidden bg-night py-2', className)}>
+    <nav aria-label={isEn ? 'Services' : 'Servizi'} className={cx('group/mq relative overflow-hidden bg-night py-2', className)}>
       <div className="flex w-max animate-marquee group-hover/mq:[animation-play-state:paused] group-focus-within/mq:[animation-play-state:paused]">
         {row(false)}
         {row(true)}
