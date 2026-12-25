@@ -15,7 +15,7 @@ export const PROTOTYPE_STATUS_TONE: Record<PrototypeStatus, TagTone> = {
   Archived: 'mist',
 }
 
-/** Card della griglia /prototipi. Porta SEMPRE alla scheda interna /prototipi/[slug]. */
+/** Card della griglia /demo. Porta SEMPRE alla scheda interna /demo/[slug]. */
 export function PrototypeCard({ prototype, index, className }: { prototype: Prototype; index: string; className?: string }) {
   const p = prototype
   const linkClass = "inline-flex min-h-10 items-center after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -44,7 +44,7 @@ export function PrototypeCard({ prototype, index, className }: { prototype: Prot
           {index} <span className="mx-1">/</span> {p.category} <span className="mx-1">/</span> {p.year}
         </p>
         <h2 className="mt-1 font-display text-[clamp(1.35rem,1.2rem+0.9vw,2rem)] wrap-anywhere">
-          <Link to={`/prototipi/${p.slug}`} className={linkClass} aria-label={isEn ? `Open the page of ${p.title}` : `Apri la scheda di ${p.title}`}>
+          <Link to={`/demo/${p.slug}`} className={linkClass} aria-label={isEn ? `Open the page of ${p.title}` : `Apri la scheda di ${p.title}`}>
             {p.title}
           </Link>
         </h2>

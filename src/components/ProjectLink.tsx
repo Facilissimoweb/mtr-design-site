@@ -25,7 +25,7 @@ type Props = {
 
 /**
  * Link di un progetto del sito. Un solo punto decide la destinazione:
- * scheda del prototipo (/prototipi/[slug]) → sito live esterno → contatti.
+ * scheda del prototipo (/demo/[slug]) → sito live esterno → contatti.
  */
 export function ProjectLink({ project, bracket = false, tone = 'ink', force, className, children }: Props) {
   const prototype = PROTOTYPES.find((p) => p.slug === (project.prototypeSlug ?? project.slug))
@@ -45,7 +45,7 @@ export function ProjectLink({ project, bracket = false, tone = 'ink', force, cla
     )
   }
 
-  const to = prototype ? `/prototipi/${prototype.slug}` : '/contatti'
+  const to = prototype ? `/demo/${prototype.slug}` : '/contatti'
   return bracket ? (
     <BracketLink to={to} tone={tone} force={force} className={className} aria-label={label}>
       {content}

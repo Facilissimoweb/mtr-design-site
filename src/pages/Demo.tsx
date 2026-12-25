@@ -8,7 +8,7 @@ import { isEn } from '../lib/i18n'
 import { pad2 } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-export function Prototipi() {
+export function Demo() {
   useDocumentTitle(PROTOTYPES_PAGE.title, PROTOTYPES_PAGE.metaDescription)
   const allLabel = PROTOTYPES_PAGE.allLabel
   const [filter, setFilter] = useState<string>(allLabel)
@@ -26,7 +26,7 @@ export function Prototipi() {
         <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted text-pretty">{PROTOTYPES_PAGE.intro}</p>
       </header>
 
-      <section aria-label={isEn ? 'Prototypes list' : 'Elenco prototipi'} className="container-page py-12 md:py-16">
+      <section aria-label={isEn ? 'Demos list' : 'Elenco demo'} className="container-page py-12 md:py-16">
         <div className="flex flex-wrap items-center gap-2">
           <span className="label-track mr-2 text-muted">{PROTOTYPES_PAGE.filterLabel}</span>
           {filters.map((s) => {

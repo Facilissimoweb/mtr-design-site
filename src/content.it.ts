@@ -63,7 +63,7 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/chi-sono', label: 'Chi sono' },
   { to: '/servizi', label: 'Servizi' },
-  { to: '/prototipi', label: 'Prototipi' },
+  { to: '/demo', label: 'Demo' },
   { to: '/blog', label: 'Blog / News' },
 ] as const
 
@@ -166,7 +166,7 @@ export const HOME = {
     title: ['Qualche risposta,', 'prima di iniziare.'],
     link: 'Tutte le FAQ',
   },
-  selected: { title: 'Progetti selezionati', link: 'Parliamone', prototypesLink: 'Scopri i prototipi' },
+  selected: { title: 'Progetti selezionati', link: 'Parliamone', demosLink: 'Scopri le demo' },
   cta: {
     title: ['Hai un’idea in mente?', 'Facciamole spazio, insieme.'],
     body: 'Partiamo da una chiacchierata senza impegno: mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare.',
@@ -475,7 +475,7 @@ export const FOOTER = {
     { to: '/chi-sono', label: 'Chi sono' },
     { to: '/servizi', label: 'Servizi' },
     { to: '/sito-in-codice', label: 'Sito in codice' },
-    { to: '/prototipi', label: 'Prototipi' },
+    { to: '/demo', label: 'Demo' },
     { to: '/blog', label: 'Blog & News' },
     { to: '/faq', label: 'FAQ' },
   ],

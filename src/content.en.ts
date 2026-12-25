@@ -60,7 +60,7 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/chi-sono', label: 'About' },
   { to: '/servizi', label: 'Services' },
-  { to: '/prototipi', label: 'Prototypes' },
+  { to: '/demo', label: 'Demos' },
   { to: '/blog', label: 'Blog / News' },
 ] as const
 
@@ -153,7 +153,7 @@ export const HOME = {
     title: ['A few answers,', 'before we start.'],
     link: 'All FAQs',
   },
-  selected: { title: 'Selected projects', link: "Let's talk", prototypesLink: 'Discover the prototypes' },
+  selected: { title: 'Selected projects', link: "Let's talk", demosLink: 'Discover the demos' },
   cta: {
     title: ['Have an idea in mind?', 'Let us make room for it, together.'],
     body: 'We start with a no-obligation chat: we focus on your needs and understand which path can work.',
@@ -444,7 +444,7 @@ export const FOOTER = {
     { to: '/chi-sono', label: 'About' },
     { to: '/servizi', label: 'Services' },
     { to: '/sito-in-codice', label: 'Coded site' },
-    { to: '/prototipi', label: 'Prototypes' },
+    { to: '/demo', label: 'Demos' },
     { to: '/blog', label: 'Blog & News' },
     { to: '/faq', label: 'FAQ' },
   ],

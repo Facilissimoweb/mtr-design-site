@@ -20,8 +20,8 @@ const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.C
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy').then((m) => ({ default: m.CookiePolicy })))
 const Faq = lazy(() => import('./pages/Faq').then((m) => ({ default: m.Faq })))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })))
-const Prototipi = lazy(() => import('./pages/Prototipi').then((m) => ({ default: m.Prototipi })))
-const PrototipoDettaglio = lazy(() => import('./pages/PrototipoDettaglio').then((m) => ({ default: m.PrototipoDettaglio })))
+const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo })))
+const DemoDettaglio = lazy(() => import('./pages/DemoDettaglio').then((m) => ({ default: m.DemoDettaglio })))
 const Servizi = lazy(() => import('./pages/Servizi').then((m) => ({ default: m.Servizi })))
 const SiteInCodice = lazy(() => import('./pages/SiteInCodice').then((m) => ({ default: m.SiteInCodice })))
 
@@ -54,8 +54,8 @@ function Pages() {
             <Route path="chi-sono" element={<ChiSono />} />
             <Route path="servizi" element={<Servizi />} />
             <Route path="sito-in-codice" element={<SiteInCodice />} />
-            <Route path="prototipi" element={<Prototipi />} />
-            <Route path="prototipi/:slug" element={<PrototipoDettaglio />} />
+            <Route path="demo" element={<Demo />} />
+            <Route path="demo/:slug" element={<DemoDettaglio />} />
             <Route path="blog" element={<Blog />} />
             <Route path="blog/:slug" element={<Article />} />
             <Route path="faq" element={<Faq />} />
