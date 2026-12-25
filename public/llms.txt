@@ -41,5 +41,5 @@ Tempi: landing page in pochi giorni; sito o web app articolati fino a un paio di
 ## Progetti selezionati
 - Dewlab — E-commerce
 - Sage — Sito web
-- A.M.A. La Pizza — Landing page
+- Stackd — Ordini online
 - Carta Viva — Identità visiva

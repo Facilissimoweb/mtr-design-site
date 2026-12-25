@@ -33,6 +33,10 @@ export const PHOTOS = {
   sageVenues: { src: '/images/sage-venues.webp', alt: 'Sage ceremony and reception section with times, addresses and Mappa links' },
   sageStory: { src: '/images/sage-story.webp', alt: 'Sage "Our story" page, titled Come è iniziato tutto' },
   sageRsvp: { src: '/images/sage-rsvp.webp', alt: 'Sage RSVP form with name, email, attendance, number of guests and dietary needs' },
+  stackd: { src: '/images/stackd.webp', alt: 'Stackd website home page with logo, illustrated location and Trova un locale button on ketchup red' },
+  stackdLocations: { src: '/images/stackd-locations.webp', alt: 'Stackd Locations page with search, filters, location list and illustrated map' },
+  stackdMenu: { src: '/images/stackd-menu.webp', alt: 'Stackd Menu page with chip filters, search and burger cards' },
+  stackdBuild: { src: '/images/stackd-build.webp', alt: 'Stackd Crea un burger page with burger illustration and bun and protein choices' },
   workshop: { src: '/images/workshop.webp', alt: 'Cardboard and wood models on a work table' },
   personA: { src: '/images/person-a.webp', alt: '' },
   personB: { src: '/images/person-b.webp', alt: '' },
@@ -70,7 +74,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['dewlab', 'dewlabShop', 'dewlabQuiz'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
   { slug: 'sage', index: '02', name: 'Sage', category: 'Website', tone: 'flare', cover: 'sage', gallery: ['sageVenues', 'sageStory', 'sageRsvp'], href: 'https://mtrdesgn.lovable.app/', prototypeSlug: 'sage' },
-  { slug: 'ama-la-pizza', index: '03', name: 'A.M.A. La Pizza', category: 'Landing page', tone: 'ash', cover: 'lobby', gallery: ['lobby', 'workshop', 'studio'] },
+  { slug: 'stackd', index: '03', name: 'Stackd', category: 'Online ordering', tone: 'ash', cover: 'stackd', gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'], href: 'https://burger-delivery-eight.vercel.app/', prototypeSlug: 'stackd' },
   { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Visual identity', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
 ]
 

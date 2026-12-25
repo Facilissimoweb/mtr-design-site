@@ -331,6 +331,137 @@ export const PROTOTYPES: Prototype[] = [
     gallery: ['sageVenues', 'sageStory', 'sageRsvp'],
     liveUrl: 'https://mtrdesgn.lovable.app/',
   },
-  placeholder('03', 'workshop', ['workshop', 'gallery']),
+  // -------------------------------------------------------------------------
+  // 03 · Stackd — demo website for a tower-burger chain
+  {
+    slug: 'stackd',
+    title: 'Stackd',
+    tagline: 'Demo website for a tower-burger chain: menu, custom burgers, pickup or delivery orders, locations, rewards and catering.',
+    status: 'Online',
+    category: 'Online ordering',
+    year: '2026',
+    summary:
+      'Stackd is a demo website for a tower-burger chain with eight locations in Austin, Texas. In Italian, it brings together a menu of nine items, a builder to create your own burger layer by layer, pickup or delivery ordering, location selection, a rewards programme and catering requests.',
+    targetAudience:
+      'Customers of a fast-food chain who want to browse the menu, build their order and choose a location in one place. As a prototype, it shows how a food brand website with ordering, rewards and catering could work.',
+    problemAndApproach: {
+      problem:
+        'A brand with several locations needs one entry point: the menu changes, prices add up with extras and tips, each location has different hours and services, and regular customers want to track orders and collect rewards.',
+      approach:
+        'Each path starts from what the customer wants to do: eat (menu), build (Crea un burger), order (bag and checkout) or find a location. The chosen location is saved and decides which pickup, delivery and catering options are available. The style uses full ketchup red, cream as background and condensed uppercase titles; a public style guide collects colours, typefaces, components and motion.',
+    },
+    keyFeatures: [
+      'Home with illustrated hero, scrolling marquee, Tuesday promo, burgers of the day, reviews and newsletter',
+      'Menu with 9 items in 5 categories, filters by category and tag (plant-based, spicy), search and item customisation',
+      'Crea un burger builder: bun, up to 4 patties, cheese, 6 toppings, sauce, live price and calories, burger name, Sorprendimi and Ricomincia',
+      'Demo bag and checkout: pickup (ready in about 15 minutes) or delivery ($2.99, free over $30), location, address, tip, summary with tax and service fee, demo payment (demo card, pay in store or pay the rider)',
+      'Locations page with 8 Austin locations, search by city, ZIP or neighbourhood, service filters, hours, phone and illustrated map',
+      'Stackd Rewards programme: sign-up, 250 welcome points, 10 points per $1, three tiers (Single, Double, Triple) and five rewards to redeem',
+      'Orders saved in the browser with progress status, detail and reorder',
+      'Catering with 3 packages for 10 to 500 guests, live estimate and request form with validation',
+      'Public style guide with colours, typography, spacing, motion and component states; newsletter in the footer and status messages for bag and forms',
+    ],
+    colorPalette: [
+      { name: 'Ketchup', hex: '#D7141A', role: 'Brand, hero, bands and primary buttons' },
+      { name: 'Dark ketchup', hex: '#B80F15', role: 'Ketchup hover and pressed state' },
+      { name: 'Ketchup text', hex: '#C11117', role: 'Small red text on cream' },
+      { name: 'Mustard', hex: '#F5B31B', role: 'Cheese and highlighted chips' },
+      { name: 'Pickle', hex: '#2F6B2C', role: 'Vegetarian and success states' },
+      { name: 'Soft pickle', hex: '#DCEBC9', role: 'Vegetarian label background' },
+      { name: 'Cream', hex: '#FDF8E9', role: 'Page background' },
+      { name: 'Bun', hex: '#F5ECD3', role: 'Cards and inner areas' },
+      { name: 'Dark bun', hex: '#EBDFBE', role: 'Borders and hover' },
+      { name: 'Ink', hex: '#0B0B0B', role: 'Bar, text and dark cards' },
+      { name: 'Dark ink', hex: '#242019', role: 'Dark hover' },
+      { name: 'Warm grey', hex: '#5B5245', role: 'Secondary text' },
+      { name: 'Rosy white', hex: '#FFE3D6', role: 'Secondary text on ketchup' },
+      { name: 'Light sand', hex: '#CFC6B3', role: 'Secondary text on ink' },
+    ],
+    typography: {
+      primary: 'Bricolage Grotesque',
+      note: 'A single variable typeface, loaded from Google Fonts (optical 12–96, width 75–100, weights 400–800). Titles use width 75%, weight 800, uppercase and line height 0.88; the rest of the text uses the same typeface in lowercase, with system monospace for order references, reward codes and the catering reference.',
+      scale: [
+        { role: 'Display XL', spec: '120px, line height 0.88, weight 800, width 75%, uppercase' },
+        { role: 'Display L', spec: '68px, line height 0.88, section titles' },
+        { role: 'Display M', spec: '44px, card and form titles' },
+        { role: 'Display S', spec: '30px, item names' },
+        { role: 'Condensed', spec: '22px, prices, labels and buttons' },
+        { role: 'Body L', spec: '18px, line height 1.6, intro text' },
+        { role: 'Body', spec: '16px, line height 1.5, default text' },
+        { role: 'Small', spec: '14px, tips and metadata' },
+        { role: 'Caption', spec: '13px, legal notes' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout and grid',
+        items: [
+          'Floating rounded black navigation bar at the top, with logo, chosen location, bag and Menu button',
+          'Full-width red hero with scalloped bottom edge and illustration of the original location',
+          'Locations page in two columns: search, filters and list on the left, illustrated map on the right',
+          'Menu with chip filters, search and a two-column card grid',
+          'Builder in two columns: burger illustration on the left, numbered steps on the right',
+          'Multi-column black footer with newsletter, links and style guide',
+        ],
+      },
+      {
+        label: 'Shapes and surfaces',
+        items: [
+          'Squircle radii: 8px (xs), 12px (sm), 18px (md), 26px (lg), 40px (xl)',
+          'Ink borders and sharp unblurred shadows (hard shadow 2px and 4px) for buttons and highlighted cards',
+          'Pill chips and badges with solid or soft colours (new, spicy, vegetarian, bestseller)',
+          'Light form fields on cream, with ink border and visible focus ring',
+        ],
+      },
+      {
+        label: 'Illustrations and photo style',
+        items: [
+          'Line illustrations with a burger mascot, scribbled clouds and the original location on the roof',
+          'Product photos cut out on warm backgrounds: burgers, fries, shakes and tenders',
+          'Thin line icons for location, bag, filters, tags and actions',
+        ],
+      },
+      {
+        label: 'Motion',
+        items: [
+          'Easing: soft out cubic-bezier(0.22, 1, 0.36, 1) and spring cubic-bezier(0.34, 1.56, 0.64, 1); durations 140, 260 and 560 ms',
+          'Continuous marquee (38s linear), drifting clouds (9s), mascot bob (2.6s) and attention wiggle (2.8s)',
+          'Bag counter with a 380ms spring; toast and dialogs with an entrance animation',
+          'With prefers-reduced-motion the loops stop',
+        ],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['React 19', 'Vite', 'React Router', 'Tailwind CSS v4', 'Bricolage Grotesque', 'SVG illustrations'] },
+      { label: 'Backend / database', items: ['API endpoints /api/orders, /api/catering, /api/rewards/join and /api/newsletter (POST calls from the frontend)', 'State in localStorage (orders, bag, location, rewards profile)'] },
+      { label: 'AI / API', items: ['No AI integration declared'] },
+      { label: 'Auth / payments', items: ['No real authentication: demo rewards sign-up saved in the browser', 'Demo checkout: demo card or pay in store, no charge'] },
+    ],
+    deployment: {
+      environment: 'Live site on a vercel.app subdomain',
+      platform: 'Vercel',
+      notes: [
+        'Demo site: the footer states that there are no real orders or payments; the card is a demo card and no data is collected or sent.',
+        'Orders, bag and rewards profile stay in the user browser (localStorage).',
+        'Locations, prices, hours, reviews and phone numbers are example data.',
+      ],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Current state: title "Stackd: burger a torre" and meta description in Italian, consistent with lang="it"; theme-color #d7141a',
+        'Not present: Open Graph, canonical URL, JSON-LD structured data, robots.txt and sitemap.xml (requests return the app page instead of the file)',
+        'To do when the prototype moves to a final domain: canonical, Open Graph, sitemap and structured data',
+      ],
+      accessibility: [
+        'Project goals, not yet verified: contrast stated in the style guide (cream text on ketchup 4.9:1; ink on ketchup only for large titles)',
+        'Focus-visible states documented in the style guide for buttons, fields, chips and cards',
+        'Reduced motion respected with prefers-reduced-motion: loops stop',
+        'ARIA labels and status messages for bag, forms, toast and dialogs',
+      ],
+    },
+    coverImage: 'stackd',
+    gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'],
+    liveUrl: 'https://burger-delivery-eight.vercel.app/',
+  },
   placeholder('04', 'gallery', ['studio']),
 ]

@@ -360,7 +360,139 @@ export const PROTOTYPES: Prototype[] = [
     liveUrl: 'https://mtrdesgn.lovable.app/',
   },
 
+  // -------------------------------------------------------------------------
+  // 03 · Stackd — sito demo per una catena di burger a torre
+  {
+    slug: 'stackd',
+    title: 'Stackd',
+    tagline: 'Sito demo di una catena di burger a torre: menu, burger su misura, ordini con ritiro o consegna, locali, premi e catering.',
+    status: 'Online',
+    category: 'Ordini online',
+    year: '2026',
+    summary:
+      'Stackd è un sito dimostrativo per una catena di burger a torre con otto locali ad Austin, in Texas. In italiano, riunisce il menu con nove articoli, un configuratore per creare il proprio burger strato per strato, l’ordine con ritiro o consegna, la scelta del locale, il programma premi e le richieste di catering.',
+    targetAudience:
+      'Clienti di una catena di ristoranti veloci che vogliono consultare il menu, comporre il proprio ordine e scegliere il locale da un solo sito. Come prototipo, mostra come potrebbe funzionare il sito di un marchio food con ordini, premi e catering.',
+    problemAndApproach: {
+      problem:
+        'Un marchio con più locali ha bisogno di un solo punto d’ingresso: il menu cambia, i prezzi si sommano con extra e mance, ogni locale ha orari e servizi diversi e i clienti abituali vogliono seguire gli ordini e accumulare premi.',
+      approach:
+        'Ogni percorso parte da ciò che il cliente vuole fare: mangiare (menu), comporre (Crea un burger), ordinare (sacchetto e checkout) o trovare un locale. Il locale scelto resta salvato e decide ritiro, consegna e catering disponibili. Lo stile usa un rosso ketchup pieno, il crema come sfondo e titoli condensati in maiuscolo; una guida di stile pubblica raccoglie colori, caratteri, componenti e movimento.',
+    },
+    keyFeatures: [
+      'Home con hero illustrata, fascia in scorrimento, promo del martedì, le pile del giorno, recensioni e newsletter',
+      'Menu con 9 articoli in 5 categorie, filtri per categoria e tag (a base vegetale, piccante), ricerca e personalizzazione dell’articolo',
+      'Configuratore “Crea un burger”: pane, fino a 4 patty, formaggio, 6 topping, salsa, prezzo e calorie aggiornati, nome del burger, “Sorprendimi” e “Ricomincia”',
+      'Sacchetto e checkout demo: ritiro (pronto in circa 15 minuti) o consegna ($2.99, gratis sopra $30), locale, indirizzo, mancia, riepilogo con tasse e servizio e pagamento demo (carta demo, in negozio o alla consegna)',
+      'Pagina Locali con 8 locali ad Austin, ricerca per città, CAP o quartiere, filtri per servizio, orari, telefono e mappa illustrata',
+      'Programma Premi Stackd: iscrizione, 250 punti di benvenuto, 10 punti per $1, tre livelli (Single, Double, Triple) e cinque premi da riscattare',
+      'Ordini salvati nel browser con stato di avanzamento, dettaglio e riordino',
+      'Catering con 3 pacchetti da 10 a 500 invitati, preventivo in tempo reale e modulo di richiesta con validazione',
+      'Guida di stile pubblica con colori, tipografia, spazi, movimento e stati dei componenti; newsletter nel footer e messaggi di stato per sacchetto e moduli',
+    ],
+    colorPalette: [
+      { name: 'Ketchup', hex: '#D7141A', role: 'Marchio, hero, fasce e pulsanti principali' },
+      { name: 'Ketchup scuro', hex: '#B80F15', role: 'Hover e stato premuto del ketchup' },
+      { name: 'Ketchup testo', hex: '#C11117', role: 'Testo rosso piccolo su crema' },
+      { name: 'Senape', hex: '#F5B31B', role: 'Formaggio e chip in evidenza' },
+      { name: 'Sottaceto', hex: '#2F6B2C', role: 'Vegetariano e stati di successo' },
+      { name: 'Sottaceto chiaro', hex: '#DCEBC9', role: 'Sfondo dell’etichetta vegetariano' },
+      { name: 'Crema', hex: '#FDF8E9', role: 'Sfondo pagina' },
+      { name: 'Pane', hex: '#F5ECD3', role: 'Schede e aree interne' },
+      { name: 'Pane scuro', hex: '#EBDFBE', role: 'Bordi e hover' },
+      { name: 'Inchiostro', hex: '#0B0B0B', role: 'Barra, testo e schede scure' },
+      { name: 'Inchiostro scuro', hex: '#242019', role: 'Hover scuro' },
+      { name: 'Grigio caldo', hex: '#5B5245', role: 'Testo secondario' },
+      { name: 'Bianco rosato', hex: '#FFE3D6', role: 'Testo secondario su ketchup' },
+      { name: 'Sabbia chiara', hex: '#CFC6B3', role: 'Testo secondario su inchiostro' },
+    ],
+    typography: {
+      primary: 'Bricolage Grotesque',
+      note: 'Un solo carattere variabile, caricato da Google Fonts (ottico 12–96, larghezza 75–100, pesi 400–800). I titoli usano larghezza 75%, peso 800, maiuscolo e interlinea 0.88; il resto del testo usa lo stesso carattere in minuscolo, con il monospace di sistema per riferimenti ordine, codici premio e riferimento catering.',
+      scale: [
+        { role: 'Display XL', spec: '120px, interlinea 0.88, peso 800, larghezza 75%, maiuscolo' },
+        { role: 'Display L', spec: '68px, interlinea 0.88, titoli di sezione' },
+        { role: 'Display M', spec: '44px, titoli di schede e moduli' },
+        { role: 'Display S', spec: '30px, nomi degli articoli' },
+        { role: 'Condensed', spec: '22px, prezzi, etichette e pulsanti' },
+        { role: 'Body L', spec: '18px, interlinea 1.6, testo introduttivo' },
+        { role: 'Body', spec: '16px, interlinea 1.5, testo predefinito' },
+        { role: 'Small', spec: '14px, suggerimenti e metadati' },
+        { role: 'Caption', spec: '13px, note legali' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout e griglia',
+        items: [
+          'Barra di navigazione nera arrotondata e flottante in alto, con logo, locale scelto, sacchetto e pulsante Menu',
+          'Hero rossa a tutta larghezza con bordo inferiore a festone (scallop) e illustrazione del locale',
+          'Pagina Locali a due colonne: ricerca, filtri ed elenco a sinistra, mappa illustrata a destra',
+          'Menu con filtri a chip, ricerca e griglia di schede a due colonne',
+          'Configuratore a due colonne: illustrazione del burger a sinistra, passi numerati a destra',
+          'Footer nero a più colonne con newsletter, link e guida di stile',
+        ],
+      },
+      {
+        label: 'Forme e superfici',
+        items: [
+          'Raggi squircle: 8px (xs), 12px (sm), 18px (md), 26px (lg), 40px (xl)',
+          'Bordi in inchiostro e ombre nette senza sfocatura (hard shadow 2px e 4px) per pulsanti e schede in evidenza',
+          'Chip e badge a pillola con colori pieni o tenui (novità, piccante, vegetariano, più venduti)',
+          'Campi modulo chiari su crema, con bordo inchiostro e anello di focus visibile',
+        ],
+      },
+      {
+        label: 'Illustrazioni e stile fotografico',
+        items: [
+          'Illustrazioni a tratto con mascotte burger, nuvole scarabocchiate e locale originale sul tetto',
+          'Foto di prodotto ritagliate su sfondo caldo: burger, patatine, milkshake e tenders',
+          'Icone a linea sottile per posizione, sacchetto, filtri, tag e azioni',
+        ],
+      },
+      {
+        label: 'Movimento',
+        items: [
+          'Easing: uscita morbida cubic-bezier(0.22, 1, 0.36, 1) e molla cubic-bezier(0.34, 1.56, 0.64, 1); durate 140, 260 e 560 ms',
+          'Fascia in scorrimento continuo (38s lineari), oscillazione delle nuvole (9s), salto della mascotte (2.6s) e wiggle di attenzione (2.8s)',
+          'Contatore del sacchetto con molla da 380ms; toast e finestre con animazione di ingresso',
+          'Con prefers-reduced-motion i loop si fermano',
+        ],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['React 19', 'Vite', 'React Router', 'Tailwind CSS v4', 'Bricolage Grotesque', 'Illustrazioni SVG'] },
+      { label: 'Backend / database', items: ['Endpoint API /api/orders, /api/catering, /api/rewards/join e /api/newsletter (chiamate POST dal frontend)', 'Stato in localStorage (ordini, sacchetto, locale, profilo premi)'] },
+      { label: 'AI / API', items: ['Nessuna integrazione AI dichiarata'] },
+      { label: 'Auth / pagamenti', items: ['Nessuna autenticazione reale: iscrizione ai premi demo salvata nel browser', 'Checkout demo: carta demo o pagamento in locale, nessun addebito'] },
+    ],
+    deployment: {
+      environment: 'Sito online su sottodominio vercel.app',
+      platform: 'Vercel',
+      notes: [
+        'Sito demo: il footer dichiara che non ci sono ordini o pagamenti reali; la carta è demo e nessun dato viene raccolto o inviato.',
+        'Ordini, sacchetto e profilo premi restano nel browser dell’utente (localStorage).',
+        'Locali, prezzi, orari, recensioni e numeri di telefono sono dati di esempio.',
+      ],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Stato attuale: title “Stackd: burger a torre” e meta description in italiano, coerenti con lang="it"; theme-color #d7141a',
+        'Non presenti: Open Graph, URL canonico, dati strutturati JSON-LD, robots.txt e sitemap.xml (le richieste restituiscono la pagina dell’app invece del file)',
+        'Da fare quando il prototipo passa a un dominio definitivo: canonical, Open Graph, sitemap e dati strutturati',
+      ],
+      accessibility: [
+        'Obiettivi di progetto, non ancora verificati: contrasto dichiarato nella guida di stile (testo crema su ketchup 4.9:1; inchiostro su ketchup solo per titoli grandi)',
+        'Stati focus-visible documentati nella guida di stile per pulsanti, campi, chip e schede',
+        'Riduzione del movimento rispettata con prefers-reduced-motion: i loop si fermano',
+        'Etichette ARIA e messaggi di stato per sacchetto, moduli, toast e finestre',
+      ],
+    },
+    coverImage: 'stackd',
+    gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'],
+    liveUrl: 'https://burger-delivery-eight.vercel.app/',
+  },
+
   // BOZZE / PLACEHOLDER — sostituire con progetti reali oppure rimuovere.
-  placeholder('03', 'workshop', ['workshop', 'gallery']),
   placeholder('04', 'gallery', ['gallery', 'studio']),
 ]
