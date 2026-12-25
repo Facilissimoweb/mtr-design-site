@@ -43,15 +43,6 @@ export const PHOTOS = {
   cramlyFlashcards: { src: '/images/cramly-flashcards.webp', alt: 'Pagina Flashcard di Cramly con la domanda Cosa produce la mitosi e i pulsanti di valutazione' },
   cramlyQuiz: { src: '/images/cramly-quiz.webp', alt: 'Pagina Quiz di pratica di Cramly con il quiz Divisione cellulare: mitosi e meiosi' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
-  personA: { src: '/images/person-a.webp', alt: '' },
-  personB: { src: '/images/person-b.webp', alt: '' },
-  personC: { src: '/images/person-c.webp', alt: '' },
-  personD: { src: '/images/person-d.webp', alt: '' },
-  personE: { src: '/images/person-e.webp', alt: '' },
-  personF: { src: '/images/person-f.webp', alt: '' },
-  clientA: { src: '/images/client-a.webp', alt: '' },
-  clientB: { src: '/images/client-b.webp', alt: '' },
-  clientC: { src: '/images/client-c.webp', alt: '' },
 } as const
 
 export type PhotoKey = keyof typeof PHOTOS

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Accordion } from '../components/Accordion'
-import { Avatar } from '../components/Avatar'
+import { GeometricAvatar } from '../components/GeometricAvatar'
 import { BracketLabel, BracketLink } from '../components/BracketLink'
 import { ButtonArrow, ButtonLink, IconButton, buttonClass } from '../components/Button'
 import { Tag } from '../components/Chip'
@@ -29,7 +29,6 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 const featured = FEATURED.map((slug) => PROJECTS.find((p) => p.slug === slug)!).filter(Boolean)
-const AVATARS = ['clientA', 'clientB', 'clientC'] as const
 const OVERLAY_STYLE = { background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)' }
 const FAQ_PREVIEW = [FAQ_GROUPS[0].items[0], FAQ_GROUPS[1].items[2], FAQ_GROUPS[2].items[0], FAQ_GROUPS[3].items[0]]
 
@@ -172,7 +171,7 @@ function PhotoStage() {
       <ProjectStack front={front} back={back} onBringForward={bringForward} className="absolute top-[4%] left-5 w-[min(76vw,340px)] md:left-[4.5%] md:w-[clamp(340px,36.5vw,525px)]" />
       <GlassCard className="absolute bottom-[34%] left-5 w-[min(calc(100%-2.5rem),400px)] p-4 md:bottom-auto md:left-[35.3%] md:top-[46%] md:w-[clamp(300px,27.7vw,400px)] md:p-5">
         <div className="flex items-start gap-4">
-          <Avatar photo={AVATARS[n % AVATARS.length]} size={44} className="rounded-[var(--radius-xs)]" />
+          <GeometricAvatar tone={n} size={44} className="rounded-[var(--radius-xs)]" />
           <p className="text-[13px] leading-snug text-white/90">
             {front.name} · {front.category} · {isEn ? 'Selected project' : 'Progetto selezionato'}
           </p>
@@ -353,9 +352,9 @@ function ClientCluster() {
   const a = HOME.approach
   return (
     <div className="relative h-[220px] w-full max-w-[260px]" role="group" aria-label={`${a.rating}, ${a.happy}`}>
-      <Avatar photo="clientA" size={108} className="absolute top-2 left-2" />
-      <Avatar photo="clientB" size={48} className="absolute top-14 right-4" />
-      <Avatar photo="clientC" size={76} className="absolute bottom-0 left-[38%]" />
+      <GeometricAvatar tone={0} size={108} className="absolute top-2 left-2" />
+      <GeometricAvatar tone={1} size={48} className="absolute top-14 right-4" />
+      <GeometricAvatar tone={2} size={76} className="absolute bottom-0 left-[38%]" />
       <Tag tone="ink" size="sm" className="absolute top-0 right-6">
         {a.happy}
       </Tag>
