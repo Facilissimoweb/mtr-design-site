@@ -156,18 +156,17 @@ export const PROTOTYPES: Prototype[] = [
       'Carrello, pagamento in quattro rate e lista dei desideri',
       'Storico degli ordini, recensioni dei clienti, newsletter mensile e modulo di contatto',
     ],
-    // Palette neutra, calda e minimalista (quiet luxury / clean beauty).
-    // HEX stimati dai colori dell’interfaccia.
     colorPalette: [
-      { name: 'Beige caldo / tortora chiarissimo', hex: '#E8E3DC', role: 'Sfondo pagina' },
-      { name: 'Bianco puro', hex: '#FFFFFF', role: 'Superfici / card / footer' },
-      { name: 'Crema / grigio caldo', hex: '#F4F1EE', role: 'Sfondo foto prodotto' },
-      { name: 'Nero carbone', hex: '#111111', role: 'Primario scuro (testi e CTA)' },
-      { name: 'Grigio caldo medio', hex: '#6B655F', role: 'Secondario (testi / muted)' },
-      { name: 'Sabbia grigiastra', hex: '#DFDBD5', role: 'Bordi / divisori' },
-      { name: 'Taupe / marrone fango', hex: '#73685F', role: 'Accento scuro (hero e quiz)' },
-      { name: 'Ambra', hex: '#D49B3E', role: 'Accento prodotto (organico)' },
-      { name: 'Salvia', hex: '#8E9B7E', role: 'Accento prodotto (organico)' },
+      { name: 'Beige caldo', hex: '#EBE6E2', role: 'Sfondo pagina' },
+      { name: 'Bianco puro', hex: '#FFFFFF', role: 'Superfici / card' },
+      { name: 'Crema / grigio caldo', hex: '#F5F1EE', role: 'Superfici secondarie' },
+      { name: 'Nero carbone', hex: '#141210', role: 'Primario scuro (testi e CTA)' },
+      { name: 'Inchiostro morbido', hex: '#2C2825', role: 'Testi scuri secondari / hover' },
+      { name: 'Grigio caldo medio', hex: '#675E57', role: 'Secondario (testi / muted)' },
+      { name: 'Sabbia grigiastra', hex: '#E7E1DC', role: 'Bordi / divisori' },
+      { name: 'Taupe / marrone fango', hex: '#75695F', role: 'Accento scuro (hero)' },
+      { name: 'Ambra', hex: '#D39A3C', role: 'Accento (barra di spedizione)' },
+      { name: 'Salvia', hex: '#8FA58A', role: 'Accento prodotto (organico)' },
     ],
     typography: {
       primary: 'Outfit',
@@ -178,7 +177,7 @@ export const PROTOTYPES: Prototype[] = [
         { role: 'Titoli card / prodotti', spec: 'SemiBold 600, 15–16px' },
         { role: 'Prezzi', spec: 'SemiBold 600, 16–18px, numeri tabellari' },
         { role: 'Corpo / descrizioni', spec: 'Regular 400, 14px, interlinea 1.5' },
-        { role: 'Etichette / eyebrow', spec: 'Medium 500, 12px, colore secondario #6B655F' },
+        { role: 'Etichette / eyebrow', spec: 'Medium 500, 12px, colore secondario #675E57' },
       ],
     },
     designDetails: [
@@ -192,7 +191,7 @@ export const PROTOTYPES: Prototype[] = [
       },
       {
         label: 'Ombre',
-        items: ['Assenti o impercettibili: la gerarchia nasce dal contrasto tra le card bianche #FFFFFF e lo sfondo beige #E8E3DC'],
+        items: ['Assenti o impercettibili: la gerarchia nasce dal contrasto tra le card bianche #FFFFFF e lo sfondo beige #EBE6E2'],
       },
       {
         label: 'Iconografia',
@@ -232,7 +231,7 @@ export const PROTOTYPES: Prototype[] = [
         'Da fare quando il prototipo passa a un dominio definitivo: canonical, Open Graph, sitemap e dati strutturati',
       ],
       accessibility: [
-        'Obiettivi di progetto, non ancora verificati: contrasto leggibile tra testi (#111111, #6B655F) e sfondi (#FFFFFF, #E8E3DC)',
+        'Obiettivi di progetto, non ancora verificati: contrasto leggibile tra testi (#141210, #675E57) e sfondi (#FFFFFF, #EBE6E2)',
         'Navigazione da tastiera completa per catalogo, carrello e quiz della pelle',
         'Etichette e messaggi di stato chiari per i controlli del carrello, del quiz e dei moduli',
       ],
@@ -278,12 +277,11 @@ export const PROTOTYPES: Prototype[] = [
       { name: 'Bianco', hex: '#FFFFFF', role: 'Card, moduli e intestazione chiara' },
       { name: 'Grigio caldo chiaro', hex: '#E8E6E3', role: 'Superfici secondarie' },
       { name: 'Carboncino', hex: '#2E2E2E', role: 'Primario (testi e pulsanti pieni)' },
-      { name: 'Grigio caldo medio', hex: '#ADA69F', role: 'Testi secondari' },
+      { name: 'Grigio medio', hex: '#8C8C8C', role: 'Testi secondari' },
       { name: 'Bordo sabbia', hex: '#DCD9D6', role: 'Bordi e divisori' },
       { name: 'Salvia', hex: '#9EB493', role: 'Accento (pulsanti e stati attivi)' },
       { name: 'Salvia scuro', hex: '#485C42', role: 'Accento in hover e testi in evidenza' },
       { name: 'Oro chiaro', hex: '#C3A36F', role: 'Accento secondario' },
-      { name: 'Rosa cipria', hex: '#D8BCB6', role: 'Accento secondario' },
     ],
     typography: {
       primary: 'Cormorant Garamond',
@@ -403,7 +401,7 @@ export const PROTOTYPES: Prototype[] = [
       { name: 'Inchiostro', hex: '#0B0B0B', role: 'Barra, testo e schede scure' },
       { name: 'Inchiostro scuro', hex: '#242019', role: 'Hover scuro' },
       { name: 'Grigio caldo', hex: '#5B5245', role: 'Testo secondario' },
-      { name: 'Bianco rosato', hex: '#FFE3D6', role: 'Testo secondario su ketchup' },
+      { name: 'Avorio caldo', hex: '#FFF4EC', role: 'Testo secondario su ketchup' },
       { name: 'Sabbia chiara', hex: '#CFC6B3', role: 'Testo secondario su inchiostro' },
     ],
     typography: {
