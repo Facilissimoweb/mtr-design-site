@@ -1,8 +1,8 @@
-// Sorgente unica dei prototipi personali mostrati in /prototipi.
+// Sorgente unica dei prototipi personali mostrati in /demo.
 //
 // Come aggiungere un progetto:
 //   1. Copia un oggetto di PROTOTYPES e incollalo in fondo all'array.
-//   2. Cambia lo `slug` (deve essere univoco: diventa l'URL /prototipi/<slug>).
+//   2. Cambia lo `slug` (deve essere univoco: diventa l'URL /demo/<slug>).
 //   3. Compila i campi. Griglia, filtri e pagina di dettaglio si aggiornano da soli.
 // Per rimuovere un progetto: cancella il suo oggetto dall'array.
 //
@@ -79,11 +79,11 @@ export type Prototype = {
 }
 
 export const PROTOTYPES_PAGE = {
-  eyebrow: 'Prototipi / Esperimenti personali',
-  title: 'Prototipi',
-  intro: 'Prototipi indipendenti e in evoluzione, non lavori su commissione. Sono progetti autoprodotti per mostrare tipologie, architetture e soluzioni.',
+  eyebrow: 'Demo / Esperimenti personali',
+  title: 'Demo',
+  intro: 'Demo indipendenti e in evoluzione, non lavori su commissione. Sono progetti autoprodotti per mostrare tipologie, architetture e soluzioni.',
   metaDescription:
-    'Prototipi ed esperimenti personali di MTR Design: progetti indipendenti e in evoluzione, non lavori su commissione. Schede con design, stack e messa online.',
+    'Demo ed esperimenti personali di MTR Design: progetti indipendenti e in evoluzione, non lavori su commissione. Schede con design, stack e messa online.',
   filterLabel: 'Stato',
   allLabel: 'Tutti',
 }

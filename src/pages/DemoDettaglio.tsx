@@ -35,10 +35,10 @@ function DotList({ items }: { items: string[] }) {
   )
 }
 
-export function PrototipoDettaglio() {
+export function DemoDettaglio() {
   const { slug } = useParams()
   const prototype = PROTOTYPES.find((p) => p.slug === slug)
-  useDocumentTitle(prototype ? `${prototype.title} · ${isEn ? 'Prototypes' : 'Prototipi'}` : (isEn ? 'Prototype not found' : 'Prototipo non trovato'), prototype?.summary)
+  useDocumentTitle(prototype ? `${prototype.title} · ${isEn ? 'Demos' : 'Demo'}` : (isEn ? 'Demo not found' : 'Demo non trovata'), prototype?.summary)
 
   if (!prototype) return <NotFound />
   const p = prototype
@@ -49,8 +49,8 @@ export function PrototipoDettaglio() {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
             <li>
-              <Link to="/prototipi" className="link-underline inline-flex min-h-10 items-center gap-2 hover:text-ink">
-                <ArrowLeft className="size-4" aria-hidden /> {isEn ? 'Prototypes' : 'Prototipi'}
+              <Link to="/demo" className="link-underline inline-flex min-h-10 items-center gap-2 hover:text-ink">
+                <ArrowLeft className="size-4" aria-hidden /> {isEn ? 'Demos' : 'Demo'}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -71,7 +71,7 @@ export function PrototipoDettaglio() {
               {isEn ? 'Draft / Placeholder' : 'Bozza / Placeholder'}
             </Tag>
           )}
-          <span className="text-[13px] text-muted tabular-nums">{p.year} · {isEn ? 'Independent prototype' : 'Prototipo indipendente'}</span>
+          <span className="text-[13px] text-muted tabular-nums">{p.year} · {isEn ? 'Independent demo' : 'Demo indipendente'}</span>
         </div>
         <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.35rem,1.4rem+5vw,5.5rem)] leading-[0.9] text-balance wrap-anywhere">{p.title}</h1>
         <p className="mt-6 max-w-2xl text-[clamp(1.15rem,1rem+0.5vw,1.45rem)] leading-snug text-muted text-pretty">{p.tagline}</p>
@@ -94,7 +94,7 @@ export function PrototipoDettaglio() {
               <ExternalLink className="size-4" aria-hidden />
             </a>
           )}
-          <BracketLink to="/prototipi">{isEn ? 'Back to prototypes' : 'Torna a Prototipi'}</BracketLink>
+          <BracketLink to="/demo">{isEn ? 'Back to demos' : 'Torna a Demo'}</BracketLink>
         </aside>
 
         <div className="flex min-w-0 flex-col gap-16">

@@ -61,11 +61,11 @@ export type Prototype = {
 }
 
 export const PROTOTYPES_PAGE = {
-  eyebrow: 'Prototypes / Personal experiments',
-  title: 'Prototypes',
-  intro: 'Independent prototypes in progress, not commissioned work. They are self-produced projects to show types, architectures and solutions.',
+  eyebrow: 'Demos / Personal experiments',
+  title: 'Demos',
+  intro: 'Independent demos in progress, not commissioned work. They are self-produced projects to show types, architectures and solutions.',
   metaDescription:
-    'Personal prototypes and experiments by MTR Design: independent projects in progress, not commissioned work. Cards with design, stack and publishing details.',
+    'Personal demos and experiments by MTR Design: independent projects in progress, not commissioned work. Cards with design, stack and publishing details.',
   filterLabel: 'Status',
   allLabel: 'All',
 }

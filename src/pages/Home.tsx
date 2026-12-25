@@ -264,9 +264,6 @@ function Showcase() {
           </div>
         </div>
       </div>
-      <div className="container-page pb-6">
-        <MetaRow items={[0, 1, 2, 3].map((n) => ({ label: PROJECTS[n].category, value: PROJECTS[n].name }))} />
-      </div>
     </section>
   )
 }
@@ -525,7 +522,7 @@ function SelectedWork() {
         title={HOME.selected.title}
         action={
           <div className="flex flex-wrap items-center gap-6">
-            <BracketLink to="/prototipi">{HOME.selected.prototypesLink}</BracketLink>
+            <BracketLink to="/demo">{HOME.selected.demosLink}</BracketLink>
             <BracketLink to="/contatti">{HOME.selected.link}</BracketLink>
           </div>
         }
