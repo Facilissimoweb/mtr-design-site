@@ -22,6 +22,8 @@ const Faq = lazy(() => import('./pages/Faq').then((m) => ({ default: m.Faq })))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })))
 const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo })))
 const DemoDettaglio = lazy(() => import('./pages/DemoDettaglio').then((m) => ({ default: m.DemoDettaglio })))
+const Apps = lazy(() => import('./pages/Apps').then((m) => ({ default: m.Apps })))
+const AppDettaglio = lazy(() => import('./pages/AppDettaglio').then((m) => ({ default: m.AppDettaglio })))
 const Servizi = lazy(() => import('./pages/Servizi').then((m) => ({ default: m.Servizi })))
 const SiteInCodice = lazy(() => import('./pages/SiteInCodice').then((m) => ({ default: m.SiteInCodice })))
 
@@ -56,6 +58,8 @@ function Pages() {
             <Route path="sito-in-codice" element={<SiteInCodice />} />
             <Route path="demo" element={<Demo />} />
             <Route path="demo/:slug" element={<DemoDettaglio />} />
+            <Route path="app" element={<Apps />} />
+            <Route path="app/:slug" element={<AppDettaglio />} />
             <Route path="blog" element={<Blog />} />
             <Route path="blog/:slug" element={<Article />} />
             <Route path="faq" element={<Faq />} />
