@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
   { slug: 'dewlab', index: '01', name: 'Dewlab', category: 'E-commerce', tone: 'signal', cover: 'dewlab', gallery: ['dewlab', 'dewlabShop', 'dewlabQuiz'], href: 'https://dewlab-skincare-shop-l6ltq9.freebuff.site/', prototypeSlug: 'devlab' },
   { slug: 'sage', index: '02', name: 'Sage', category: 'Website', tone: 'flare', cover: 'sage', gallery: ['sageVenues', 'sageStory', 'sageRsvp'], href: 'https://mtrdesgn.lovable.app/', prototypeSlug: 'sage' },
   { slug: 'stackd', index: '03', name: 'Stackd', category: 'Online ordering', tone: 'ash', cover: 'stackd', gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'], href: 'https://burger-delivery-eight.vercel.app/', prototypeSlug: 'stackd' },
-  { slug: 'carta-viva', index: '04', name: 'Carta Viva', category: 'Visual identity', tone: 'signal', cover: 'workshop', gallery: ['workshop', 'studio', 'gallery'] },
+  { slug: 'cramly', index: '04', name: 'Cramly', category: 'AI web app', tone: 'signal', cover: 'cramly', gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards'], href: 'https://cramly-hfl1u7-preview.freebuff.site/', prototypeSlug: 'cramly' },
 ]
 
 export const FEATURED = PROJECTS.map((p) => p.slug)

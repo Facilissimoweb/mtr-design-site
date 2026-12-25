@@ -101,4 +101,4 @@ Nessun analytics, pixel o cookie proprietari di tracciamento. Preferenze salvate
 - Dewlab — E-commerce
 - Sage — Sito web
 - Stackd — Ordini online
-- Carta Viva — Identità visiva
+- Cramly — Web app con IA
