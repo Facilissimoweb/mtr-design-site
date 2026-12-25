@@ -45,6 +45,7 @@ export const PHOTOS = {
   raster: { src: '/images/raster.webp', alt: 'Home page del sito RASTER/27, conferenza immaginaria su pixel, tipografia, interfacce e sistemi' },
   rasterProgram: { src: '/images/rasterProgram.webp', alt: 'Sezione Percorsi del sito RASTER/27 con le quattro tracce Render, Interfaccia, Artigianato e Sistemi' },
   rasterPass: { src: '/images/rasterPass.webp', alt: 'Sezione pass e capienza del sito RASTER/27 con 488 pass venduti su 640' },
+  pixelforge: { src: '/images/pixelforge.png', alt: 'Home page di PixelForge, convertitore di immagini con IA' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
 } as const
 
@@ -58,6 +59,7 @@ export const NAV = [
   { to: '/chi-sono', label: 'Chi sono' },
   { to: '/servizi', label: 'Servizi' },
   { to: '/demo', label: 'Demo' },
+  { to: '/app', label: 'App' },
   { to: '/blog', label: 'Blog / News' },
 ] as const
 
@@ -471,6 +473,7 @@ export const FOOTER = {
     { to: '/servizi', label: 'Servizi' },
     { to: '/sito-in-codice', label: 'Sito in codice' },
     { to: '/demo', label: 'Demo' },
+    { to: '/app', label: 'App' },
     { to: '/blog', label: 'Blog & News' },
     { to: '/faq', label: 'FAQ' },
   ],

@@ -10,6 +10,7 @@ Testi in italiano, immagini e componenti visivi del template originale.
 - `/servizi` Servizi & Formule: 6 servizi con prezzi di partenza.
 - `/sito-in-codice` Sito su misura in codice: cosa ricevi, 4 tappe, confronto con Sito Gestito.
 - `/demo` Demo: griglia con filtri per stato e schede di dettaglio `/demo/[slug]` (dati in `src/data/prototypes.ts`).
+- `/app` App: griglia con filtri per stato e schede di dettaglio `/app/[slug]` per le app reali pubblicate (dati in `src/data/apps.ts`).
 - `/blog` Blog & News e `/blog/intelligenza-artificiale-design` articolo.
 - `/faq` FAQ in 4 gruppi.
 - `/contatti` Contatti: modulo che apre WhatsApp con il messaggio pronto; il sito non invia dati.

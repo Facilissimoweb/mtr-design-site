@@ -15,6 +15,7 @@
 - [Chi sono & Metodo](https://www.mtrdesign.me/chi-sono): bio, formazione, 6 aree di competenza, metodo in 3 tappe.
 - [Servizi & Formule](https://www.mtrdesign.me/servizi): 6 servizi con prezzi di partenza, nota e contatti.
 - [Sito su misura in codice](https://www.mtrdesign.me/sito-in-codice): cosa ricevi, 4 tappe, confronto con Sito Gestito.
+- [App](https://www.mtrdesign.me/app): app reali pubblicate e funzionanti, con schede di dettaglio `/app/[slug]`.
 - [Blog & News](https://www.mtrdesign.me/blog): articoli su design, web e intelligenza artificiale.
 - [Articolo: Intelligenza artificiale e design](https://www.mtrdesign.me/blog/intelligenza-artificiale-design): 6 dicembre 2026, 5 minuti di lettura.
 - [FAQ](https://www.mtrdesign.me/faq): 11 domande in 4 gruppi.
