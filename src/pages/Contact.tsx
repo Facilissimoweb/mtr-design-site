@@ -6,6 +6,7 @@ import { Field, Input, Select, Textarea } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
 import { Spark } from '../components/Spark'
 import { CONTACT, SITE, WHATSAPP_URL } from '../content'
+import { trackWhatsAppCtaClick } from '../lib/analytics'
 import { isEn } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -32,6 +33,7 @@ export function Contact() {
       ? ['Hi Teresa,', `this is ${name.trim()}.`, `Project type: ${type}.`, `Email: ${email.trim()}.`, `My idea: ${idea.trim()}`]
       : ['Ciao Teresa,', `sono ${name.trim()}.`, `Tipologia di progetto: ${type}.`, `Email: ${email.trim()}.`, `La mia idea: ${idea.trim()}`]
     ).join(' ')
+    trackWhatsAppCtaClick('contact-form')
     window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 
@@ -45,7 +47,7 @@ export function Contact() {
             <h2 className="mt-6 font-display text-[clamp(1.8rem,1.5rem+1.5vw,3rem)] wrap-anywhere">{CONTACT.chatTitle}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/80">{CONTACT.chatBody}</p>
             <div className="mt-8 flex flex-col gap-2 text-white">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonClass('light', 'md')}>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" onClick={() => trackWhatsAppCtaClick('contact-card')} className={buttonClass('light', 'md')}>
                 {CONTACT.whatsappButton}
                 <ButtonArrow />
               </a>
@@ -60,7 +62,7 @@ export function Contact() {
               <a href={`tel:+${SITE.whatsapp}`} className="link-underline mt-2 inline-flex min-h-10 items-center font-medium">
                 {SITE.phoneDisplay}
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="link-underline inline-flex min-h-10 items-center text-muted hover:text-ink">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" onClick={() => trackWhatsAppCtaClick('contact-details')} className="link-underline inline-flex min-h-10 items-center text-muted hover:text-ink">
                 WhatsApp
               </a>
               <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 max-w-full items-center text-muted wrap-anywhere hover:text-ink">

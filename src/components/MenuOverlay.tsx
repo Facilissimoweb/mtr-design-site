@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router'
 
 import { NAV, SITE, WHATSAPP_URL } from '../content'
+import { trackWhatsAppCtaClick } from '../lib/analytics'
 import { isEn, setLang } from '../lib/i18n'
 import { cx } from '../lib/cx'
 import { openCookiePrefs } from './CookiePrefs'
@@ -91,7 +92,7 @@ function Panel({ onClose }: { onClose: () => void }) {
               <a href={`tel:+${SITE.whatsapp}`} className="link-underline inline-flex min-h-10 items-center">
                 {SITE.phoneDisplay}
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="link-underline inline-flex min-h-10 items-center">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" onClick={() => trackWhatsAppCtaClick('menu')} className="link-underline inline-flex min-h-10 items-center">
                 WhatsApp
               </a>
               <a href={`mailto:${SITE.email}`} className="link-underline inline-flex min-h-10 items-center">

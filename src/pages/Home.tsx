@@ -21,6 +21,7 @@ import { ProjectStack } from '../components/ProjectStack'
 import { Reveal } from '../components/Reveal'
 import { Sparkline } from '../components/Sparkline'
 import { StatFigure } from '../components/StatFigure'
+import { trackWhatsAppCtaClick } from '../lib/analytics'
 import { FAQ_GROUPS, FEATURED, HOME, PROJECTS, SITE, WHATSAPP_URL } from '../content'
 import { cx } from '../lib/cx'
 import { isEn } from '../lib/i18n'
@@ -475,7 +476,7 @@ function PerChi() {
               </p>
             )}
             <div className="flex flex-wrap items-center gap-3">
-              <a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonClass('solid', 'md')}>
+              <a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" onClick={() => trackWhatsAppCtaClick('home-self-assessment')} className={buttonClass('solid', 'md')}>
                 {isEn ? 'Write to me on WhatsApp' : 'Scrivimi su WhatsApp'}
               </a>
             </div>
