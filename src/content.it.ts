@@ -42,6 +42,9 @@ export const PHOTOS = {
   cramlyChat: { src: '/images/cramly-chat.webp', alt: 'Pagina Chiedi a Cramly con la chat, le domande suggerite e il pannello con riassunto e punti chiave' },
   cramlyFlashcards: { src: '/images/cramly-flashcards.webp', alt: 'Pagina Flashcard di Cramly con la domanda Cosa produce la mitosi e i pulsanti di valutazione' },
   cramlyQuiz: { src: '/images/cramly-quiz.webp', alt: 'Pagina Quiz di pratica di Cramly con il quiz Divisione cellulare: mitosi e meiosi' },
+  raster: { src: '/images/raster.webp', alt: 'Home page del sito RASTER/27, conferenza immaginaria su pixel, tipografia, interfacce e sistemi' },
+  rasterProgram: { src: '/images/rasterProgram.webp', alt: 'Sezione Percorsi del sito RASTER/27 con le quattro tracce Render, Interfaccia, Artigianato e Sistemi' },
+  rasterPass: { src: '/images/rasterPass.webp', alt: 'Sezione pass e capienza del sito RASTER/27 con 488 pass venduti su 640' },
   workshop: { src: '/images/workshop.webp', alt: 'Modelli in cartone e legno su un tavolo da lavoro' },
 } as const
 

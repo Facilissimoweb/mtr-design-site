@@ -585,4 +585,119 @@ export const PROTOTYPES: Prototype[] = [
     gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards', 'cramlyQuiz'],
     liveUrl: 'https://cramly-hfl1u7-preview.freebuff.site/',
   },
+
+  // -------------------------------------------------------------------------
+  // 05 · RASTER/27 — conferenza immaginaria su pixel, tipografia, interfacce e sistemi
+  {
+    slug: 'raster',
+    title: 'RASTER/27',
+    tagline: 'Conferenza immaginaria su pixel, tipografia, interfacce e sistemi: tre giorni a Rotterdam, 10 relatori, 18 sessioni e pass in esaurimento.',
+    status: 'Online',
+    category: 'Sito evento',
+    year: '2026',
+    summary:
+      'RASTER/27 è un sito di conferenza immaginaria, creato come studio di design. Presenta tre giorni dedicati alla risoluzione (quanto dettaglio serve a una cosa e chi lo decide): grafica, tipografia, interfacce e sistemi sottostanti, raccontati da chi li costruisce. Il sito raccoglie il programma per giorno e percorso, i relatori, la sede, i pass e un conto alla rovescia.',
+    targetAudience:
+      'Chi organizza eventi, conferenze e workshop e vuole un sito chiaro per programma, relatori e biglietti. Come prototipo, mostra come potrebbe funzionare il sito di un evento con percorsi tematici, griglia di capienza e badge generati da codice.',
+    problemAndApproach: {
+      problem:
+        'Un evento con più giorni, sale e percorsi rischia di disperdere il programma: gli ospiti faticano a capire cosa succede quando, dove e come partecipare, e gli organizzatori non hanno un unico punto per relatori, sede e biglietti.',
+      approach:
+        'Il sito segue l’ordine delle domande del partecipante: prima cos’è e quando/dove, poi i percorsi tematici, il programma giorno per giorno, i relatori e infine i pass. Ogni talk mostra orario, titolo, relatore e percorso. La grafica usa una palette pastello (sodio #F3ACF0) su nero, caratteri Inter Tight e un bitmap 7×9 disegnato via codice; i badge sono generati da 40 righe di codice.',
+    },
+    keyFeatures: [
+      'Hero con titolo RASTER/27, sede (Dock Hall, Rotterdam) e date 15–17 settembre 2027',
+      'Quattro percorsi tematici: Render, Interfaccia, Artigianato e Sistemi, con numero di sessioni',
+      'Programma per giorno (mercoledì Risoluzione, giovedì Palette, venerdì Movimento) con orari e relatori',
+      'Dieci relatori con ritratti pixel 32×32 in quattro colori e talk associati',
+      'Sezione pass: 488 su 640 venduti, con ripartizione per tipo di pass e disponibilità',
+      'Conto alla rovescia all’apertura delle porte e griglia di capienza interattiva',
+      'Badge generati da codice con motivi pixel selezionabili',
+      'Sala silenziosa, sede senza barriere e sottotitoli dal vivo',
+    ],
+    colorPalette: [
+      { name: 'Sodio', hex: '#F3ACF0', role: 'Sfondo pagina e accento' },
+      { name: 'Inchiostro', hex: '#0A0A0A', role: 'Testi e superfici scure' },
+      { name: 'Carta', hex: '#FFFFFF', role: 'Superfici chiare' },
+      { name: 'Blu', hex: '#2370E8', role: 'Accento (griglie e pattern)' },
+      { name: 'Rosa', hex: '#D873B3', role: 'Accento secondario' },
+      { name: 'Verde', hex: '#2BA676', role: 'Accento (pattern)' },
+      { name: 'Lavanda', hex: '#A98BF7', role: 'Accento (pattern)' },
+      { name: 'Corallo', hex: '#FF5A5A', role: 'Accento (pattern)' },
+      { name: 'Menta', hex: '#22C98A', role: 'Accento (pattern)' },
+    ],
+    typography: {
+      primary: 'Inter Tight',
+      secondary: 'RASTER 7×9 (bitmap)',
+      note: 'Inter Tight (Google Fonts, pesi 400–700) per tutto il testo; il bitmap RASTER 7×9 è disegnato come rettangoli via codice e usato per titoli pixelati e badge. I ritratti sono immagini generate con AI ridotte a griglie 32×32 in quattro colori.',
+      scale: [
+        { role: 'Titolo hero', spec: 'Inter Tight Bold, 40–72px, tracking stretto' },
+        { role: 'Titoli di sezione', spec: 'Inter Tight SemiBold, 24–36px' },
+        { role: 'Corpo', spec: 'Inter Tight Regular, 16–18px, interlinea 1.45' },
+        { role: 'Etichette', spec: 'Inter Tight Medium, 12–13px, maiuscolo' },
+        { role: 'Titoli pixel', spec: 'Bitmap RASTER 7×9, disegnato via codice' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout e griglia',
+        items: [
+          'Griglia responsive a 4/8/12 colonne con gutter crescente',
+          'Header fisso con logo RASTER/27 e pulsante Menu',
+          'Sezioni: hero, numeri, percorsi, programma, relatori, sede, pass',
+          'Card dei percorsi a due colonne con pattern superiore e testo inferiore',
+        ],
+      },
+      {
+        label: 'Forme e superfici',
+        items: [
+          'Nessun arrotondamento: bordi netti (border-radius: 0)',
+          'Superfici a contrasto: sodio su nero e nero su sodio',
+          'Pattern ripetuti (croci, griglie, tartan) come elementi decorativi',
+        ],
+      },
+      {
+        label: 'Movimento',
+        items: [
+          'Scroll fluido con motion-on; riduzione del movimento rispettata',
+          'Badge con motivi pixel selezionabili',
+          'Conto alla rovescia in tempo reale',
+        ],
+      },
+      {
+        label: 'Stile fotografico',
+        items: ['Ritratti pixel 32×32 in quattro colori, generati con AI e ridotti a griglia'],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['HTML', 'CSS', 'JavaScript vanilla', 'Inter Tight', 'Canvas (badge)'] },
+      { label: 'Backend / database', items: ['Nessun backend: sito statico'] },
+      { label: 'AI / API', items: ['Immagini generate con AI per i ritratti dei relatori'] },
+      { label: 'Auth / pagamenti', items: ['Nessuna autenticazione', 'Nessun pagamento reale: su questo sito non si può acquistare nulla'] },
+    ],
+    deployment: {
+      environment: 'Sito online su sottodominio vercel.app',
+      platform: 'Vercel',
+      notes: [
+        'RASTER/27 è una conferenza immaginaria creata come studio di design.',
+        'L’organizzazione, la sede, i relatori e i talk sono inventati.',
+        'Su questo sito non si può acquistare nulla.',
+      ],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Stato attuale: title “RASTER/27 — 15–17 settembre 2027, Rotterdam” e meta description implicita nel contenuto',
+        'Non presenti: Open Graph, URL canonico, dati strutturati JSON-LD, robots.txt e sitemap.xml',
+        'Da fare quando il prototipo passa a un dominio definitivo: canonical, Open Graph, sitemap e dati strutturati',
+      ],
+      accessibility: [
+        'Obiettivi di progetto, non ancora verificati: contrasto tra testo e sfondo pastello',
+        'Navigazione da tastiera per menu, percorsi, programmi e pass',
+        'Riduzione del movimento rispettata con prefers-reduced-motion',
+      ],
+    },
+    coverImage: 'raster',
+    gallery: ['raster', 'rasterProgram', 'rasterPass'],
+    liveUrl: 'https://eventi-e-conferenze.vercel.app/#/',
+  },
 ]
