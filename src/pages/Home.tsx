@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 
 import { Accordion } from '../components/Accordion'
 import { GeometricAvatar } from '../components/GeometricAvatar'
@@ -30,6 +30,11 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 const featured = FEATURED.map((slug) => PROJECTS.find((p) => p.slug === slug)!).filter(Boolean)
+
+type ProjectSelection = {
+  selected: number
+  setSelected: Dispatch<SetStateAction<number>>
+}
 const OVERLAY_STYLE = { background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)' }
 const FAQ_PREVIEW = [FAQ_GROUPS[0].items[0], FAQ_GROUPS[1].items[2], FAQ_GROUPS[2].items[0], FAQ_GROUPS[3].items[0]]
 
@@ -38,12 +43,13 @@ export function Home() {
     isEn ? 'Web design, websites and visual identity' : 'Web design, siti e identità visiva',
     isEn ? 'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer in Macerata. Websites, landing pages, visual identity and managed website, followed online all over Italy.' : 'MTR Design, M. Teresa Rogani: Full-Stack Web Developer & Product Designer a Macerata. Siti web, landing page, identità visiva e Sito Gestito, seguiti online in tutta Italia.',
   )
+  const [selectedProject, setSelectedProject] = useState(0)
   return (
     <>
       <Hero />
-      <PhotoStage />
+      <PhotoStage selected={selectedProject} setSelected={setSelectedProject} />
       <Marquee />
-      <Showcase />
+      <Showcase selected={selectedProject} setSelected={setSelectedProject} />
       <Approach />
       <PerChi />
       <HomeFaq />
@@ -136,24 +142,23 @@ function HeroFigure() {
 // ---------------------------------------------------------------------------
 // 2. Full-bleed photograph with the stacked project plates and a glass card.
 
-function PhotoStage() {
+function PhotoStage({ selected, setSelected }: ProjectSelection) {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   // Two layers at two speeds: photo slow, word medium.
   const yPhoto = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   const yWord = useTransform(scrollYProgress, [0, 1], ['12%', '-12%'])
-  const [order, setOrder] = useState(featured.map((p) => p.slug))
   const [paused, setPaused] = useState(false)
-  const front = PROJECTS.find((p) => p.slug === order[0])!
-  const back = PROJECTS.find((p) => p.slug === order[1])!
-  const n = featured.findIndex((p) => p.slug === front.slug)
-  const bringForward = () => setOrder((o) => [...o.slice(1), o[0]])
+  const front = featured[selected]
+  const back = featured[(selected + 1) % featured.length]
+  const n = selected
+  const bringForward = () => setSelected((n) => (n + 1) % featured.length)
   useEffect(() => {
     if (reduced || paused) return
-    const t = window.setInterval(() => setOrder((o) => [...o.slice(1), o[0]]), 5200)
+    const t = window.setInterval(() => setSelected((n) => (n + 1) % featured.length), 5200)
     return () => window.clearInterval(t)
-  }, [reduced, paused])
+  }, [reduced, paused, selected])
   return (
     <section ref={ref} aria-label={isEn ? 'Selected projects' : 'Progetti selezionati'} className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <motion.div style={reduced ? undefined : { y: yPhoto }} className="absolute -inset-y-[7%] inset-x-0">
@@ -192,10 +197,10 @@ function PhotoStage() {
 // ---------------------------------------------------------------------------
 // 3. Dark project showcase with a pager through the selected work.
 
-function Showcase() {
-  const [i, setI] = useState(0)
+function Showcase({ selected, setSelected }: ProjectSelection) {
+  const i = selected
   const p = featured[i]
-  const go = (d: number) => setI((n) => (n + d + featured.length) % featured.length)
+  const go = (d: number) => setSelected((n) => (n + d + featured.length) % featured.length)
   return (
     <section aria-labelledby="showcase-title" className="on-dark overflow-hidden bg-night text-white">
       <div className="container-page pt-6">
