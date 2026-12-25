@@ -102,3 +102,4 @@ Nessun analytics, pixel o cookie proprietari di tracciamento. Preferenze salvate
 - Sage — Sito web
 - Stackd — Ordini online
 - Cramly — Web app con IA
+- RASTER/27 — Sito evento

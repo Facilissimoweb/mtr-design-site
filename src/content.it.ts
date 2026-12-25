@@ -83,6 +83,7 @@ export const PROJECTS: Project[] = [
   { slug: 'sage', index: '02', name: 'Sage', category: 'Sito web', tone: 'flare', cover: 'sage', gallery: ['sageVenues', 'sageStory', 'sageRsvp'], href: 'https://mtrdesgn.lovable.app/', prototypeSlug: 'sage' },
   { slug: 'stackd', index: '03', name: 'Stackd', category: 'Ordini online', tone: 'ash', cover: 'stackd', gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'], href: 'https://burger-delivery-eight.vercel.app/', prototypeSlug: 'stackd' },
   { slug: 'cramly', index: '04', name: 'Cramly', category: 'Web app con IA', tone: 'signal', cover: 'cramly', gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards'], href: 'https://cramly-hfl1u7-preview.freebuff.site/', prototypeSlug: 'cramly' },
+  { slug: 'raster', index: '05', name: 'RASTER/27', category: 'Sito evento', tone: 'ash', cover: 'raster', gallery: ['raster', 'rasterProgram', 'rasterPass'], href: 'https://eventi-e-conferenze.vercel.app/#/', prototypeSlug: 'raster' },
 ]
 
 export const FEATURED = PROJECTS.map((p) => p.slug)
@@ -113,7 +114,7 @@ export const HOME = {
   stats: [
     { value: 6, unit: '', label: 'Aree di competenza' },
     { value: 3, unit: '', label: 'Pilastri del metodo' },
-    { value: 4, unit: '', label: 'Progetti selezionati' },
+    { value: 5, unit: '', label: 'Progetti selezionati' },
   ],
   bigWord: ['MTR', 'design'],
   approach: {
@@ -140,7 +141,7 @@ export const HOME = {
     cards: [
       { value: 6, unit: '', label: 'Aree di competenza' },
       { value: 3, unit: '', label: 'Pilastri del metodo' },
-      { value: 4, unit: '', label: 'Progetti selezionati' },
+      { value: 5, unit: '', label: 'Progetti selezionati' },
     ],
     rating: 'Macerata · Online ovunque',
     happy: 'Umanesimo Digitale',
@@ -186,7 +187,7 @@ export const STUDIO = {
     { value: 6, unit: '', label: 'Aree di competenza' },
     { value: 3, unit: '', label: 'Pilastri del metodo' },
     { value: 3, unit: '', label: 'Tappe del percorso' },
-    { value: 4, unit: '', label: 'Progetti selezionati' },
+    { value: 5, unit: '', label: 'Progetti selezionati' },
   ],
   skillsTitle: ['Architettura, codice e', 'cura visiva.'],
   skillsIntro: 'Non separo estetica e ingegneria: progetto interfacce, logica applicativa, dati e messa in produzione come un unico sistema.',

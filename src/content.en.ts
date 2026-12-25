@@ -75,6 +75,7 @@ export const PROJECTS: Project[] = [
   { slug: 'sage', index: '02', name: 'Sage', category: 'Website', tone: 'flare', cover: 'sage', gallery: ['sageVenues', 'sageStory', 'sageRsvp'], href: 'https://mtrdesgn.lovable.app/', prototypeSlug: 'sage' },
   { slug: 'stackd', index: '03', name: 'Stackd', category: 'Online ordering', tone: 'ash', cover: 'stackd', gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'], href: 'https://burger-delivery-eight.vercel.app/', prototypeSlug: 'stackd' },
   { slug: 'cramly', index: '04', name: 'Cramly', category: 'AI web app', tone: 'signal', cover: 'cramly', gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards'], href: 'https://cramly-hfl1u7-preview.freebuff.site/', prototypeSlug: 'cramly' },
+  { slug: 'raster', index: '05', name: 'RASTER/27', category: 'Event website', tone: 'ash', cover: 'raster', gallery: ['raster', 'rasterProgram', 'rasterPass'], href: 'https://eventi-e-conferenze.vercel.app/#/', prototypeSlug: 'raster' },
 ]
 
 export const FEATURED = PROJECTS.map((p) => p.slug)
@@ -100,7 +101,7 @@ export const HOME = {
   stats: [
     { value: 6, unit: '', label: 'Areas of expertise' },
     { value: 3, unit: '', label: 'Method pillars' },
-    { value: 4, unit: '', label: 'Selected projects' },
+    { value: 5, unit: '', label: 'Selected projects' },
   ],
   bigWord: ['MTR', 'design'],
   approach: {
@@ -127,7 +128,7 @@ export const HOME = {
     cards: [
       { value: 6, unit: '', label: 'Areas of expertise' },
       { value: 3, unit: '', label: 'Method pillars' },
-      { value: 4, unit: '', label: 'Selected projects' },
+      { value: 5, unit: '', label: 'Selected projects' },
     ],
     rating: 'Macerata · Online anywhere',
     happy: 'Digital humanism',
@@ -170,7 +171,7 @@ export const STUDIO = {
     { value: 6, unit: '', label: 'Areas of expertise' },
     { value: 3, unit: '', label: 'Method pillars' },
     { value: 3, unit: '', label: 'Journey steps' },
-    { value: 4, unit: '', label: 'Selected projects' },
+    { value: 5, unit: '', label: 'Selected projects' },
   ],
   skillsTitle: ['Architecture, code and', 'visual care.'],
   skillsIntro: 'I do not separate aesthetics and engineering: I design interfaces, application logic, data and production deployment as one system.',

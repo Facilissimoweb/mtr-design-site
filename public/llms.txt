@@ -43,3 +43,4 @@ Tempi: landing page in pochi giorni; sito o web app articolati fino a un paio di
 - Sage — Sito web
 - Stackd — Ordini online
 - Cramly — Web app con IA
+- RASTER/27 — Sito evento
