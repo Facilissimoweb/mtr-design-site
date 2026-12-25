@@ -70,45 +70,6 @@ export const PROTOTYPES_PAGE = {
   allLabel: 'All',
 }
 
-function placeholder(n: string, coverImage: PhotoKey, gallery: PhotoKey[]): Prototype {
-  return {
-    slug: `prototype-${n}`,
-    title: `Prototype ${n}`,
-    tagline: 'Placeholder: project in definition.',
-    status: 'In progress',
-    category: 'Draft',
-    year: '2026',
-    summary: 'Placeholder entry. Replace this text with the prototype description: what it does and what experience it offers.',
-    targetAudience: 'Placeholder entry. Describe here who the prototype is for.',
-    problemAndApproach: {
-      problem: 'Placeholder entry. Describe the problem or need the prototype comes from.',
-      approach: 'Placeholder entry. Describe the approach, UX and architecture choices and the challenges faced.',
-    },
-    keyFeatures: ['Placeholder: key feature 1', 'Placeholder: key feature 2', 'Placeholder: key feature 3'],
-    colorPalette: [
-      { name: 'Light grey', hex: '#F4F4F2', role: 'Background' },
-      { name: 'Ink', hex: '#0A0A0A', role: 'Primary' },
-      { name: 'Signal', hex: '#FFE500', role: 'Accent' },
-    ],
-    typography: { primary: 'To define', secondary: 'To define' },
-    techStack: [
-      { label: 'Frontend', items: ['To define'] },
-      { label: 'Backend / database', items: ['To define'] },
-      { label: 'AI / API', items: ['To define'] },
-      { label: 'Auth / payments', items: ['To define'] },
-    ],
-    deployment: {
-      environment: 'To define',
-      platform: 'To define',
-      cicd: 'To define',
-      notes: ['Placeholder: add publishing notes.'],
-    },
-    coverImage,
-    gallery,
-    isPlaceholder: true,
-  }
-}
-
 export const PROTOTYPES: Prototype[] = [
   {
     slug: 'devlab',
@@ -463,5 +424,136 @@ export const PROTOTYPES: Prototype[] = [
     gallery: ['stackdLocations', 'stackdMenu', 'stackdBuild'],
     liveUrl: 'https://burger-delivery-eight.vercel.app/',
   },
-  placeholder('04', 'gallery', ['studio']),
+  {
+    slug: 'cramly',
+    title: 'Cramly',
+    tagline: 'AI study assistant: upload your notes and Cramly turns them into answers with citations, flashcards and practice quizzes.',
+    status: 'Online',
+    category: 'AI web app',
+    year: '2026',
+    summary:
+      'Cramly is an AI study assistant. From the upload page you choose a file, such as PDF, DOC or PNG, and the app builds a study pack: a summary, key points, a spaced-repetition flashcard deck and a multiple-choice practice quiz with an explanation for each answer. In the chat you ask questions about the material and every answer cites the source page.',
+    targetAudience:
+      'University and high-school students preparing for an exam who want to turn slides, handouts and notes into a revision plan. As a prototype, it shows how a study tutor could work when it reads only the uploaded material and says when an answer is not in the sources.',
+    problemAndApproach: {
+      problem:
+        'Rereading the same notes takes time and does not show what you already understand. Making flashcards and practice questions by hand is slow, and with many files it is hard to find the page a concept comes from.',
+      approach:
+        'Everything starts with one gesture: upload a file. Cramly replies with a ready study pack (summary, key points, flashcards, quiz) and you study from there. The app is laid out as a workspace: document library on the left, then Ask, Flashcards and Quiz for each file. The theme is dark with leaf-green accents, and the interface folds into a bottom navigation bar on small screens. A public style guide collects all tokens and components.',
+    },
+    keyFeatures: [
+      'Public home page with hero, file type tabs (PNG, DOC, PDF), features, how it works, pricing, reviews, FAQ and newsletter',
+      'Library with three example documents, search by name, subject filters and four stats: day streak, cards due, quiz average and files',
+      'Ask page: chat about the document, suggested questions and a side panel with summary and key points',
+      'Answers with the source next to the sentence, for example “Fonte: p. 3”',
+      'Flashcards with “Due” / “All” filter, progress, shuffle and a rating of Again, Hard, Good, Easy with the next review (now, 1 day, a few days, a week+)',
+      'Practice quiz with 5 multiple-choice questions and an explanation for each answer',
+      'Demo upload: the browser sends only the file name and size and simulates the processing',
+      'Free, Plus and Study group plans with monthly or yearly billing',
+      'Public style guide with colours, typography, spacing, radii, shadows, motion, buttons, fields and feedback states',
+    ],
+    colorPalette: [
+      { name: 'Night', hex: '#050906', role: 'Page background' },
+      { name: 'Deep night', hex: '#07100A', role: 'Alternate band, app sidebar' },
+      { name: 'Panel', hex: '#0C150F', role: 'Cards, dialogs' },
+      { name: 'Raised panel', hex: '#111D15', role: 'Raised panel' },
+      { name: 'High surface', hex: '#17251B', role: 'Highest surface' },
+      { name: 'Main text', hex: '#EEF4EE', role: 'Main text' },
+      { name: 'Soft text', hex: '#CFDBD1', role: 'Body text' },
+      { name: 'Muted text', hex: '#9FB0A3', role: 'Secondary text' },
+      { name: 'Faint text', hex: '#7F9184', role: 'Hints, placeholders' },
+      { name: 'Leaf', hex: '#7EE068', role: 'Accent fill, focus ring' },
+      { name: 'Light leaf', hex: '#8DEB77', role: 'Accent text' },
+      { name: 'Deep leaf', hex: '#1F5A2A', role: 'Accent gradients' },
+      { name: 'Glow', hex: '#2FC24C', role: 'Ambient light' },
+      { name: 'Paper', hex: '#F5F7F3', role: 'Primary button' },
+      { name: 'Ink', hex: '#08100A', role: 'Text on light fills' },
+      { name: 'Amber', hex: '#F3C15A', role: 'Deadlines, streaks' },
+      { name: 'Danger', hex: '#FF7A6B', role: 'Errors, destructive actions' },
+    ],
+    typography: {
+      primary: 'Albert Sans',
+      secondary: 'JetBrains Mono',
+      note: 'Albert Sans everywhere, with light headings at tight tracking and a leaf gradient on highlighted words. JetBrains Mono for numbers in lists. Both loaded from Google Fonts.',
+      scale: [
+        { role: 'Display', spec: '84px, line height 0.98, tracking -6%, weight 400' },
+        { role: 'H1', spec: '60px, line height 1.0, tracking -5%, weight 400' },
+        { role: 'H2', spec: '46px, line height 1.02, tracking -4.5%, weight 400' },
+        { role: 'H3', spec: '22px, tracking -3%, weight 500' },
+        { role: 'Large body', spec: '17px, line height 1.6, weight 400' },
+        { role: 'Body', spec: '15px, line height 1.6, weight 400' },
+        { role: 'Small', spec: '13px, weight 400' },
+        { role: 'Mono', spec: 'JetBrains Mono 13px' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout and grid',
+        items: [
+          'Centred 1240px container with 20px side padding on mobile and 32px from small screens up',
+          'Public home page in sections: hero, features, how it works, numbers, reviews, pricing, FAQ, closing call to action and newsletter',
+          'App in three zones: fixed sidebar on the left, content in the middle and document panel on the right in Ask',
+          'On small screens the app sidebar becomes a bottom navigation with Library, Ask, Flashcards and Quiz',
+        ],
+      },
+      {
+        label: 'Shapes and surfaces',
+        items: [
+          'Radii: control 14px, card 22px, panel 32px, pill 999px',
+          'Cards with soft shadow and thin border; solid panels with a thin border',
+          '.glass: frosted green tint, used by the file stack, chat and quiz',
+          'Dark fields with thin border and leaf-green focus ring; primary buttons in paper #F5F7F3 with ink text',
+        ],
+      },
+      {
+        label: 'Motion',
+        items: [
+          'Brand easing cubic-bezier(0.22, 1, 0.36, 1); durations 150ms (fast), 260ms (base) and 700ms (slow)',
+          'rise 760ms for entry, pop 420ms for dialogs and toast, typing 1.2s for waiting dots',
+          'float 9s ambient and glow 7s for the hero light',
+          'With prefers-reduced-motion every animation turns off',
+        ],
+      },
+      {
+        label: 'Icons and illustrations',
+        items: [
+          'Thin line icons for files, cards, quiz, search, upload and navigation',
+          'Main illustration: hooded robot with a black visor and green light on a green glow',
+          'Stack of overlapping files (PNG, DOC, PDF) as the hero graphic',
+        ],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Albert Sans', 'JetBrains Mono'] },
+      { label: 'Backend / database', items: ['API endpoints /api/upload and /api/subscribe (POST JSON)', 'Browser state with localStorage'] },
+      { label: 'AI / API', items: ['No model called in the demo: chat answers come from a script'] },
+      { label: 'Auth / payments', items: ['Login and signup pages present, library in Guest mode', 'No online payment in the demo'] },
+    ],
+    deployment: {
+      environment: 'Online preview on a freebuff.site subdomain',
+      platform: 'Cloudflare (edge)',
+      notes: [
+        'The prototype is a demo: the library starts with three example documents and the account is Guest.',
+        'In the demo upload the browser keeps only the file name and size: no file is sent.',
+        'Chat answers come from a script: no model is called.',
+        'The newsletter sends the email to /api/subscribe; the upload calls /api/upload with name and size.',
+      ],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Current state: title “Cramly: assistente di studio con IA” and meta description in Italian, consistent with lang="it"; theme-color #050906',
+        'Not present: Open Graph, canonical URL, JSON-LD structured data and sitemap.xml; robots.txt returns the app page instead of the file',
+        'To do when the prototype moves to a final domain: canonical, Open Graph, sitemap and structured data',
+      ],
+      accessibility: [
+        'Goals documented in the style guide: leaf-green focus ring on buttons, fields and cards, and a focus-visible state for every variant',
+        'ARIA roles and attributes for file tabs, button groups, progress bars, status messages and alerts',
+        'Reduced motion respected with prefers-reduced-motion: every animation turns off',
+        'Alt text for descriptive images, such as the hero robot',
+      ],
+    },
+    coverImage: 'cramly',
+    gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards', 'cramlyQuiz'],
+    liveUrl: 'https://cramly-hfl1u7-preview.freebuff.site/',
+  },
 ]

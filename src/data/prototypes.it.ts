@@ -88,46 +88,6 @@ export const PROTOTYPES_PAGE = {
   allLabel: 'Tutti',
 }
 
-/** Voce segnaposto da sostituire con un progetto reale, oppure da rimuovere. */
-function placeholder(n: string, coverImage: PhotoKey, gallery: PhotoKey[]): Prototype {
-  return {
-    slug: `prototipo-${n}`,
-    title: `Prototipo ${n}`,
-    tagline: 'Segnaposto: progetto in definizione.',
-    status: 'In evoluzione',
-    category: 'Bozza',
-    year: '2026',
-    summary: 'Voce segnaposto. Sostituisci questo testo con la descrizione del prototipo: cosa fa e quale esperienza offre.',
-    targetAudience: 'Voce segnaposto. Descrivi qui a chi è rivolto il prototipo.',
-    problemAndApproach: {
-      problem: 'Voce segnaposto. Descrivi il problema o l’esigenza da cui nasce il prototipo.',
-      approach: 'Voce segnaposto. Descrivi l’approccio, le scelte di UX e architettura e le sfide affrontate.',
-    },
-    keyFeatures: ['Voce segnaposto: funzionalità chiave 1', 'Voce segnaposto: funzionalità chiave 2', 'Voce segnaposto: funzionalità chiave 3'],
-    colorPalette: [
-      { name: 'Grigio chiaro', hex: '#F4F4F2', role: 'Sfondo' },
-      { name: 'Inchiostro', hex: '#0A0A0A', role: 'Primario' },
-      { name: 'Segnale', hex: '#FFE500', role: 'Accento' },
-    ],
-    typography: { primary: 'Da definire', secondary: 'Da definire' },
-    techStack: [
-      { label: 'Frontend', items: ['Da definire'] },
-      { label: 'Backend / database', items: ['Da definire'] },
-      { label: 'AI / API', items: ['Da definire'] },
-      { label: 'Auth / pagamenti', items: ['Da definire'] },
-    ],
-    deployment: {
-      environment: 'Da definire',
-      platform: 'Da definire',
-      cicd: 'Da definire',
-      notes: ['Voce segnaposto: aggiungi le note di messa online.'],
-    },
-    coverImage,
-    gallery,
-    isPlaceholder: true,
-  }
-}
-
 export const PROTOTYPES: Prototype[] = [
   // -------------------------------------------------------------------------
   // 01 · Dewlab — prototipo e-commerce skincare (progetto reale di partenza)
@@ -491,6 +451,138 @@ export const PROTOTYPES: Prototype[] = [
     liveUrl: 'https://burger-delivery-eight.vercel.app/',
   },
 
-  // BOZZE / PLACEHOLDER — sostituire con progetti reali oppure rimuovere.
-  placeholder('04', 'gallery', ['gallery', 'studio']),
+  // -------------------------------------------------------------------------
+  // 04 · Cramly — assistente di studio con IA
+  {
+    slug: 'cramly',
+    title: 'Cramly',
+    tagline: 'Assistente di studio con IA: carichi gli appunti e Cramly li trasforma in risposte con citazioni, flashcard e quiz di pratica.',
+    status: 'Online',
+    category: 'Web app con IA',
+    year: '2026',
+    summary:
+      'Cramly è un assistente di studio con IA. Dalla pagina di caricamento si sceglie un file, come PDF, DOC o PNG, e l’app costruisce un pacchetto di studio: un riassunto, i punti chiave, un mazzo di flashcard a ripetizione dilazionata e un quiz di pratica a scelta multipla con una spiegazione per ogni risposta. Nella chat si fanno domande sul materiale e ogni risposta cita la pagina di origine.',
+    targetAudience:
+      'Studenti universitari e delle superiori che preparano un esame e vogliono trasformare slide, dispense e appunti in un piano di ripasso. Come prototipo, mostra come potrebbe funzionare un tutor di studio che legge solo il materiale caricato e dichiara quando una risposta non è nelle fonti.',
+    problemAndApproach: {
+      problem:
+        'Rileggere gli stessi appunti richiede tempo e non dice cosa si è già capito. Creare flashcard e domande di pratica a mano è lento, e con molti file è difficile ritrovare la pagina da cui viene un concetto.',
+      approach:
+        'Tutto parte da un solo gesto: caricare un file. Cramly risponde con un pacchetto di studio già pronto (riassunto, punti chiave, flashcard, quiz) e da lì si studia. L’app è organizzata come uno spazio di lavoro: libreria dei documenti a sinistra, poi Chiedi, Flashcard e Quiz per il singolo file. Il tema è scuro, con accenti verde foglia, e l’interfaccia si stringe in una barra di navigazione in basso su schermo piccolo. Una guida di stile pubblica raccoglie tutti i token e i componenti.',
+    },
+    keyFeatures: [
+      'Home pubblica con hero, tab per i tipi di file (PNG, DOC, PDF), funzioni, come funziona, prezzi, recensioni, FAQ e newsletter',
+      'Libreria con tre documenti di esempio, ricerca per nome, filtri per materia e quattro statistiche: serie di giorni, carte in scadenza, media quiz e file',
+      'Pagina Chiedi: chat sul documento, domande suggerite e pannello laterale con riassunto e punti chiave',
+      'Risposte con la fonte accanto alla frase, per esempio “Fonte: p. 3”',
+      'Flashcard con filtro “In scadenza” / “Tutte”, avanzamento, mescolamento e valutazione Di nuovo, Difficile, Bene, Facile con il prossimo ripasso (ora, 1 giorno, pochi giorni, una settimana+)',
+      'Quiz di pratica con 5 domande a scelta multipla e una spiegazione per ogni risposta',
+      'Caricamento dimostrativo: il browser invia solo nome e dimensione del file e simula l’elaborazione',
+      'Piani Gratis, Plus e Gruppo di studio con fatturazione mensile o annuale',
+      'Guida di stile pubblica con colori, tipografia, spaziature, raggi, ombre, movimento, pulsanti, campi e stati di feedback',
+    ],
+    colorPalette: [
+      { name: 'Notte', hex: '#050906', role: 'Sfondo pagina' },
+      { name: 'Notte profonda', hex: '#07100A', role: 'Fascia alternata, barra laterale app' },
+      { name: 'Pannello', hex: '#0C150F', role: 'Carte, dialoghi' },
+      { name: 'Pannello rialzato', hex: '#111D15', role: 'Pannello sollevato' },
+      { name: 'Superficie alta', hex: '#17251B', role: 'Superficie più alta' },
+      { name: 'Testo principale', hex: '#EEF4EE', role: 'Testo principale' },
+      { name: 'Testo morbido', hex: '#CFDBD1', role: 'Testo del corpo' },
+      { name: 'Testo attenuato', hex: '#9FB0A3', role: 'Testo secondario' },
+      { name: 'Testo tenue', hex: '#7F9184', role: 'Suggerimenti, segnaposto' },
+      { name: 'Foglia', hex: '#7EE068', role: 'Riempimento accento, anello di focus' },
+      { name: 'Foglia chiara', hex: '#8DEB77', role: 'Testo accento' },
+      { name: 'Foglia profonda', hex: '#1F5A2A', role: 'Gradienti accento' },
+      { name: 'Bagliore', hex: '#2FC24C', role: 'Luce ambientale' },
+      { name: 'Carta', hex: '#F5F7F3', role: 'Pulsante primario' },
+      { name: 'Inchiostro', hex: '#08100A', role: 'Testo su riempimenti chiari' },
+      { name: 'Ambra', hex: '#F3C15A', role: 'Scadenze, serie' },
+      { name: 'Pericolo', hex: '#FF7A6B', role: 'Errori, azioni distruttive' },
+    ],
+    typography: {
+      primary: 'Albert Sans',
+      secondary: 'JetBrains Mono',
+      note: 'Albert Sans per tutto, con titoli sottili a tracking stretto e un gradiente foglia sulle parole in evidenza. JetBrains Mono per i numeri negli elenchi. Entrambi caricati da Google Fonts.',
+      scale: [
+        { role: 'Display', spec: '84px, interlinea 0.98, tracking -6%, peso 400' },
+        { role: 'H1', spec: '60px, interlinea 1.0, tracking -5%, peso 400' },
+        { role: 'H2', spec: '46px, interlinea 1.02, tracking -4.5%, peso 400' },
+        { role: 'H3', spec: '22px, tracking -3%, peso 500' },
+        { role: 'Corpo grande', spec: '17px, interlinea 1.6, peso 400' },
+        { role: 'Corpo', spec: '15px, interlinea 1.6, peso 400' },
+        { role: 'Piccolo', spec: '13px, peso 400' },
+        { role: 'Mono', spec: 'JetBrains Mono 13px' },
+      ],
+    },
+    designDetails: [
+      {
+        label: 'Layout e griglia',
+        items: [
+          'Contenitore centrale da 1240px con padding laterale di 20px su mobile e 32px da schermo piccolo in su',
+          'Home pubblica a sezioni: hero, funzioni, come funziona, numeri, recensioni, prezzi, FAQ, invito finale e newsletter',
+          'App a tre zone: barra laterale fissa a sinistra, contenuto al centro e pannello del documento a destra in Chiedi',
+          'Su schermo piccolo la barra dell’app diventa una navigazione in basso con Libreria, Chiedi, Flashcard e Quiz',
+        ],
+      },
+      {
+        label: 'Forme e superfici',
+        items: [
+          'Raggi: controllo 14px, card 22px, pannello 32px, pillola 999px',
+          'Carte con ombra morbida e bordo sottile; pannelli pieni con bordo sottile',
+          '.glass: tinta verde smerigliata, usata da pila di file, chat e quiz',
+          'Campi scuri con bordo sottile e anello di focus verde foglia; pulsanti primari chiari in carta #F5F7F3 con testo inchiostro',
+        ],
+      },
+      {
+        label: 'Movimento',
+        items: [
+          'Easing del brand cubic-bezier(0.22, 1, 0.36, 1); durate 150ms (veloce), 260ms (base) e 700ms (lenta)',
+          'rise 760ms per l’ingresso, pop 420ms per dialoghi e toast, typing 1.2s per i puntini di attesa',
+          'float 9s ambientale e glow 7s per la luce della hero',
+          'Con prefers-reduced-motion ogni animazione si disattiva',
+        ],
+      },
+      {
+        label: 'Iconografia e illustrazioni',
+        items: [
+          'Icone a linea sottile per file, carte, quiz, ricerca, caricamento e navigazione',
+          'Illustrazione principale: robot incappucciato con visore nero e luce verde, su bagliore verde',
+          'Pila di file sovrapposti (PNG, DOC, PDF) come elemento grafico della hero',
+        ],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Albert Sans', 'JetBrains Mono'] },
+      { label: 'Backend / database', items: ['Endpoint API /api/upload e /api/subscribe (POST JSON)', 'Stato nel browser con localStorage'] },
+      { label: 'AI / API', items: ['Nessun modello chiamato nella demo: le risposte della chat vengono da un copione'] },
+      { label: 'Auth / pagamenti', items: ['Pagine di accesso e registrazione presenti, libreria in modalità Ospite', 'Nessun pagamento online nella demo'] },
+    ],
+    deployment: {
+      environment: 'Anteprima online su sottodominio freebuff.site',
+      platform: 'Cloudflare (edge)',
+      notes: [
+        'Il prototipo è una demo: la libreria parte con tre documenti di esempio e l’account è Ospite.',
+        'Nel caricamento dimostrativo il browser lascia solo il nome e la dimensione del file: nessun file viene inviato.',
+        'Le risposte della chat vengono da un copione: nessun modello viene chiamato.',
+        'La newsletter invia l’email a /api/subscribe; il caricamento chiama /api/upload con nome e dimensione.',
+      ],
+    },
+    seoAndAccessibility: {
+      seo: [
+        'Stato attuale: title “Cramly: assistente di studio con IA” e meta description in italiano, coerenti con lang="it"; theme-color #050906',
+        'Non presenti: Open Graph, URL canonico, dati strutturati JSON-LD e sitemap.xml; robots.txt restituisce la pagina dell’app invece del file',
+        'Da fare quando il prototipo passa a un dominio definitivo: canonical, Open Graph, sitemap e dati strutturati',
+      ],
+      accessibility: [
+        'Obiettivi documentati nella guida di stile: anello di focus verde foglia su pulsanti, campi e card, e stato focus-visible per ogni variante',
+        'Ruoli e attributi ARIA per tab dei file, gruppi di pulsanti, barra di avanzamento, messaggi di stato e avvisi',
+        'Riduzione del movimento rispettata con prefers-reduced-motion: ogni animazione si disattiva',
+        'Testi alternativi per le immagini descrittive, come il robot della hero',
+      ],
+    },
+    coverImage: 'cramly',
+    gallery: ['cramlyApp', 'cramlyChat', 'cramlyFlashcards', 'cramlyQuiz'],
+    liveUrl: 'https://cramly-hfl1u7-preview.freebuff.site/',
+  },
 ]
