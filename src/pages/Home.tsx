@@ -144,12 +144,18 @@ function PhotoStage() {
   const yPhoto = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   const yWord = useTransform(scrollYProgress, [0, 1], ['12%', '-12%'])
   const [order, setOrder] = useState(featured.map((p) => p.slug))
+  const [paused, setPaused] = useState(false)
   const front = PROJECTS.find((p) => p.slug === order[0])!
   const back = PROJECTS.find((p) => p.slug === order[1])!
   const n = featured.findIndex((p) => p.slug === front.slug)
   const bringForward = () => setOrder((o) => [...o.slice(1), o[0]])
+  useEffect(() => {
+    if (reduced || paused) return
+    const t = window.setInterval(() => setOrder((o) => [...o.slice(1), o[0]]), 5200)
+    return () => window.clearInterval(t)
+  }, [reduced, paused])
   return (
-    <section ref={ref} aria-label={isEn ? 'Selected projects' : 'Progetti selezionati'} className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete">
+    <section ref={ref} aria-label={isEn ? 'Selected projects' : 'Progetti selezionati'} className="group relative h-[clamp(700px,66vw,960px)] overflow-hidden bg-concrete" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <motion.div style={reduced ? undefined : { y: yPhoto }} className="absolute -inset-y-[7%] inset-x-0">
         <Photo photo={front.cover} loading="eager" className="size-full" />
         {/* dark overlay for text readability, keeps image in color; fades on hover */}
