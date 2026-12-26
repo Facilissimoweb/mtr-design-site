@@ -13,8 +13,7 @@ export function ChiSono() {
     <>
       <PageHeader eyebrow={STUDIO.eyebrow} title={STUDIO.title as [string, string]} intro={STUDIO.intro} />
 
-      <section aria-labelledby="bio" className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
-        <Photo photo="studio" grade className="aspect-[4/3] rounded-[var(--radius-lg)] lg:aspect-[5/4]" />
+      <section aria-labelledby="bio" className="container-page py-16">
         <div className="min-w-0">
           <BracketLabel as="h2">
             <span id="bio">{isEn ? 'About' : 'Chi sono'}</span>
@@ -39,6 +38,14 @@ export function ChiSono() {
           </div>
         </div>
       </section>
+
+      {/* Full-width banner under the About card. One crop per device: 2 tiles under 640px, 3 under 1024px, all 5 on desktop. */}
+      <Photo
+        photo="aboutBanner"
+        className="aspect-[768/910] w-full sm:aspect-[1210/910] lg:aspect-[1920/911]"
+        srcSet="/images/chi-sono-banner-sm.webp 768w, /images/chi-sono-banner-md.webp 1210w, /images/chi-sono-banner.webp 1920w"
+        sizes="100vw"
+      />
 
       <section aria-label="I numeri" className="container-page py-14">
         <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">

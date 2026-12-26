@@ -24,8 +24,8 @@ export function useDocumentTitle(title?: string, description?: string) {
     setMeta('property', 'og:type', 'website')
     setMeta('property', 'og:site_name', SITE.name)
     setMeta('name', 'twitter:card', 'summary_large_image')
-    setMeta('property', 'og:image', `${SITE_URL}/images/studio.webp`)
-    setMeta('name', 'twitter:image', `${SITE_URL}/images/studio.webp`)
+    setMeta('property', 'og:image', `${SITE_URL}/images/chi-sono-banner.webp`)
+    setMeta('name', 'twitter:image', `${SITE_URL}/images/chi-sono-banner.webp`)
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canonical) canonical.href = url

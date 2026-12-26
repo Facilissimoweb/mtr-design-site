@@ -25,7 +25,7 @@ export const PHOTOS = {
   timber: { src: '/images/timber.webp', alt: 'House with a gabled roof clad in dark wood' },
   gallery: { src: '/images/gallery.webp', alt: 'Bright, empty gallery with a bench' },
   lobby: { src: '/images/lobby.webp', alt: 'Lobby with a curved wall and a long travertine reception desk' },
-  studio: { src: '/images/studio.webp', alt: 'Studio desk with drawings and samples near tall windows' },
+  aboutBanner: { src: '/images/chi-sono-banner.webp', alt: 'Full-width MTR Design graphic collage banner: M. Teresa Rogani, skill, design and code for the web, selected works, stack, notes and GitHub' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Dewlab skincare e-commerce home page' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Dewlab catalog with search, filters and product grid' },
   dewlabQuiz: { src: '/images/dewlab-quiz.webp', alt: 'Dewlab skin quiz with the first question and answers' },
@@ -307,7 +307,7 @@ export const POSTS: Post[] = [
     minutes: 5,
     author: 'Maria Teresa Rogani',
     topics: ['Artificial intelligence', 'Web design', 'Graphic design'],
-    photo: 'studio',
+    photo: 'aboutBanner',
     excerpt: 'Artificial intelligence can help us explore and speed up. But an effective project still comes from listening, the right questions and conscious choices.',
     body: [
       'Artificial intelligence has entered the world of creativity too. For those who design sites and visual identities it is now a daily working companion. But it is a companion, in fact: if we stop delegating the meaning of the project to it, it helps us do better and faster.',
