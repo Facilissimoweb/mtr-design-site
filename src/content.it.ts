@@ -25,7 +25,6 @@ export const PHOTOS = {
   timber: { src: '/images/timber.webp', alt: 'Casa con tetto a due falde rivestita in legno scuro' },
   gallery: { src: '/images/gallery.webp', alt: 'Galleria vuota e luminosa con una panca' },
   lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
-  studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
   aboutBanner: { src: '/images/chi-sono-banner.webp', alt: 'Banner a tutta larghezza con il collage grafico di MTR Design: M. Teresa Rogani, skill, design e codice per il web, lavori scelti, stack, note e GitHub' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Home page del sito Dewlab, e-commerce di skincare' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Catalogo del sito Dewlab con ricerca, filtri e griglia dei prodotti' },
@@ -330,7 +329,7 @@ export const POSTS: Post[] = [
     minutes: 5,
     author: 'Maria Teresa Rogani',
     topics: ['Intelligenza artificiale', 'Web design', 'Graphic design'],
-    photo: 'studio',
+    photo: 'aboutBanner',
     excerpt: 'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
     body: [
       'L’intelligenza artificiale è entrata anche nel mondo della creatività. Per chi progetta siti e identità visive è ormai una compagna di lavoro quotidiana. Ma è una compagna, appunto: se smettiamo di delegarle il senso del progetto, ci aiuta a fare meglio e più in fretta.',
