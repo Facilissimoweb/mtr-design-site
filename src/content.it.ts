@@ -24,7 +24,7 @@ export const PHOTOS = {
   stack: { src: '/images/stack.webp', alt: 'Volumi in cemento sfalsati con terrazze piantumate' },
   timber: { src: '/images/timber.webp', alt: 'Casa con tetto a due falde rivestita in legno scuro' },
   gallery: { src: '/images/gallery.webp', alt: 'Galleria vuota e luminosa con una panca' },
-  lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
+  logo: { src: '/images/logo.webp', alt: 'Logotipo di MTR Design: un occhio nero con raggi al centro, su un mosaico di rosso, rosa, verde, blu, nero e crema' },
   aboutBanner: { src: '/images/chi-sono-banner.webp', alt: 'Banner a tutta larghezza con il collage grafico di MTR Design: M. Teresa Rogani, skill, design e codice per il web, lavori scelti, stack, note e GitHub' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Home page del sito Dewlab, e-commerce di skincare' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Catalogo del sito Dewlab con ricerca, filtri e griglia dei prodotti' },
