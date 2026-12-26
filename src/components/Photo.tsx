@@ -10,14 +10,18 @@ export function Photo({
   imgClassName,
   grade = false,
   alt,
+  srcSet,
+  sizes,
   ...rest
-}: { photo: PhotoKey; className?: string; imgClassName?: string; grade?: boolean; alt?: string } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'>) {
+}: { photo: PhotoKey; className?: string; imgClassName?: string; grade?: boolean; alt?: string; srcSet?: string; sizes?: string } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt' | 'srcSet' | 'sizes'>) {
   const [loaded, setLoaded] = useState(false)
   const p = PHOTOS[photo]
   return (
     <div className={cx('relative overflow-hidden bg-mist', !loaded && 'skeleton', className)}>
       <img
         src={p.src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt ?? p.alt}
         loading="lazy"
         decoding="async"

@@ -26,6 +26,7 @@ export const PHOTOS = {
   gallery: { src: '/images/gallery.webp', alt: 'Galleria vuota e luminosa con una panca' },
   lobby: { src: '/images/lobby.webp', alt: 'Atrio con parete curva e lunga reception in travertino' },
   studio: { src: '/images/studio.webp', alt: 'Scrivania di studio con disegni e campioni vicino a finestre alte' },
+  aboutBanner: { src: '/images/chi-sono-banner.webp', alt: 'Banner a tutta larghezza con il collage grafico di MTR Design: M. Teresa Rogani, skill, design e codice per il web, lavori scelti, stack, note e GitHub' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Home page del sito Dewlab, e-commerce di skincare' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Catalogo del sito Dewlab con ricerca, filtri e griglia dei prodotti' },
   dewlabQuiz: { src: '/images/dewlab-quiz.webp', alt: 'Quiz della pelle del sito Dewlab con la prima domanda e le risposte' },

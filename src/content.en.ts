@@ -26,6 +26,7 @@ export const PHOTOS = {
   gallery: { src: '/images/gallery.webp', alt: 'Bright, empty gallery with a bench' },
   lobby: { src: '/images/lobby.webp', alt: 'Lobby with a curved wall and a long travertine reception desk' },
   studio: { src: '/images/studio.webp', alt: 'Studio desk with drawings and samples near tall windows' },
+  aboutBanner: { src: '/images/chi-sono-banner.webp', alt: 'Full-width MTR Design graphic collage banner: M. Teresa Rogani, skill, design and code for the web, selected works, stack, notes and GitHub' },
   dewlab: { src: '/images/dewlab.webp', alt: 'Dewlab skincare e-commerce home page' },
   dewlabShop: { src: '/images/dewlab-shop.webp', alt: 'Dewlab catalog with search, filters and product grid' },
   dewlabQuiz: { src: '/images/dewlab-quiz.webp', alt: 'Dewlab skin quiz with the first question and answers' },
