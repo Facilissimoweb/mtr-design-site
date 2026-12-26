@@ -16,9 +16,9 @@ export function Wordmark({ tone = 'ink', className, size = 'md' }: { tone?: 'ink
         src={PHOTOS.logo.src}
         alt=""
         aria-hidden
-        width={64}
-        height={64}
-        className={cx('shrink-0 rounded-[4px] object-cover', size === 'md' ? 'size-6' : 'size-8')}
+        width={1836}
+        height={1452}
+        className={cx('shrink-0', size === 'md' ? 'h-6 w-auto' : 'h-8 w-auto')}
       />
       <span className="normal-case">{SITE.name}</span>
     </Link>
