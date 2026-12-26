@@ -41,9 +41,31 @@ app.post('/api/chat', async (c) => {
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 app.all('*', async (c) => {
-  const res = await c.env.ASSETS.fetch(c.req.raw)
+  const path = new URL(c.req.url).pathname
+  // Chunk /assets/ o file con estensione come /images/x.png.
+  const isFile = path.startsWith('/assets/') || /\.[^/]+$/.test(path)
+
+  let res = await c.env.ASSETS.fetch(c.req.raw)
+
+  // Fallback SPA nel Worker: una pagina sconosciuta riceve index.html anche se
+  // l'host non ha il fallback SPA attivo.
+  const wantsHtml = c.req.method === 'GET' && (c.req.header('accept') ?? '').includes('text/html')
+  if (res.status === 404 && wantsHtml && !isFile) {
+    res = await c.env.ASSETS.fetch(
+      new Request(new URL('/index.html', c.req.url), { headers: { accept: 'text/html' } }),
+    )
+  }
+
   const headers = new Headers(res.headers)
   if (headers.get('content-type')?.includes('text/html')) {
+    // Un file mancante non deve tornare index.html: il browser lo rifiuterebbe
+    // con un errore di MIME type. Meglio un 404 esplicito.
+    if (isFile) {
+      return new Response('Not found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      })
+    }
     headers.set('Cache-Control', 'no-cache, no-store, must-revalidate')
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers })
