@@ -49,9 +49,7 @@ export function ChiSono() {
 
       <section aria-label="I numeri" className="container-page py-14">
         <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-          <div className="flex items-center justify-center rounded-[var(--radius-lg)] bg-mist p-6 sm:p-12">
-            <Photo photo="logo" imgClassName="object-contain" className="aspect-[1836/1452] w-full max-w-xl" />
-          </div>
+          <Photo photo="logo" className="aspect-[16/10] rounded-[var(--radius-lg)]" imgClassName="object-contain" />
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {STUDIO.stats.map((s, i) => (
               <div key={s.label} className={i === 0 ? 'flex min-w-0 flex-col justify-between rounded-[var(--radius-lg)] bg-signal p-4 sm:p-6' : 'flex min-w-0 flex-col justify-between rounded-[var(--radius-lg)] bg-mist p-4 sm:p-6'}>
