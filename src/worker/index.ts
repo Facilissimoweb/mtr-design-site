@@ -57,6 +57,10 @@ app.all('*', async (c) => {
   }
 
   const headers = new Headers(res.headers)
+  // I file in /assets/ hanno l'hash nel nome: cache lunga e immutabile.
+  if (path.startsWith('/assets/') && res.ok) {
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+  }
   if (headers.get('content-type')?.includes('text/html')) {
     // Un file mancante non deve tornare index.html: il browser lo rifiuterebbe
     // con un errore di MIME type. Meglio un 404 esplicito.
